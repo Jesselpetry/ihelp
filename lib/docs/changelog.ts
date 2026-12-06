@@ -70,6 +70,14 @@ export interface EvolutionMilestone {
  */
 export const MAJOR_EVOLUTION_MILESTONES: EvolutionMilestone[] = [
   {
+    version: "v1.7.0",
+    highlight: true,
+    summary: {
+      th: "ตารางเรียนตรงกับสำนักทะเบียน: ตารางรายสัปดาห์ fixed-size, Drawer รายละเอียดวิชา, นำเข้าตารางจาก regis.reg.kmitl.ac.th และการ์ดส่งออกปฏิทินโฉมใหม่",
+      en: "Registrar-verified timetable: fixed-size weekly grid, course detail drawer, import from regis.reg.kmitl.ac.th, and a redesigned export card",
+    },
+  },
+  {
     version: "v1.6.0",
     highlight: true,
     summary: {
@@ -188,6 +196,9 @@ export const MAJOR_EVOLUTION_MILESTONES: EvolutionMilestone[] = [
  * คืนค่าหมุดหมายวิวัฒนาการหลัก (Major Evolution Milestone) ที่ตรงกับเลขเวอร์ชัน
  */
 export function getEvolutionMilestone(version: string): EvolutionMilestone | null {
+  if (version === "1.7.0" || version.startsWith("1.7.")) {
+    return MAJOR_EVOLUTION_MILESTONES.find((m) => m.version === "v1.7.0") ?? null;
+  }
   if (version === "1.6.0" || version.startsWith("1.6.")) {
     return MAJOR_EVOLUTION_MILESTONES.find((m) => m.version === "v1.6.0") ?? null;
   }
@@ -235,6 +246,50 @@ export function getEvolutionMilestone(version: string): EvolutionMilestone | nul
 
 // Mirrors CHANGELOG.md at the repo root — keep both in sync when releasing.
 export const CHANGELOG: VersionEntry[] = [
+  {
+    version: "1.7.0",
+    date: "2026-12-06",
+    contributors: [
+      CONTRIBUTORS.chatan,
+    ],
+    changes: [
+      {
+        kind: "added",
+        text: {
+          th: "ตารางรายสัปดาห์แบบ fixed-size บนหน้า /schedule: ช่องชั่วโมงกว้างเท่ากัน ช่วงเวลาปรับตามข้อมูล ไม่มีเงา กดที่วิชาเพื่อเปิด Drawer รายละเอียด (section, ห้อง, อาจารย์, วันสอบ, วันเรียนทั้งเทอม) (โดย @Jesselpetry & Claude)",
+          en: "Fixed-size weekly timetable on /schedule: equal hour columns, data-driven hour range, no shadows; click a class for a detail drawer with sections, rooms, instructors, exams and every class date (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "added",
+        text: {
+          th: "นำเข้าตารางจากสำนักทะเบียน: วาง JSON get-regis-result เพื่อเลือก section ตามที่ลงทะเบียนจริง ประมวลผลในเบราว์เซอร์เท่านั้น และ schedule:audit --regis สำหรับผู้ดูแลข้อมูล (โดย @Jesselpetry & Claude)",
+          en: "Registrar import: paste the get-regis-result JSON to pick your real sections, processed in the browser only, plus schedule:audit --regis for maintainers (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "changed",
+        text: {
+          th: "จัดหน้า /schedule ใหม่: ตารางรายสัปดาห์อยู่บนสุด ตารางเลือก Section อยู่ด้านล่าง ตัดป้ายกลุ่มออกจากแบนเนอร์ และการ์ดส่งออก .ics / .csv / .json โฉมใหม่พร้อมสรุปเนื้อหาไฟล์ (โดย @Jesselpetry & Claude)",
+          en: "Reorganised /schedule: weekly grid on top, section picker below, group pill removed from the banner, and a redesigned .ics / .csv / .json export card with a file summary (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "fixed",
+        text: {
+          th: "ตัวเลือก Section กลุ่มเขียนรหัสวิชาผิด ทำให้เปลี่ยนได้แค่ OOP ทฤษฎี, ข้อมูล 2/2569 ตรงกับสำนักทะเบียน (อาจารย์ FE2 sec 922, จำนวนผู้ลงทะเบียน) และ hydration warning บนหน้าตารางเรียน (โดย @Jesselpetry & Claude)",
+          en: "Group section picker used wrong course codes and only changed OOP lecture; 2/2569 data now matches the registrar (FE2 sec 922 instructor, enrolment counts); fixed hydration warnings on /schedule (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "security",
+        text: {
+          th: "ตัวนำเข้าตารางปฏิเสธไฟล์ HAR ซึ่งมี cookie และ token ของบัญชี SSO (โดย @Jesselpetry & Claude)",
+          en: "The timetable importer refuses HAR exports, which carry SSO cookies and tokens (by @Jesselpetry & Claude)",
+        },
+      },
+    ],
+  },
   {
     version: "1.6.0",
     date: "2026-11-23",
