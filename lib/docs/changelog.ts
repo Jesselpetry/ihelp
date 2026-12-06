@@ -70,6 +70,14 @@ export interface EvolutionMilestone {
  */
 export const MAJOR_EVOLUTION_MILESTONES: EvolutionMilestone[] = [
   {
+    version: "v1.8.0",
+    highlight: true,
+    summary: {
+      th: "บันทึกตารางเรียนเป็น PNG/PDF (16:9, A4) หน้าตาเดียวกับบนจอ แถบหัว gradient พร้อม badge ผู้ใช้ และ QR Code สแกนดูตารางเรียน",
+      en: "Save the timetable as PNG/PDF (16:9, A4) matching the on-screen grid, with a gradient band, user badge and a scan-to-view QR code",
+    },
+  },
+  {
     version: "v1.7.0",
     highlight: true,
     summary: {
@@ -196,6 +204,9 @@ export const MAJOR_EVOLUTION_MILESTONES: EvolutionMilestone[] = [
  * คืนค่าหมุดหมายวิวัฒนาการหลัก (Major Evolution Milestone) ที่ตรงกับเลขเวอร์ชัน
  */
 export function getEvolutionMilestone(version: string): EvolutionMilestone | null {
+  if (version === "1.8.0" || version.startsWith("1.8.")) {
+    return MAJOR_EVOLUTION_MILESTONES.find((m) => m.version === "v1.8.0") ?? null;
+  }
   if (version === "1.7.0" || version.startsWith("1.7.")) {
     return MAJOR_EVOLUTION_MILESTONES.find((m) => m.version === "v1.7.0") ?? null;
   }
@@ -246,6 +257,43 @@ export function getEvolutionMilestone(version: string): EvolutionMilestone | nul
 
 // Mirrors CHANGELOG.md at the repo root — keep both in sync when releasing.
 export const CHANGELOG: VersionEntry[] = [
+  {
+    version: "1.8.0",
+    date: "2026-12-06",
+    contributors: [
+      CONTRIBUTORS.chatan,
+    ],
+    changes: [
+      {
+        kind: "added",
+        text: {
+          th: "บันทึกตารางเรียนเป็น PNG/PDF เลือกขนาด 16:9, A4 แนวนอน หรือ A4 แนวตั้ง พร้อมตัวอย่างก่อนบันทึก หน้าตาเดียวกับตารางบนจอ: แถบหัว gradient ของ iHelp และ badge รูปโปรไฟล์ + ชื่อจริงของผู้ที่ล็อกอิน (โดย @Jesselpetry & Claude)",
+          en: "Save the timetable as PNG/PDF in 16:9, A4 landscape or A4 portrait with a live preview, matching the on-screen grid: iHelp gradient band and a badge with the signed-in student's photo and full name (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "added",
+        text: {
+          th: "QR Code มุมขวาล่างของไฟล์ที่บันทึก (ติ๊กเลือกได้) การ์ดสีขาวมีเงา สแกนดูตารางเรียนหรือเข้าเว็บ iHelp (โดย @Jesselpetry & Claude)",
+          en: "Optional QR code in the saved file's bottom-right corner: a white card with a soft shadow to scan the timetable or open iHelp (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "changed",
+        text: {
+          th: "ตารางรายสัปดาห์บนหน้าเว็บมีแถบหัว gradient + badge ผู้ใช้อยู่บนสุด บล็อกวิชาใช้ชื่อภาษาอังกฤษเต็ม (ชื่อยาวแบ่ง 2 บรรทัด บรรทัดสองน้ำหนักเบากว่า) Section ชิดขวา ตัดตัวย่อ สีฟ้า และป้าย \"พัก\" ออก (โดย @Jesselpetry & Claude)",
+          en: "The on-screen weekly grid gets the gradient band and user badge on top; class blocks show full English names (long ones on two lines, the second lighter), sections right-aligned, no abbreviations, blue text or lunch label (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "fixed",
+        text: {
+          th: "ปุ่มบันทึกตารางเป็นรูปไม่ทำงาน (html2canvas อ่านสี oklch ไม่ได้) เปลี่ยนเป็น html-to-image + jsPDF และแสดงชื่อวิชา BFIT เต็มแทนชื่อที่สำนักทะเบียนตัดไว้ (โดย @Jesselpetry & Claude)",
+          en: "Saving the timetable as an image produced nothing (html2canvas can't read oklch colours); now html-to-image + jsPDF. BFIT's registrar-truncated name is shown in full (by @Jesselpetry & Claude)",
+        },
+      },
+    ],
+  },
   {
     version: "1.7.0",
     date: "2026-12-06",
