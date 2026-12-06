@@ -146,7 +146,6 @@ export function ScheduleHub({
   const facultyCourses = courses.filter((c) => c.category === "วิชาบังคับ");
   const facultyLabCourses = facultyCourses.filter((c) => c.hasLab);
   const genedCourses = courses.filter((c) => c.category === "วิชาเลือก / GenEd");
-  const totalCredits = courses.reduce((acc, c) => acc + c.creditHours, 0);
 
   // Authentication & Viewer state
   const [authStatus, setAuthStatus] = useState<
@@ -475,6 +474,9 @@ export function ScheduleHub({
     effectiveGroup.group + 3;
 
   const slots = getScheduledSlots(selection, courses);
+  // Credits and course count of what is picked, not of the whole term.
+  const selectedCourses = courses.filter((c) => selection.theory[c.code] !== undefined);
+  const totalCredits = selectedCourses.reduce((acc, c) => acc + c.creditHours, 0);
 
   function handleSelectSlot(slot: ScheduledClassSlot) {
     const course = courses.find((c) => c.code === slot.courseCode);
@@ -579,7 +581,7 @@ export function ScheduleHub({
               aside={
                 <div className="flex items-center gap-2">
                   <span className="hidden rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary sm:inline">
-                    {totalCredits} {t(L.credits, locale)} · {courses.length}{" "}
+                    {totalCredits} {t(L.credits, locale)} · {selectedCourses.length}{" "}
                     {t(L.courses, locale)}
                   </span>
                   <RegisImportDialog
@@ -596,7 +598,7 @@ export function ScheduleHub({
                 termLabel={locale === "th" ? termInfo.labelTh : termInfo.labelEn}
                 subtitle={posterSubtitle}
                 person={posterPerson}
-                summary={`${totalCredits} ${t(L.credits, locale)} · ${courses.length} ${t(L.courses, locale)}`}
+                summary={`${totalCredits} ${t(L.credits, locale)} · ${selectedCourses.length} ${t(L.courses, locale)}`}
                 siteLabel={siteHost}
                 fileStem={`ihelp-timetable-${termInfo.id}`}
                 qrUrl={qrUrl}
