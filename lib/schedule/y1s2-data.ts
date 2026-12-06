@@ -91,7 +91,7 @@ export const Y1S2_COURSES: TimetableCourse[] = [
         },
         instructors: ["ผศ. ดร. ธราวิเชษฐ์ ธิติจรูญโรจน์"],
         condition: "กลุ่ม 1 (รหัส 69070001 - 69070098 และตกค้าง)",
-        seats: { total: 73, used: 14, remain: 59 },
+        seats: { total: 73, used: 68, remain: 5 },
       },
       {
         section: 2,
@@ -142,7 +142,7 @@ export const Y1S2_COURSES: TimetableCourse[] = [
         },
         instructors: ["ผศ. ดร. ธราวิเชษฐ์ ธิติจรูญโรจน์"],
         condition: "กลุ่ม 1 (รหัส 69070001 - 69070098 และตกค้าง)",
-        seats: { total: 73, used: 14, remain: 59 },
+        seats: { total: 73, used: 57, remain: 16 },
       },
       {
         section: 5,
@@ -213,7 +213,7 @@ export const Y1S2_COURSES: TimetableCourse[] = [
         },
         instructors: ["ศ. ดร. สุขสันต์ พาณิชพาพิบูล"],
         condition: "กลุ่ม 1 (รหัส 69070001 - 69070098)",
-        seats: { total: 71, used: 14, remain: 57 },
+        seats: { total: 71, used: 68, remain: 3 },
       },
       {
         section: 2,
@@ -335,7 +335,7 @@ export const Y1S2_COURSES: TimetableCourse[] = [
         },
         instructors: ["ศ. ดร. อาริต ธรรมโน", "ผศ. ดร. พรสุรีย์ แจ่มศรี"],
         condition: "กลุ่ม 1 (รหัส 69070001 - 69070098 และตกค้าง)",
-        seats: { total: 77, used: 14, remain: 63 },
+        seats: { total: 77, used: 68, remain: 9 },
       },
       {
         section: 2,
@@ -406,7 +406,7 @@ export const Y1S2_COURSES: TimetableCourse[] = [
         },
         instructors: ["ผศ. ดร. สุพัณณดา โชติพันธ์"],
         condition: "กลุ่ม 1 (รหัส 69070001 - 69070098 และตกค้าง)",
-        seats: { total: 78, used: 14, remain: 64 },
+        seats: { total: 78, used: 69, remain: 9 },
       },
       {
         section: 2,
@@ -457,7 +457,7 @@ export const Y1S2_COURSES: TimetableCourse[] = [
         },
         instructors: ["ผศ. ดร. สุพัณณดา โชติพันธ์"],
         condition: "กลุ่ม 1 (รหัส 69070001 - 69070098 และตกค้าง)",
-        seats: { total: 78, used: 14, remain: 64 },
+        seats: { total: 78, used: 58, remain: 20 },
       },
       {
         section: 5,
@@ -547,7 +547,7 @@ export const Y1S2_COURSES: TimetableCourse[] = [
         },
         instructors: ["ผศ. ดร. ชุติมา ไวยสุระสิงห์"],
         condition: "เฉพาะรหัสนักศึกษา 69070001 - 69079999",
-        seats: { total: 83, used: 15, remain: 68 },
+        seats: { total: 83, used: 82, remain: 1 },
       },
       {
         section: 603,
@@ -635,9 +635,9 @@ export const Y1S2_COURSES: TimetableCourse[] = [
           room: "D-304 B",
           building: "พระเทพฯ-D",
         },
-        instructors: ["ดร. ANDY CUBALIT", "อ. ณัฏฐริณันท์ ปั้นเฉย"],
+        instructors: ["ดร. ANDY CUBALIT", "อ. ณัฏฐริณันท์ ปั้นเฉย", "ผศ. ดร. มธุรดา จิโนรส"],
         condition: "เฉพาะรหัสนักศึกษา 69050001 - 69059999 และ 69070001 - 69079999",
-        seats: { total: 55, used: 29, remain: 26 },
+        seats: { total: 55, used: 55, remain: 0 },
       },
       {
         section: 923,

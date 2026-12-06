@@ -14,6 +14,30 @@
 
 ## [Unreleased]
 
+## [1.7.0] - 6 ธันวาคม 2569
+
+**ผู้ร่วมพัฒนา:** Chatan Petry ([@Jesselpetry](https://github.com/Jesselpetry), IG: [@chatann_](https://instagram.com/chatann_)) & Claude
+
+### เพิ่ม
+
+- **ตารางรายสัปดาห์แบบ fixed-size บนหน้า `/schedule` (`components/schedule/timetable-grid.tsx`) (โดย @Jesselpetry & Claude)** — ทุกช่องชั่วโมงกว้างเท่ากัน (รวมช่วงพักเที่ยง) ทุกวันสูงเท่ากัน ช่วงเวลาปรับตามคาบในข้อมูล ดีไซน์เรียบไม่มีเงา รองรับสองภาษา บันทึกเป็นรูปได้ และกดที่วิชาเพื่อเปิด Drawer รายละเอียด (section ที่เลือก, ห้อง, อาจารย์, ที่นั่ง, วันสอบ, วันเรียนทั้งเทอมพร้อมวันหยุดและสัปดาห์สอบ, ลิงก์ไปหน้ารายวิชา)
+- **นำเข้าตารางจากสำนักทะเบียน (`components/schedule/regis-import-dialog.tsx`, `lib/schedule/regis-import.ts`) (โดย @Jesselpetry & Claude)** — วาง JSON `get-regis-result` จาก regis.reg.kmitl.ac.th แล้วระบบเลือก section ให้ตรงกับที่ลงทะเบียนจริง (รวม GenEd) พร้อมแจ้งจุดที่ข้อมูล iHelp ไม่ตรง ประมวลผลในเบราว์เซอร์เท่านั้น และ `bun run schedule:audit -- --regis <file>` สำหรับผู้ดูแลข้อมูล
+
+### ปรับปรุง
+
+- **จัดหน้า `/schedule` ใหม่ (`components/schedule/schedule-hub.tsx`, `schedule-banner.tsx`) (โดย @Jesselpetry & Claude)** — ย้ายตารางรายสัปดาห์ขึ้นไปไว้บนสุดใต้หัวข้อ "ตารางเรียน" (พร้อมหน่วยกิตรวมและปุ่มนำเข้าจากสำนักทะเบียน) ส่วนช่องค้นหารหัสนักศึกษาและตารางเลือก Section ย้ายลงไปไว้ใต้หัวข้อ "Section ที่เรียน" และตัดป้าย "กลุ่ม 1" ออกจากแบนเนอร์
+- **การ์ดส่งออกข้อมูลตารางเรียนโฉมใหม่ (`components/schedule/schedule-export-card.tsx`) (โดย @Jesselpetry & Claude)** — เลือกรูปแบบไฟล์ (ปฏิทิน .ics / ตาราง .csv / ข้อมูล .json) จากการ์ดสามใบ แสดงสรุปสิ่งที่อยู่ในไฟล์ (จำนวนคาบเรียน วันสอบ วันหยุด หรือจำนวนแถว) พร้อมชื่อไฟล์และขนาด ปุ่มคัดลอก/ดาวน์โหลดอยู่ด้านล่าง และซ่อนตัวอย่างไฟล์ไว้จนกว่าจะกดดู ข้อความทั้งหมดรองรับสองภาษาและไม่มีเงา
+
+### แก้ไข
+
+- **Hydration warning ของการ์ดส่งออก และ `id="export"` ซ้ำ (โดย @Jesselpetry & Claude)** — ตัวอย่างไฟล์ .ics มีเวลา `DTSTAMP` ของตอนสร้างไฟล์ ทำให้ server กับ browser แสดงไม่ตรงกัน ตอนนี้สร้างตัวอย่างเฉพาะเมื่อกดดู
+- **ตัวเลือก Section กลุ่มบนหน้า `/schedule` (`components/schedule/schedule-hub.tsx`) (โดย @Jesselpetry & Claude)** — เดิมเขียนรหัสวิชาผิด (`06016409`, `06016410`, `06016403`) ทำให้การเปลี่ยนเป็น Section 2/3 เปลี่ยนแค่ OOP ทฤษฎี ตอนนี้เปลี่ยนวิชาบังคับคณะและแล็บครบทุกวิชา และหน้าแรกที่โหลดด้วย `?id=` แสดงผลตรงกันระหว่าง server กับ browser
+- **ข้อมูลตารางเรียน 2/2569 (`lib/schedule/y1s2-data.ts`, `lib/schedule/semester-dates.ts`) (โดย @Jesselpetry & Claude)** — เพิ่มอาจารย์ ผศ. ดร. มธุรดา จิโนรส ใน Foundation English 2 sec 922, อัปเดตจำนวนผู้ลงทะเบียนของ 8 section ตามสำนักทะเบียน (6 ธ.ค. 2569) และระบุวันหยุดชดเชยมาฆบูชา 22 ก.พ. 2570 ว่า *ยังไม่ยืนยัน*
+
+### ความปลอดภัย
+
+- **ตัวนำเข้าตารางปฏิเสธไฟล์ HAR (โดย @Jesselpetry & Claude)** — ไฟล์ HAR มี cookie และ token ของบัญชี SSO ระบบจะแจ้งให้คัดลอกเฉพาะ Response แทน
+
 ## [1.6.0] - 23 พฤศจิกายน 2569
 
 **ผู้ร่วมพัฒนา:** Chatan Petry ([@Jesselpetry](https://github.com/Jesselpetry), IG: [@chatann_](https://instagram.com/chatann_)) & Antigravity

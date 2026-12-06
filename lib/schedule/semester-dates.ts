@@ -73,6 +73,8 @@ export interface ThaiAcademicHoliday {
   dateIso: string;
   nameTh: string;
   nameEn: string;
+  /** Not yet checked against an official KMITL or government source (ยังไม่ยืนยัน). */
+  unverified?: boolean;
 }
 
 /**
@@ -99,6 +101,7 @@ export const THAI_PUBLIC_HOLIDAYS_2_2569: ThaiAcademicHoliday[] = [
     dateIso: "2027-02-22",
     nameTh: "วันหยุดชดเชยวันมาฆบูชา",
     nameEn: "Makha Bucha Day Observed",
+    unverified: true,
   },
 ];
 

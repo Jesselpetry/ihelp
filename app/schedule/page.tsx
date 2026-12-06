@@ -33,11 +33,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SchedulePage() {
+export default async function SchedulePage(props: PageProps<"/schedule">) {
+  // Read `?id=` on the server so the first render matches the browser's.
+  const { id } = await props.searchParams;
+  const raw = Array.isArray(id) ? id[0] : id;
+  const initialStudentId = raw?.replace(/\D/g, "").trim() || null;
   return (
     <>
       <Navbar />
-      <ScheduleHub />
+      <ScheduleHub initialStudentId={initialStudentId} />
     </>
   );
 }

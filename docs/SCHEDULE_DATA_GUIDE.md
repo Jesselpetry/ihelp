@@ -18,7 +18,8 @@
 │   ├── types.ts                           # Interface ทั้งหมด (Term, Course, Section, Slot)
 │   ├── registry.ts                        # Central Registry ศูนย์รวมภาคการศึกษาทั้งหมด
 │   ├── y1s2-data.ts                       # ข้อมูลรายวิชาและกลุ่มเรียนของปี 1 เทอม 2
-│   ├── semester-dates.ts                  # Helper ตรวจสอบปฏิทินวันเรียนจริง 15 สัปดาห์
+│   ├── semester-dates.ts                  # Helper ตรวจสอบปฏิทินวันเรียนจริง 15 สัปดาห์ + วันหยุด (`unverified` = ยังไม่ยืนยัน)
+│   ├── regis-import.ts                    # Parser + ตัวเทียบข้อมูล JSON `get-regis-result` ของสำนักทะเบียน
 │   └── ics-export.ts                      # ฟังก์ชันสร้างไฟล์ปฏิทิน .ics (RFC 5545) พร้อมวันหยุดราชการ
 │
 ├── scripts/                               # เครื่องมือตรวจสอบอัตโนมัติ
@@ -28,7 +29,9 @@
     ├── schedule-hub.tsx                   # State Orchestrator & Auto-hide Accordion
     ├── schedule-banner.tsx                # IT Banner พร้อมป้ายปีการศึกษาอัตโนมัติ
     ├── schedule-sidebar.tsx               # เมนูด้านข้างและ Jump Navigation
-    ├── schedule-grid.tsx                  # ตารางเรียน Fixed-size (Weekly & Daily View)
+    ├── timetable-grid.tsx                 # ตารางรายสัปดาห์ Fixed-size (ช่องชั่วโมงกว้างเท่ากัน, ช่วงเวลาปรับตามข้อมูล)
+    ├── course-detail-drawer.tsx           # Drawer รายละเอียดวิชาเมื่อกดบล็อกในตาราง (section, วันสอบ, วันเรียนทั้งเทอม)
+    ├── regis-import-dialog.tsx            # Dialog วาง JSON จากสำนักทะเบียนเพื่อเลือก section อัตโนมัติ (ทำงานในเบราว์เซอร์เท่านั้น)
     ├── schedule-course-accordion.tsx      # การ์ดรายวิชาและตารางเลือก Section
     ├── course-schedule-modal.tsx          # Dialog แสดงรายการวัน-เวลาเรียนจริงตลอดเทอมรายวิชา
     └── schedule-export-card.tsx           # เครื่องมือส่งออกปฏิทิน ICS / JSON / CSV
@@ -136,6 +139,26 @@ bun run schedule:audit
 - ✅ **Meeting Dates**: วันที่เรียนตรงกับวันในสัปดาห์จริงตามปฏิทินสากล
 - ✅ **Student Rosters**: รูปแบบรหัสนักศึกษา 8 หลัก และไม่มีรหัสซ้ำซ้อนข้ามกลุ่ม
 
+#### เทียบกับการลงทะเบียนจริง (Registrar Cross-check)
+ถ้ามีตารางเรียนจริงของนักศึกษาสักคน ให้เทียบข้อมูลทั้งชุดกับสำนักทะเบียนก่อนเปิดเทอม:
+
+```bash
+bun run schedule:audit -- --regis path/to/get-regis-result.json
+```
+
+- ไฟล์ต้องเป็น **เฉพาะ Response** ของคำขอ `api/?function=get-regis-result&student_id=…&year=…&semester=…`
+  (DevTools → Network → Response) ห้ามใช้ไฟล์ HAR หรือคัดลอก headers เพราะมี cookie และ Bearer token ของบัญชี SSO
+  — `parseRegisPayload()` ปฏิเสธ HAR ให้อยู่แล้ว และอย่า commit ไฟล์นี้ (เก็บใน `_dropzone/` ซึ่งถูก gitignore)
+- ตรวจ: วัน/เวลาเรียน, ห้อง, อาคาร, หน่วยกิต, อาจารย์, วันสอบกลาง/ปลายภาค และวันเรียนรายวันเทียบ `y1s2-meeting-dates.json`
+  (จำนวนที่นั่งรายงานเป็นคำเตือน เพราะเปลี่ยนตลอดช่วงลงทะเบียน)
+- `time_slot` ของสำนักทะเบียน **ไม่ตัดวันหยุดราชการออก** (เช่น 10 ธ.ค., 1 ม.ค.) — วันหยุดจึงต้องมาจาก
+  `THAI_PUBLIC_HOLIDAYS_*` ใน `semester-dates.ts` ส่วนที่ยังไม่ได้ตรวจกับประกาศทางการให้ตั้ง `unverified: true`
+- `teach_day`: 1 = อาทิตย์ … 7 = เสาร์ · `lect_or_prac`: `ท` = ทฤษฎี, `ป` = ปฏิบัติ · `COUNT` เป็น `"เต็ม/Full"` เมื่อเต็ม
+
+iHelp **ไม่เรียก API ของสำนักทะเบียนเอง** เพราะต้องใช้ token SSO ของนักศึกษา นักศึกษาใช้ปุ่ม
+**นำเข้าจากสำนักทะเบียน** บนหน้า `/schedule` แทน: วาง JSON เดียวกันนี้ ระบบเลือก section (รวม GenEd) และแสดงจุดที่ไม่ตรง
+โดยประมวลผลในเบราว์เซอร์ทั้งหมด (`regis-import.ts` โหลดแบบ dynamic import เมื่อกดตรวจเท่านั้น)
+
 ### ขั้นตอนที่ 5: ตรวจสอบหน้าเว็บและทดสอบ Build
 ```bash
 npx tsc --noEmit -p .
@@ -154,7 +177,10 @@ bun run build
    - ขอบเส้น: `border-border/40` หรือ subtle white opacity
    - ไอคอน: ใช้สีฟ้า `text-primary` เท่านั้น
 3. **ห้ามใช้อีโมจิ (Zero Emojis)**: ในหัวข้อและตารางทั้งหมดตามข้อกำหนดของดีไซน์ระบบ
-4. **ความเท่ากันของ Badge**: ป้ายหมวดหมู่วิชาและป้ายระบุกลุ่มเรียนต้องมีขนาดตัวอักษร (`text-xs`), ระยะขอบ (`px-2 py-0.5`), และสไตล์ความสูง (`inline-flex items-center`) เท่ากันสม่ำเสมอ
+4. **ตารางรายสัปดาห์ (`TimetableGrid`)**: ทุกชั่วโมงกว้างเท่ากัน (`HOUR_WIDTH`, รวมช่องพักเที่ยง) ทุกวันสูงเท่ากัน (`ROW_HEIGHT`)
+   แบ่งช่องละ 30 นาที ช่วงเวลาคำนวณจากคาบแรกสุดถึงคาบสุดท้ายของข้อมูล (`getGridHourRange`) ไม่มี shadow ใช้เส้นขอบอย่างเดียว
+   ข้อความทั้งหมดเป็น `LText` สองภาษา กดบล็อกเพื่อเปิด `CourseDetailDrawer`
+5. **ความเท่ากันของ Badge**: ป้ายหมวดหมู่วิชาและป้ายระบุกลุ่มเรียนต้องมีขนาดตัวอักษร (`text-xs`), ระยะขอบ (`px-2 py-0.5`), และสไตล์ความสูง (`inline-flex items-center`) เท่ากันสม่ำเสมอ
 
 ---
 

@@ -29,7 +29,6 @@ export function ScheduleBanner({
   avatarUrl,
   avatarInitial,
   isSignedIn,
-  groupName,
 }: {
   viewerId: string | null;
   viewerFullName: string | null;
@@ -39,7 +38,6 @@ export function ScheduleBanner({
   isSignedIn: boolean;
   assignedGroup?: StudentScheduleGroupInfo | null;
   termInfo?: SemesterTermInfo;
-  groupName?: string;
 }) {
   const { locale } = useLocale();
 
@@ -58,10 +56,6 @@ export function ScheduleBanner({
       <CourseWatermark code="IT" size="banner" />
 
       <div className="relative z-10 min-w-0 space-y-1.5">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-0.5 text-xs font-bold text-white shadow-xs backdrop-blur-xs">
-          <span>{groupName || (locale === "th" ? "กลุ่ม 1" : "Group 1")}</span>
-        </div>
-
         <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
           {t(L.title, locale)}
         </h1>

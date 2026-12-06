@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   CheckCircle2,
   Search,
@@ -18,13 +18,25 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useLocale, t, type LText } from "@/lib/i18n";
-import type { SchedulePreset, UserScheduleSelection } from "@/lib/schedule/types";
+import type {
+  SchedulePreset,
+  SectionType,
+  TimetableCourse,
+  UserScheduleSelection,
+} from "@/lib/schedule/types";
 import {
   getAllRegisteredTerms,
   getTermSchedule,
 } from "@/lib/schedule/registry";
 import type { StudentScheduleGroupInfo } from "@/lib/schedule/types";
+import {
+  getScheduledSlots,
+  type ScheduledClassSlot,
+} from "@/lib/schedule/y1s2-data";
+import { CourseDetailDrawer } from "./course-detail-drawer";
+import { RegisImportDialog } from "./regis-import-dialog";
 import { ScheduleBanner } from "./schedule-banner";
+import { TimetableGrid } from "./timetable-grid";
 import { ScheduleCourseAccordion } from "./schedule-course-accordion";
 import { ScheduleExportCard } from "./schedule-export-card";
 import { ScheduleSidebar } from "./schedule-sidebar";
@@ -42,26 +54,34 @@ const L = {
     th: "ส่งออกข้อมูลตารางเรียน",
     en: "Export Timetable Data",
   },
+  timetableHeading: { th: "ตารางเรียน", en: "Timetable" },
+  sectionsHeading: { th: "Section ที่เรียน", en: "Your sections" },
+  credits: { th: "หน่วยกิต", en: "credits" },
+  courses: { th: "วิชา", en: "courses" },
   expandAll: { th: "เปิดทั้งหมด", en: "Expand all" },
   collapseAll: { th: "พับทั้งหมด", en: "Collapse all" },
 } satisfies Record<string, LText>;
 
-function getInitialStudentId(): string | null {
-  if (typeof window !== "undefined") {
-    try {
-      const urlParams = new URLSearchParams(window.location.search);
-      const urlId = urlParams.get("id");
-      if (urlId) {
-        return urlId.replace(/\D/g, "").trim() || null;
-      }
-    } catch {
-      // ignore
-    }
+const noopSubscribe = () => () => {};
+
+/** The `?id=` group's preset — the one selection the server can know. */
+function getServerSelection(
+  studentId: string | null,
+  presets: SchedulePreset[],
+  getStudentGroup?: (
+    id: string | null | undefined,
+  ) => StudentScheduleGroupInfo | null,
+): UserScheduleSelection | null {
+  if (studentId && getStudentGroup) {
+    const group = getStudentGroup(studentId);
+    const matched = group && presets.find((p) => p.id === group.presetId);
+    if (matched) return matched.selections;
   }
   return null;
 }
 
 function getInitialSelection(
+  studentId: string | null,
   termId: string,
   defaultSelections: UserScheduleSelection,
   presets: SchedulePreset[],
@@ -69,17 +89,14 @@ function getInitialSelection(
     id: string | null | undefined,
   ) => StudentScheduleGroupInfo | null,
 ): UserScheduleSelection {
+  const fromId = getServerSelection(
+    studentId,
+    presets,
+    getStudentGroup,
+  );
+  if (fromId) return fromId;
   if (typeof window !== "undefined") {
     try {
-      const urlId = getInitialStudentId();
-      if (urlId && getStudentGroup) {
-        const group = getStudentGroup(urlId);
-        if (group) {
-          const matched = presets.find((p) => p.id === group.presetId);
-          if (matched) return matched.selections;
-        }
-      }
-
       const storageKey = `ihelp_schedule_selection_${termId}`;
       const saved =
         localStorage.getItem(storageKey) ||
@@ -101,8 +118,10 @@ function getInitialSelection(
 
 export function ScheduleHub({
   initialTermId,
+  initialStudentId = null,
 }: {
   initialTermId?: string;
+  initialStudentId?: string | null;
 } = {}) {
   const { locale } = useLocale();
 
@@ -114,6 +133,7 @@ export function ScheduleHub({
   const { termInfo, courses, presets } = termData;
 
   const facultyCourses = courses.filter((c) => c.category === "วิชาบังคับ");
+  const facultyLabCourses = facultyCourses.filter((c) => c.hasLab);
   const genedCourses = courses.filter((c) => c.category === "วิชาเลือก / GenEd");
   const totalCredits = courses.reduce((acc, c) => acc + c.creditHours, 0);
 
@@ -139,34 +159,48 @@ export function ScheduleHub({
 
   // Student ID search & active group detection
   const [studentIdInput, setStudentIdInput] = useState<string>(
-    () => getInitialStudentId() ?? "",
+    initialStudentId ?? "",
   );
   const [activeStudentId, setActiveStudentId] = useState<string | null>(
-    () => getInitialStudentId(),
+    initialStudentId,
   );
   const [searchFeedback, setSearchFeedback] = useState<{
     type: "found" | "not_found";
     message: string;
   } | null>(null);
   const [activeGroup, setActiveGroup] =
-    useState<StudentScheduleGroupInfo | null>(() => {
-      const id = getInitialStudentId();
-      return id && termData.getStudentGroup
-        ? termData.getStudentGroup(id)
-        : null;
-    });
+    useState<StudentScheduleGroupInfo | null>(() =>
+      initialStudentId && termData.getStudentGroup
+        ? termData.getStudentGroup(initialStudentId)
+        : null,
+    );
 
   // Schedule State: Selectable courses
-  const [selection, setSelection] = useState<UserScheduleSelection>(() =>
+  const [storedSelection, setSelection] = useState<UserScheduleSelection>(() =>
     getInitialSelection(
+      initialStudentId,
       termInfo.id,
       termData.defaultSelections,
       presets,
       termData.getStudentGroup,
     ),
   );
+  // localStorage is invisible to the server, so the hydration render uses
+  // what the server rendered and the saved selection takes over right after.
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const selection = hydrated
+    ? storedSelection
+    : (getServerSelection(
+        initialStudentId,
+        presets,
+        termData.getStudentGroup,
+      ) ?? termData.defaultSelections);
 
   const [activeSection, setActiveSection] = useState<string>("timetable");
+  const [drawer, setDrawer] = useState<{
+    course: TimetableCourse;
+    type: SectionType;
+  } | null>(null);
   // All accordions auto-hidden / collapsed by default
   const [openCodes, setOpenCodes] = useState<Record<string, boolean>>({});
 
@@ -298,15 +332,11 @@ export function ScheduleHub({
       ...selection,
       theory: {
         ...selection.theory,
-        "06016409": sec, // OOP
-        "06016410": sec, // DSA
-        "06016403": sec, // PSTAT
-        "06016408": sec, // BFIT
+        ...Object.fromEntries(facultyCourses.map((c) => [c.code, sec])),
       },
       lab: {
         ...selection.lab,
-        "06016409": labSec, // OOP Lab
-        "06016410": labSec, // DSA Lab
+        ...Object.fromEntries(facultyLabCourses.map((c) => [c.code, labSec])),
       },
     };
     const groupNum = (sec === 2 ? 2 : sec === 3 ? 3 : 1) as 1 | 2 | 3;
@@ -325,8 +355,7 @@ export function ScheduleHub({
       ...selection,
       lab: {
         ...selection.lab,
-        "06016409": sec, // OOP Lab
-        "06016410": sec, // DSA Lab
+        ...Object.fromEntries(facultyLabCourses.map((c) => [c.code, sec])),
       },
     };
     saveSelection(next);
@@ -427,21 +456,25 @@ export function ScheduleHub({
   };
 
   const currentTheorySec =
-    selection.theory["06016409"] ??
+    (facultyCourses[0] && selection.theory[facultyCourses[0].code]) ??
     effectiveGroup.group;
 
   const currentLabSec =
-    selection.lab["06016409"] ??
-    (effectiveGroup.group + 3);
+    (facultyLabCourses[0] && selection.lab[facultyLabCourses[0].code]) ??
+    effectiveGroup.group + 3;
 
-  const displayGroupName = (() => {
-    if (isAutoAssigned && assignedGroup) return assignedGroup.name;
-    if (activeGroup?.name) return activeGroup.name;
-    if (currentTheorySec === 1 && currentLabSec === 4) return "กลุ่ม 1";
-    if (currentTheorySec === 2 && currentLabSec === 5) return "กลุ่ม 2";
-    if (currentTheorySec === 3 && currentLabSec === 6) return "กลุ่ม 3";
-    return `กลุ่ม ${currentTheorySec} (Lab ${currentLabSec})`;
-  })();
+  const slots = getScheduledSlots(selection, courses);
+
+  function handleSelectSlot(slot: ScheduledClassSlot) {
+    const course = courses.find((c) => c.code === slot.courseCode);
+    if (course) setDrawer({ course, type: slot.type });
+  }
+
+  function handleImportSelection(next: UserScheduleSelection) {
+    setActiveGroup(null);
+    setSearchFeedback(null);
+    saveSelection(next);
+  }
 
   const dcCourse = courses.find((c) => c.code === "90641007" || c.abbr === "DC");
   const feCourse = courses.find((c) => c.code === "90644008" || c.abbr === "FE2");
@@ -462,7 +495,6 @@ export function ScheduleHub({
         isSignedIn={isSignedIn}
         assignedGroup={assignedGroup}
         termInfo={termInfo}
-        groupName={displayGroupName}
       />
 
       <div className="grid gap-5 lg:grid-cols-[268px_minmax(0,1fr)] lg:gap-6">
@@ -476,7 +508,7 @@ export function ScheduleHub({
 
         {/* Right Main Panel */}
         <div className="min-w-0 space-y-6">
-          {/* Section 1: Weekly Timetable Grid */}
+          {/* Section 1: Weekly timetable */}
           <section className="space-y-3">
             {allTerms.length > 1 && (
               <div className="flex items-center gap-2 pb-1">
@@ -491,7 +523,7 @@ export function ScheduleHub({
                       onClick={() => setSelectedTermId(t.id)}
                       className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                         selectedTermId === t.id
-                          ? "bg-primary text-primary-foreground font-semibold shadow-2xs"
+                          ? "bg-primary text-primary-foreground font-semibold"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -502,15 +534,35 @@ export function ScheduleHub({
               </div>
             )}
 
+            {/* Weekly grid first: fixed-size hour columns, click a class for details */}
             <TopicHeader
               id="timetable"
-              title={locale === "th" ? "ตารางเรียน" : "Timetable"}
+              title={t(L.timetableHeading, locale)}
               aside={
-                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
-                  {totalCredits} หน่วยกิต ({courses.length} วิชา)
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="hidden rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary sm:inline">
+                    {totalCredits} {t(L.credits, locale)} · {courses.length}{" "}
+                    {t(L.courses, locale)}
+                  </span>
+                  <RegisImportDialog
+                    courses={courses}
+                    termInfo={termInfo}
+                    onApply={handleImportSelection}
+                  />
+                </div>
               }
             />
+            <TimetableGrid
+              slots={slots}
+              onSelectSlot={handleSelectSlot}
+              activeCourseCode={drawer?.course.code ?? null}
+              fileName={`ihelp-timetable-${termInfo.id}.png`}
+            />
+          </section>
+
+          {/* Section picker: student ID lookup + group / GenEd sections */}
+          <section aria-labelledby="sections" className="space-y-3">
+            <TopicHeader id="sections" title={t(L.sectionsHeading, locale)} />
 
             {/* Search Input Box (Course Directory Design - Full Width) */}
             <div className="w-full">
@@ -520,7 +572,7 @@ export function ScheduleHub({
                   handleApplyStudentId(studentIdInput);
                 }}
                 role="search"
-                className="relative flex items-center shadow-xs rounded-full border border-border/70 bg-card p-1.5 transition-all focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20"
+                className="relative flex items-center rounded-full border border-border/70 bg-card p-1.5 transition-all focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20"
               >
                 <Search className="ml-3.5 size-4 text-muted-foreground shrink-0" />
                 <Input
@@ -592,7 +644,7 @@ export function ScheduleHub({
             )}
 
             {/* Redesigned Assigned Sections Table */}
-            <div className="overflow-x-auto rounded-xl border border-border/60 bg-card shadow-xs">
+            <div className="overflow-x-auto rounded-xl border border-border/60 bg-card">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-border/60 bg-muted/40 text-xs text-muted-foreground font-semibold">
@@ -830,6 +882,15 @@ export function ScheduleHub({
               </table>
             </div>
           </section>
+
+          <CourseDetailDrawer
+            course={drawer?.course ?? null}
+            initialType={drawer?.type}
+            selection={selection}
+            onOpenChange={(open) => {
+              if (!open) setDrawer(null);
+            }}
+          />
 
           {/* Section 2: Faculty Courses Section */}
           <section aria-labelledby="faculty-courses" className="space-y-3">

@@ -7,6 +7,7 @@
  *
  * Usage:
  *   bun run schedule:audit
+ *   bun run schedule:audit -- --regis <get-regis-result.json>
  *   npx tsx scripts/audit-schedule.ts
  */
 
@@ -16,7 +17,13 @@ import {
   getTermSchedule,
   REGISTERED_TERMS,
 } from "../lib/schedule/registry";
-import { SEMESTER_CONFIG_2_2569, SEMESTER_MEETINGS } from "../lib/schedule/semester-dates";
+import { existsSync, readFileSync } from "node:fs";
+import {
+  getMeetingsByCourseSection,
+  SEMESTER_CONFIG_2_2569,
+  SEMESTER_MEETINGS,
+} from "../lib/schedule/semester-dates";
+import { compareRegisRows, parseRegisPayload } from "../lib/schedule/regis-import";
 import studentGroupsData from "../data/schedule/y1s2-student-groups.json";
 
 interface AuditResult {
@@ -298,6 +305,51 @@ for (const g of groups) {
     } else {
       allStudents.add(id);
       catGroups.passed += 1;
+    }
+  }
+}
+
+// ── Check 6 (optional): Registrar cross-check ───────────────────────────────
+// `bun run schedule:audit -- --regis <file>` where <file> holds only the JSON
+// response of the registrar's `get-regis-result` call (never a HAR export —
+// that carries the login's cookies and token).
+const regisFlag = process.argv.indexOf("--regis");
+if (regisFlag !== -1) {
+  const catRegis = createCategory("6. Registrar Cross-check (get-regis-result)");
+  const file = process.argv[regisFlag + 1];
+  catRegis.checks += 1;
+  if (!file || !existsSync(file)) {
+    catRegis.errors.push(`--regis needs a JSON file path (got "${file ?? ""}").`);
+  } else {
+    const parsed = parseRegisPayload(readFileSync(file, "utf8"));
+    if (!parsed.ok) {
+      catRegis.errors.push(parsed.error.en ?? parsed.error.th);
+    } else {
+      catRegis.passed += 1;
+      const term = getAllRegisteredTerms().find(
+        (t) => t.academicYear === parsed.year && String(t.semester) === parsed.semester,
+      );
+      catRegis.checks += 1;
+      if (!term) {
+        catRegis.errors.push(`No registered term matches ${parsed.year}/${parsed.semester}.`);
+      } else {
+        catRegis.passed += 1;
+        const issues = compareRegisRows(parsed.rows, getTermSchedule(term.id).courses, {
+          meetingDates: (code, sec) =>
+            getMeetingsByCourseSection(code, sec).map((m) => m.isoDate),
+        });
+        catRegis.checks += parsed.rows.length;
+        const failing = new Set(
+          issues
+            .filter((i) => i.level !== "info")
+            .map((i) => `${i.courseCode}-${i.section}`),
+        );
+        catRegis.passed += parsed.rows.length - failing.size;
+        for (const i of issues) {
+          if (i.level === "error") catRegis.errors.push(i.message.en ?? i.message.th);
+          else catRegis.warnings.push(i.message.en ?? i.message.th);
+        }
+      }
     }
   }
 }

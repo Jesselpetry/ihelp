@@ -83,7 +83,10 @@ export function getCourseSectionMeetingTimeline(
 ): CourseMeetingItem[] {
   const targetWeekday = THAI_DAY_INDEX[section.timeSlot.day];
   const holidayMap = new Map(
-    THAI_PUBLIC_HOLIDAYS_2_2569.map((h) => [h.dateIso, h.nameTh]),
+    THAI_PUBLIC_HOLIDAYS_2_2569.map((h) => [
+      h.dateIso,
+      h.unverified ? `${h.nameTh} (ยังไม่ยืนยัน)` : h.nameTh,
+    ]),
   );
   const items: CourseMeetingItem[] = [];
   const current = new Date(`${startIsoDate}T00:00:00Z`);
@@ -324,7 +327,7 @@ export function exportScheduleAsIcs(
       `DTSTAMP:${nowIsoCompact}`,
       `DTSTART;VALUE=DATE:${startCompact}`,
       `DTEND;VALUE=DATE:${endCompact}`,
-      `SUMMARY:${escapeIcsText(`วันหยุดราชการ: ${holiday.nameTh} (${holiday.nameEn})`)}`,
+      `SUMMARY:${escapeIcsText(`วันหยุดราชการ: ${holiday.nameTh} (${holiday.nameEn})${holiday.unverified ? " — ยังไม่ยืนยัน" : ""}`)}`,
       `DESCRIPTION:${escapeIcsText("วันหยุดราชการตามประกาศสำนักนายกรัฐมนตรี (ไม่มีการเรียนการสอน)")}`,
       "TRANSP:TRANSPARENT",
       "END:VEVENT",
