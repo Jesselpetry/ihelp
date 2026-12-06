@@ -16,6 +16,7 @@ import {
   getCourseSectionMeetingTimeline,
   type CourseMeetingItem,
 } from "@/lib/schedule/ics-export";
+import { formatRoom } from "@/lib/schedule/rooms";
 import type { TimetableCourse } from "@/lib/schedule/types";
 
 interface CourseScheduleModalProps {
@@ -182,7 +183,7 @@ export function CourseScheduleModal({
               <div className="flex items-center gap-1.5">
                 <DoorClosed className="size-3.5 text-primary shrink-0" />
                 <span>
-                  ห้อง <strong className="text-foreground">{currentSec.timeSlot.room}</strong> (อาคาร {currentSec.timeSlot.building})
+                  ห้อง <strong className="text-foreground">{formatRoom(currentSec.timeSlot.room, currentSec.timeSlot.building).room}</strong> · {formatRoom(currentSec.timeSlot.room, currentSec.timeSlot.building).building.name.th}
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -214,7 +215,7 @@ export function CourseScheduleModal({
                           {item.dateTh}
                         </div>
                         <div className="text-[11px] text-muted-foreground">
-                          {item.timeStr} • ห้อง {item.room} ({item.building})
+                          {item.timeStr} • ห้อง {formatRoom(item.room, item.building).room} · {formatRoom(item.room, item.building).building.name.th}
                         </div>
                       </div>
                     </div>

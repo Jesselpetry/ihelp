@@ -7,6 +7,7 @@ import type {
   UserScheduleSelection,
 } from "./types";
 import { getScheduledSlots, Y1S2_COURSES } from "./y1s2-data";
+import { formatRoom } from "./rooms";
 import {
   SEMESTER_CONFIG_2_2569,
   THAI_PUBLIC_HOLIDAYS_2_2569,
@@ -286,15 +287,16 @@ export function exportScheduleAsIcs(
       const uid = `class-${slot.courseCode}-sec${slot.section}-${dateCompact}@ihelp.kmitl.ac.th`;
 
       const summary = `${slot.courseCode} ${abbr} (${slot.type} Sec ${slot.section})`;
+      const where = formatRoom(slot.room, slot.building);
       const descLines = [
         `รายวิชา: ${slot.courseCode} ${slot.courseNameTh} (${slot.courseNameEn})`,
         `หมวดวิชา: ${slot.category}`,
         `กลุ่มเรียน: Section ${slot.section} (${slot.type})`,
-        `ห้องเรียน: ${slot.room} (อาคาร ${slot.building})`,
+        `ห้องเรียน: ${where.room} · ${where.building.fullName.th}${where.floor !== null ? ` ชั้น ${where.floor}` : ""}`,
         `อาจารย์ผู้สอน: ${slot.instructors.join(", ")}`,
         `คาบเรียนที่: ${index + 1} จากทั้งหมด ${teachingDates.length} คาบ`,
       ];
-      const location = `ห้อง ${slot.room} อาคาร ${slot.building} คณะเทคโนโลยีสารสนเทศ สจล.`;
+      const location = `ห้อง ${where.room} ${where.building.fullName.th}`;
 
       lines.push(
         "BEGIN:VEVENT",

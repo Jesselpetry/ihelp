@@ -1,6 +1,7 @@
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ItKmitlLogoSvg } from "@/components/it-kmitl-badge";
 import { IHELP_GRADIENT_CSS } from "@/lib/courses/course-theme";
 import { cn } from "@/lib/utils";
 import { t, useLocale, type LText } from "@/lib/i18n";
@@ -10,10 +11,12 @@ import {
 } from "@/lib/schedule/y1s2-data";
 import {
   DAY_LABEL_SHORT,
+  DAY_TONE,
   compactTime,
   courseTitle,
   courseTitleLines,
   sectionLabel,
+  slotPlace,
   findClashingSlots,
   getGridHourRange,
   hourLabel,
@@ -66,9 +69,13 @@ function TimetableBand({
       className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 text-white"
       style={{ background: IHELP_GRADIENT_CSS }}
     >
-      <div className="min-w-0">
-        <div className="text-base leading-tight font-bold">{t(L.title, locale)}</div>
-        <div className="truncate text-[11px] text-white/80">{termLine}</div>
+      <div className="flex min-w-0 items-center gap-3">
+        <ItKmitlLogoSvg monochrome="#ffffff" className="size-8" />
+        <span aria-hidden className="h-8 w-px shrink-0 bg-white/25" />
+        <div className="min-w-0">
+          <div className="text-base leading-tight font-bold">{t(L.title, locale)}</div>
+          <div className="truncate text-[11px] text-white/80">{termLine}</div>
+        </div>
       </div>
       {showBadge && person && (
         <div className="flex min-w-0 max-w-full items-center gap-2 rounded-full bg-white py-1 pr-3.5 pl-1 text-slate-900">
@@ -152,12 +159,19 @@ export function TimetableGrid({
                 <div
                   role="rowheader"
                   className={cn(
-                    "sticky left-0 z-20 flex items-center justify-center border-r border-border bg-card text-xs font-semibold text-foreground",
+                    "sticky left-0 z-20 flex items-center justify-center border-r border-border bg-card",
                     d > 0 && "border-t",
                   )}
                   style={{ gridColumn: 1, gridRow: d + 2 }}
                 >
-                  {t(DAY_LABEL_SHORT[day], locale)}
+                  <span
+                    className={cn(
+                      "inline-flex min-w-8 items-center justify-center rounded-full px-2 py-0.5 text-xs font-semibold",
+                      DAY_TONE[day].className.label,
+                    )}
+                  >
+                    {t(DAY_LABEL_SHORT[day], locale)}
+                  </span>
                 </div>
                 {hours.map((h, i) => (
                   <div
@@ -177,6 +191,7 @@ export function TimetableGrid({
               const isClash = clashing.has(key);
               const isActive = activeCourseCode === s.courseCode;
               const name = courseTitle(s.courseCode, s.courseNameEn);
+              const where = slotPlace(s);
               const [head, tail] = courseTitleLines(
                 s.courseCode,
                 s.courseNameEn,
@@ -189,12 +204,13 @@ export function TimetableGrid({
                   role="gridcell"
                   title={`${name} · ${s.courseNameTh}`}
                   onClick={() => onSelectSlot?.(s)}
-                  aria-label={`${name}, ${s.type === "ปฏิบัติ" ? "Lab" : "Lecture"} sec ${s.section}, ${s.timeStr}, ${s.room}`}
+                  aria-label={`${name}, ${s.type === "ปฏิบัติ" ? "Lab" : "Lecture"} sec ${s.section}, ${s.timeStr}, ${where.room} ${t(where.place, locale)}`}
                   className={cn(
-                    "z-10 m-1 flex min-w-0 cursor-pointer flex-col gap-1 overflow-hidden rounded-lg border bg-background px-2.5 py-2 text-left transition-colors",
-                    "border-border hover:border-primary/60 focus-visible:border-primary focus-visible:outline-none",
-                    isActive && "border-primary",
-                    isClash && "border-destructive/70",
+                    "z-10 m-1 flex min-w-0 cursor-pointer flex-col gap-1 overflow-hidden rounded-lg border px-2.5 py-2 text-left transition-colors",
+                    DAY_TONE[s.day].className.block,
+                    "hover:border-primary/60 focus-visible:border-primary focus-visible:outline-none dark:hover:border-primary/60",
+                    isActive && "border-primary dark:border-primary",
+                    isClash && "border-destructive/70 dark:border-destructive/70",
                   )}
                   style={place}
                 >
@@ -211,19 +227,27 @@ export function TimetableGrid({
                       <span className="truncate font-normal text-foreground/65">{tail}</span>
                     )}
                   </span>
-                  <span className="mt-auto flex w-full min-w-0 items-center justify-between gap-2 text-[10px] tabular-nums text-muted-foreground">
-                    <span className="min-w-0 truncate">
-                      {compactTime(s.timeStr)} · {s.room}
+                  <span className="mt-auto flex w-full min-w-0 flex-col gap-0.5">
+                    <span className="flex w-full min-w-0 items-baseline gap-1.5 text-[10.5px] leading-tight">
+                      <span className="shrink-0 font-semibold tracking-[-0.01em] text-foreground/85">
+                        {where.room}
+                      </span>
+                      <span className="min-w-0 truncate font-normal text-muted-foreground">
+                        {t(where.place, locale)}
+                      </span>
                     </span>
-                    <span
-                      className={cn(
-                        "shrink-0",
-                        isClash && "font-semibold text-destructive",
-                      )}
-                    >
-                      {isClash
-                        ? t(L.clash, locale)
-                        : sectionLabel(s)}
+                    <span className="flex w-full min-w-0 items-center justify-between gap-2 text-[10px] leading-tight tabular-nums text-muted-foreground/90">
+                      <span className="min-w-0 truncate">{compactTime(s.timeStr)}</span>
+                      <span
+                        className={cn(
+                          "shrink-0",
+                          isClash && "font-semibold text-destructive",
+                        )}
+                      >
+                        {isClash
+                          ? t(L.clash, locale)
+                          : sectionLabel(s)}
+                      </span>
                     </span>
                   </span>
                 </button>

@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { t, useLocale, type LText } from "@/lib/i18n";
 import { courseHref, resolveCourse } from "@/lib/courses/catalog";
 import { getCourseSectionMeetingTimeline } from "@/lib/schedule/ics-export";
+import { formatRoom } from "@/lib/schedule/rooms";
 import type {
   SectionEntry,
   SectionType,
@@ -74,7 +75,19 @@ function SectionBlock({ sec }: { sec: SectionEntry }) {
         </span>
       </Row>
       <Row label={t(L.room, locale)}>
-        {ts.room} <span className="text-muted-foreground">({ts.building})</span>
+        {(() => {
+          const where = formatRoom(ts.room, ts.building);
+          return (
+            <>
+              <span className="font-semibold">{where.room}</span>
+              <span className="text-muted-foreground">
+                {" · "}
+                {t(where.building.fullName, locale)}
+                {where.floor !== null && ` ${locale === "th" ? "ชั้น" : "floor"} ${where.floor}`}
+              </span>
+            </>
+          );
+        })()}
       </Row>
       <Row label={t(L.instructors, locale)}>
         <ul className="space-y-0.5">

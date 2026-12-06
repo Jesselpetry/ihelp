@@ -6,6 +6,7 @@ import { SURFACE } from "@/components/course-hub-shared";
 import { CourseCodeBadge } from "@/components/grades/course-code-badge";
 import { Button } from "@/components/ui/button";
 import { CourseScheduleModal } from "./course-schedule-modal";
+import { formatRoom } from "@/lib/schedule/rooms";
 import type { SectionEntry, TimetableCourse } from "@/lib/schedule/types";
 
 /**
@@ -99,12 +100,12 @@ function SectionSelectTable({
                   <td className="py-3 px-3.5 whitespace-nowrap">
                     <div className="flex items-center gap-1.5">
                       <DoorClosed className="size-3.5 shrink-0 text-primary" />
-                      <span className="font-medium text-foreground">{sec.timeSlot.room}</span>
+                      <span className="font-medium text-foreground">{formatRoom(sec.timeSlot.room, sec.timeSlot.building).room}</span>
                     </div>
                   </td>
 
                   <td className="py-3 px-3.5 whitespace-nowrap text-muted-foreground font-medium">
-                    {sec.timeSlot.building}
+                    {formatRoom(sec.timeSlot.room, sec.timeSlot.building).building.name.th}
                   </td>
 
                   <td className="py-3 px-3.5">

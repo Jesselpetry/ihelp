@@ -108,7 +108,7 @@ Node — use `bun run dev`, never `bun --bun next`.
 | Quiz banks | `lib/quiz/*.ts`, notes in `data/it-kmitl/<subject>/` | `content:check` |
 | Grade calculator — Y1-S1 presets, score categories, cutoffs, arithmetic parser | `lib/exams/grade-calculator.ts` | `tsc` |
 | Exam schedule & room seating map — schedules, seat mapping, sound alert | `lib/exams/schedule.ts`, `components/exams/room-seating-chart.tsx` | `tsc` |
-| Timetable & Schedule planner — term registry, courses, section times, presets, meeting calendar | `lib/schedule/registry.ts`, `y1s2-data.ts`, `semester-dates.ts` | `schedule:audit`, `tsc` |
+| Timetable & Schedule planner — term registry, courses, section times, presets, meeting calendar, room/building names | `lib/schedule/registry.ts`, `y1s2-data.ts`, `semester-dates.ts`, `rooms.ts` | `schedule:audit`, `tsc` |
 | Help desk chat — written FAQs, file search patterns, security guard | `lib/chat/faq.ts`, `lib/chat/file-search.ts`, `lib/chat/guard.ts` | `tsc` |
 | Site identity, metadata, URLs, branding | `lib/site.ts` | `tsc` |
 | Dark theme tokens & palette | `app/globals.css` | `bun run build` |

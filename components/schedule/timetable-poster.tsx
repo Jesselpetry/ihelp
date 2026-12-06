@@ -7,15 +7,18 @@ import {
   DAYS_OF_WEEK,
   type ScheduledClassSlot,
 } from "@/lib/schedule/y1s2-data";
+import { ItKmitlLogoSvg } from "@/components/it-kmitl-badge";
 import { QrMark } from "./timetable-qr";
 import {
   DAY_LABEL_SHORT,
+  DAY_TONE,
   compactTime,
   courseTitleLines,
   getGridHourRange,
   hourLabel,
   placeSlot,
   sectionLabel,
+  slotPlace,
   slotDurationHours,
   slotKey,
 } from "./timetable-layout";
@@ -55,8 +58,6 @@ const C = {
   line: "#e4e7ec",
   surface: "#ffffff",
   page: "#f5f7fb",
-  blockBg: "#f7f8fa",
-  blockLine: "#e1e4ea",
 };
 
 export const TimetablePoster = forwardRef<
@@ -78,8 +79,9 @@ export const TimetablePoster = forwardRef<
   ref,
 ) {
   const { width, height } = POSTER_SIZES[size];
-  // Type scale: 1 at 1600 px wide, so A4 portrait stays legible when printed.
-  const k = Math.min(1.2, Math.max(0.8, width / 1600));
+  // Type scale: 1 at 1600 px wide or 1080 px tall, whichever is tighter, so
+  // a 16:9 page keeps room for every block line and A4 portrait stays legible.
+  const k = Math.min(1.2, Math.max(0.8, Math.min(width / 1600, height / 1080)));
   const px = (n: number) => Math.round(n * k);
   const pad = px(48);
   const { startHour, hours } = getGridHourRange(slots);
@@ -159,12 +161,18 @@ export const TimetablePoster = forwardRef<
             flexShrink: 0,
           }}
         >
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: px(34), fontWeight: 700, lineHeight: 1.15 }}>
-              {locale === "th" ? "ตารางเรียน" : "Timetable"}
+          <div style={{ display: "flex", alignItems: "center", gap: px(20), minWidth: 0 }}>
+            <div style={{ width: px(60), height: px(60), flexShrink: 0 }}>
+              <ItKmitlLogoSvg monochrome="#ffffff" className="size-full" />
             </div>
-            <div style={{ fontSize: px(16), opacity: 0.8, marginTop: px(4), ...ellipsis }}>
-              {termLabel} · {subtitle}
+            <div style={{ width: 1, alignSelf: "stretch", background: "rgba(255, 255, 255, 0.28)", flexShrink: 0 }} />
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: px(34), fontWeight: 700, lineHeight: 1.15 }}>
+                {locale === "th" ? "ตารางเรียน" : "Timetable"}
+              </div>
+              <div style={{ fontSize: px(16), opacity: 0.8, marginTop: px(4), ...ellipsis }}>
+                {termLabel} · {subtitle}
+              </div>
             </div>
           </div>
 
@@ -276,11 +284,22 @@ export const TimetablePoster = forwardRef<
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: px(17),
-                  fontWeight: 600,
                 }}
               >
-                {t(DAY_LABEL_SHORT[day], locale)}
+                <span
+                  style={{
+                    minWidth: px(44),
+                    padding: `${px(4)}px ${px(12)}px`,
+                    borderRadius: 999,
+                    background: DAY_TONE[day].hex.label,
+                    color: DAY_TONE[day].hex.labelText,
+                    fontSize: px(17),
+                    fontWeight: 600,
+                    textAlign: "center",
+                  }}
+                >
+                  {t(DAY_LABEL_SHORT[day], locale)}
+                </span>
               </div>
               {hours.map((h, i) => (
                 <div
@@ -299,6 +318,7 @@ export const TimetablePoster = forwardRef<
             const place = placeSlot(s, startHour);
             if (!place) return null;
             const [head, tail] = courseTitleLines(s.courseCode, s.courseNameEn, slotDurationHours(s));
+            const where = slotPlace(s);
             return (
               <div
                 key={slotKey(s)}
@@ -308,8 +328,8 @@ export const TimetablePoster = forwardRef<
                     : place),
                   margin: px(6),
                   padding: `${px(10)}px ${px(14)}px`,
-                  background: C.blockBg,
-                  border: `1px solid ${C.blockLine}`,
+                  background: DAY_TONE[s.day].hex.bg,
+                  border: `1px solid ${DAY_TONE[s.day].hex.line}`,
                   borderRadius: px(12),
                   display: "flex",
                   flexDirection: "column",
@@ -325,22 +345,29 @@ export const TimetablePoster = forwardRef<
                     <span style={{ fontWeight: 400, color: C.inkSoft, ...ellipsis }}>{tail}</span>
                   )}
                 </div>
-                <div
-                  style={{
-                    marginTop: "auto",
-                    display: "flex",
-                    flexDirection: vertical ? "column" : "row",
-                    justifyContent: "space-between",
-                    gap: vertical ? px(2) : px(8),
-                    fontSize: px(13),
-                    color: C.muted,
-                    fontVariantNumeric: "tabular-nums",
-                  }}
-                >
-                  <span style={ellipsis}>
-                    {compactTime(s.timeStr)} · {s.room}
-                  </span>
-                  <span style={{ whiteSpace: "nowrap" }}>{sectionLabel(s)}</span>
+                <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: px(3), minWidth: 0 }}>
+                  <div style={{ display: "flex", alignItems: "baseline", gap: px(8), minWidth: 0, lineHeight: 1.25 }}>
+                    <span style={{ fontSize: px(15), fontWeight: 600, color: C.ink, letterSpacing: "-0.01em", flexShrink: 0 }}>
+                      {where.room}
+                    </span>
+                    <span style={{ fontSize: px(14), fontWeight: 400, color: C.muted, ...ellipsis }}>
+                      {t(where.place, locale)}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      gap: px(8),
+                      fontSize: px(13),
+                      lineHeight: 1.25,
+                      color: C.muted,
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    <span style={ellipsis}>{compactTime(s.timeStr)}</span>
+                    <span style={{ whiteSpace: "nowrap" }}>{sectionLabel(s)}</span>
+                  </div>
                 </div>
               </div>
             );
@@ -360,10 +387,32 @@ export const TimetablePoster = forwardRef<
           flexShrink: 0,
         }}
       >
-        <span>
-          {summary}
-          {!qr && ` · ${siteLabel}`}
-        </span>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: px(10),
+            background: "#ffffff",
+            border: `1px solid ${C.line}`,
+            borderRadius: 999,
+            padding: `${px(6)}px ${px(20)}px ${px(6)}px ${px(6)}px`,
+            boxShadow: "0 1px 3px rgba(16, 24, 40, 0.10), 0 1px 2px rgba(16, 24, 40, 0.06)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- captured by html-to-image, which needs a plain <img> */}
+          <img
+            src="/favicon.png"
+            alt=""
+            style={{ width: px(30), height: px(30), borderRadius: px(8), display: "block" }}
+          />
+          <span style={{ fontSize: px(15), fontWeight: 700, color: C.ink }}>iHelp</span>
+          {!qr && (
+            <span style={{ fontSize: px(14), color: C.muted }}>{siteLabel}</span>
+          )}
+          <span style={{ width: 1, height: px(18), background: C.line }} />
+          <span style={{ fontSize: px(14), color: C.inkSoft }}>{summary}</span>
+        </div>
         {qrCard}
       </div>
     </div>

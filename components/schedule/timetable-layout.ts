@@ -5,6 +5,7 @@
  * the data.
  */
 import type { LText } from "@/lib/ltext";
+import { formatRoom } from "@/lib/schedule/rooms";
 import type { DayOfWeek } from "@/lib/schedule/types";
 import {
   DAYS_OF_WEEK,
@@ -25,6 +26,56 @@ export const DAY_LABEL_LONG: Record<DayOfWeek, LText> = {
   พุธ: { th: "พุธ", en: "Wednesday" },
   พฤหัสบดี: { th: "พฤหัสบดี", en: "Thursday" },
   ศุกร์: { th: "ศุกร์", en: "Friday" },
+};
+
+/**
+ * Thai day colours (สีประจำวัน) in pastel: Monday yellow, Tuesday pink,
+ * Wednesday green, Thursday orange, Friday blue. `hex` is for the saved file
+ * (fixed colours, white paper); `className` is for the on-screen grid, with a
+ * faint tint in dark mode so the charcoal theme stays neutral.
+ */
+export const DAY_TONE: Record<
+  DayOfWeek,
+  {
+    hex: { bg: string; line: string; label: string; labelText: string };
+    className: { block: string; label: string };
+  }
+> = {
+  จันทร์: {
+    hex: { bg: "#fffbe6", line: "#f3e3a1", label: "#fdf1bf", labelText: "#7a5d00" },
+    className: {
+      block: "bg-yellow-50 border-yellow-200 dark:bg-yellow-300/[0.07] dark:border-yellow-300/20",
+      label: "bg-yellow-100 text-yellow-800 dark:bg-yellow-300/15 dark:text-yellow-200",
+    },
+  },
+  อังคาร: {
+    hex: { bg: "#fdf0f5", line: "#f2c9da", label: "#fbdbe8", labelText: "#9d2a5a" },
+    className: {
+      block: "bg-pink-50 border-pink-200 dark:bg-pink-300/[0.07] dark:border-pink-300/20",
+      label: "bg-pink-100 text-pink-800 dark:bg-pink-300/15 dark:text-pink-200",
+    },
+  },
+  พุธ: {
+    hex: { bg: "#ecf8f0", line: "#bfe3cb", label: "#d3efdc", labelText: "#1f6b3a" },
+    className: {
+      block: "bg-green-50 border-green-200 dark:bg-green-300/[0.07] dark:border-green-300/20",
+      label: "bg-green-100 text-green-800 dark:bg-green-300/15 dark:text-green-200",
+    },
+  },
+  พฤหัสบดี: {
+    hex: { bg: "#fff3e8", line: "#f6d1ad", label: "#fde1c7", labelText: "#9a4a0c" },
+    className: {
+      block: "bg-orange-50 border-orange-200 dark:bg-orange-300/[0.07] dark:border-orange-300/20",
+      label: "bg-orange-100 text-orange-800 dark:bg-orange-300/15 dark:text-orange-200",
+    },
+  },
+  ศุกร์: {
+    hex: { bg: "#ebf4fd", line: "#bcd8f2", label: "#d6e8fa", labelText: "#1d4f86" },
+    className: {
+      block: "bg-sky-50 border-sky-200 dark:bg-sky-300/[0.07] dark:border-sky-300/20",
+      label: "bg-sky-100 text-sky-800 dark:bg-sky-300/15 dark:text-sky-200",
+    },
+  },
 };
 
 export const TYPE_LABEL: Record<ScheduledClassSlot["type"], LText> = {
@@ -111,6 +162,23 @@ const COURSE_TITLE_OVERRIDES: Record<string, string> = {
 /** Duration of a class slot in hours (e.g. 2 or 3). */
 export function slotDurationHours(s: ScheduledClassSlot): number {
   return (minutesOf(s.endHour, s.endMinute) - minutesOf(s.startHour, s.startMinute)) / 60;
+}
+
+/**
+ * A block's place line: the room ("M22", "D304A", "Slope") and where it is
+ * ("คณะไอที", "ตึกพระเทพ", plus the floor when known). Names come from
+ * `lib/schedule/rooms.ts`.
+ */
+export function slotPlace(s: ScheduledClassSlot): { room: string; place: LText } {
+  const { room, floor, building } = formatRoom(s.room, s.building);
+  if (floor === null) return { room, place: building.name };
+  return {
+    room,
+    place: {
+      th: `${building.name.th} ชั้น ${floor}`,
+      en: `${building.name.en ?? building.name.th}, floor ${floor}`,
+    },
+  };
 }
 
 /** "Sec 1" for a lecture, "Lab · Sec 4" for a lab — short enough for a 2-hour block. */
