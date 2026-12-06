@@ -145,7 +145,7 @@ iHelp พัฒนาขึ้นด้วยเทคโนโลยีเว�
 ระบบจำลองตารางเรียนเพื่อจัดเซกชันและวางแผนก่อนลงทะเบียนเรียนจริง (`/schedule`):
 - **Multi-Term Registry**: รองรับข้อมูลหลายภาคการศึกษาผ่าน `lib/schedule/registry.ts` เช่น ภาคการศึกษา 1/2569, 2/2569 และพร้อมขยายสำหรับปีต่อๆ ไป
 - **Overlap & Conflict Engine**: ตรวจสอบเวลาเรียนและเวลาสอบที่ทับซ้อนกัน แจ้งเตือนเมื่อมีการชนกันของเซกชัน
-- **Weekly Grid (`components/schedule/timetable-grid.tsx`)**: ตารางรายสัปดาห์ จ.–ศ. แบบ fixed-size (ช่องชั่วโมงกว้างเท่ากัน ช่วงเวลาปรับตามข้อมูล) กดบล็อกวิชาเพื่อเปิด Drawer รายละเอียด (`course-detail-drawer.tsx`)
+- **Weekly Grid (`components/schedule/timetable-grid.tsx`)**: ตารางรายสัปดาห์ จ.–ศ. แบบ fixed-size (ช่องชั่วโมงกว้างเท่ากัน ช่วงเวลาปรับตามข้อมูล) กดบล็อกวิชาเพื่อเปิด Drawer รายละเอียด (`course-detail-drawer.tsx`) มีแถบหัว gradient + badge ผู้ใช้อยู่บนสุด และบันทึกเป็น PNG/PDF ขนาด 16:9 หรือ A4 แนวนอน/แนวตั้ง หน้าตาเดียวกับบนจอ พร้อม QR Code มุมขวาล่าง (เลือกได้) (`timetable-export-dialog.tsx`, `timetable-poster.tsx`, `timetable-qr.tsx`)
 - **Registrar Import (`lib/schedule/regis-import.ts`)**: วาง JSON `get-regis-result` จาก regis.reg.kmitl.ac.th เพื่อเลือก section ตามที่ลงทะเบียนจริง (ทำงานในเบราว์เซอร์เท่านั้น) และ `bun run schedule:audit -- --regis <file>` สำหรับตรวจข้อมูลทั้งชุด
 - **Export & Share**: บันทึกภาพตารางเรียน ส่งออกปฏิทินไฟล์ `.ics` (iCalendar RFC 5545) พร้อมคำนวณวันหยุดราชการไทยและสัปดาห์สอบกลางภาค และหน้าต่าง Modal แสดงตารางวัน-เวลาเรียนจริง 15 สัปดาห์
 

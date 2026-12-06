@@ -14,6 +14,23 @@
 
 ## [Unreleased]
 
+## [1.8.0] - 6 ธันวาคม 2569
+
+### เพิ่ม
+
+- **บันทึกตารางเรียนเป็น PNG/PDF แบบเลือกขนาดได้ (`components/schedule/timetable-export-dialog.tsx`, `timetable-poster.tsx`) (โดย @Jesselpetry & Claude)** — เลือก 16:9, A4 แนวนอน หรือ A4 แนวตั้ง (สลับแกนให้วันเรียงแนวนอน) พร้อมตัวอย่างก่อนบันทึก ไฟล์มีแถบหัว gradient ของ iHelp และ badge รูปโปรไฟล์ + ชื่อจริงของผู้ที่ล็อกอิน หน้าตาเดียวกับตารางบนหน้าเว็บ (แถบหัวกับตารางอยู่ในกรอบเดียวกัน)
+- **QR Code มุมขวาล่างของไฟล์ที่บันทึก (`components/schedule/timetable-qr.tsx`) (โดย @Jesselpetry & Claude)** — ติ๊กเลือกได้ในหน้าบันทึก การ์ดสีขาวมีเงาพร้อม QR แบบมุมมน "สแกนดูตารางเรียน หรือเข้าเว็บ iHelp" ลิงก์ไปที่ `/schedule?id=<รหัส>` เมื่อ section ตรงกับกลุ่มเรียนของรหัสนั้น ไม่งั้นลิงก์ไปหน้าตารางเรียน
+
+### ปรับปรุง
+
+- **บล็อกวิชาในตารางรายสัปดาห์ (`components/schedule/timetable-grid.tsx`, `timetable-layout.ts`) (โดย @Jesselpetry & Claude)** — ใช้ชื่อวิชาภาษาอังกฤษเต็ม ชื่อยาวแบ่ง 2 บรรทัด (บรรทัดแรกตัวหนา บรรทัดสองน้ำหนักเบากว่า) ชื่อสั้นอยู่บรรทัดเดียว ตัดตัวย่อและตัวอักษรสีฟ้าออก ย้าย Section ไปชิดขวา และตัดป้าย "พัก" ช่วงเที่ยงออก
+- **แถบหัวตารางเรียนบนหน้าเว็บ (`components/schedule/timetable-grid.tsx`) (โดย @Jesselpetry & Claude)** — ตารางรายสัปดาห์มีแถบ gradient ของ iHelp อยู่บนสุดแบบเดียวกับไฟล์ที่บันทึก: หัวข้อ "ตารางเรียน", ภาคเรียน และ badge รูปโปรไฟล์ + ชื่อจริง + รหัสนักศึกษาของผู้ที่ล็อกอิน (ผู้ที่ไม่ได้ล็อกอินเห็นแค่หัวข้อและภาคเรียน)
+
+### แก้ไข
+
+- **ปุ่มบันทึกตารางเป็นรูปไม่ทำงาน (โดย @Jesselpetry & Claude)** — `html2canvas` อ่านสี `oklch` ของ Tailwind 4 ไม่ได้จึงไม่มีไฟล์ออกมา เปลี่ยนเป็น `html-to-image` + `jspdf` (โหลดเมื่อกดบันทึกเท่านั้น)
+- **ชื่อวิชา BFIT ที่สำนักทะเบียนตัดไว้ (โดย @Jesselpetry & Claude)** — แสดงเต็มเป็น "Business Fundamentals for Information Technology"
+
 ## [1.7.0] - 6 ธันวาคม 2569
 
 **ผู้ร่วมพัฒนา:** Chatan Petry ([@Jesselpetry](https://github.com/Jesselpetry), IG: [@chatann_](https://instagram.com/chatann_)) & Claude

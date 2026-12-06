@@ -36,7 +36,10 @@ import {
 import { CourseDetailDrawer } from "./course-detail-drawer";
 import { RegisImportDialog } from "./regis-import-dialog";
 import { ScheduleBanner } from "./schedule-banner";
+import { TimetableExportDialog } from "./timetable-export-dialog";
 import { TimetableGrid } from "./timetable-grid";
+import type { PosterPerson } from "./timetable-poster";
+import { SITE } from "@/lib/site";
 import { ScheduleCourseAccordion } from "./schedule-course-accordion";
 import { ScheduleExportCard } from "./schedule-export-card";
 import { ScheduleSidebar } from "./schedule-sidebar";
@@ -78,6 +81,14 @@ function getServerSelection(
     if (matched) return matched.selections;
   }
   return null;
+}
+
+function sameSelection(a: UserScheduleSelection, b: UserScheduleSelection): boolean {
+  const same = (x: Record<string, number>, y: Record<string, number>) => {
+    const keys = Object.keys(x);
+    return keys.length === Object.keys(y).length && keys.every((k) => x[k] === y[k]);
+  };
+  return same(a.theory, b.theory) && same(a.lab, b.lab);
 }
 
 function getInitialSelection(
@@ -470,6 +481,33 @@ export function ScheduleHub({
     if (course) setDrawer({ course, type: slot.type });
   }
 
+  // The export badge shows the signed-in student on their own timetable, or
+  // just the looked-up ID when someone else's is on screen.
+  const viewingOwn =
+    isSignedIn &&
+    Boolean(viewer.studentId) &&
+    (!activeStudentId || activeStudentId === viewer.studentId);
+  const posterPerson: PosterPerson | null = viewingOwn
+    ? {
+        name: viewer.fullName,
+        studentId: viewer.studentId,
+        avatarUrl: viewer.avatarUrl,
+        initial: viewer.avatarInitial,
+      }
+    : activeStudentId
+      ? { name: null, studentId: activeStudentId, avatarUrl: null, initial: "" }
+      : null;
+  const posterSubtitle = `IT KMITL · ${locale === "th" ? termInfo.subtitleTh : termInfo.subtitleEn}`;
+  const posterTermLine = `${locale === "th" ? termInfo.labelTh : termInfo.labelEn} · ${posterSubtitle}`;
+  const siteHost = SITE.url.replace(/^https?:\/\//, "");
+  // The QR opens this exact timetable only when `?id=` reproduces it (the
+  // group preset, untouched); otherwise it opens the planner itself.
+  const idPreset = getServerSelection(activeStudentId, presets, termData.getStudentGroup);
+  const qrUrl =
+    activeStudentId && idPreset && sameSelection(idPreset, selection)
+      ? `${SITE.url}/schedule?id=${activeStudentId}`
+      : `${SITE.url}/schedule`;
+
   function handleImportSelection(next: UserScheduleSelection) {
     setActiveGroup(null);
     setSearchFeedback(null);
@@ -552,11 +590,23 @@ export function ScheduleHub({
                 </div>
               }
             />
+            <div className="flex justify-end">
+              <TimetableExportDialog
+                slots={slots}
+                termLabel={locale === "th" ? termInfo.labelTh : termInfo.labelEn}
+                subtitle={posterSubtitle}
+                person={posterPerson}
+                summary={`${totalCredits} ${t(L.credits, locale)} · ${courses.length} ${t(L.courses, locale)}`}
+                siteLabel={siteHost}
+                fileStem={`ihelp-timetable-${termInfo.id}`}
+                qrUrl={qrUrl}
+              />
+            </div>
             <TimetableGrid
               slots={slots}
               onSelectSlot={handleSelectSlot}
               activeCourseCode={drawer?.course.code ?? null}
-              fileName={`ihelp-timetable-${termInfo.id}.png`}
+              header={{ termLine: posterTermLine, person: posterPerson }}
             />
           </section>
 
