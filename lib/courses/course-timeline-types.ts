@@ -10,12 +10,20 @@ export interface CourseWeekCardData {
   scope: "midterm" | "final" | "all";
   docSlug?: string;
   readerHref?: string;
+  /** Lecture decks filed under this week. */
   slidesCount: number;
+  /** Worksheets, labs and practice sets. */
   handoutsCount: number;
+  /** Cheatsheets, recap sheets and handwritten notes. */
+  summaryCount: number;
   totalFiles: number;
   quizCount: number;
   videoUrl?: string;
   hasDoc: boolean;
+  /** ISO date of the class, for courses running this term (shows "this week"). */
+  date?: string;
+  /** Not yet released on the course site. */
+  upcoming?: boolean;
 }
 
 export interface CourseMilestoneCardAction {

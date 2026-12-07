@@ -100,6 +100,7 @@ Node — use `bun run dev`, never `bun --bun next`.
 | What a course's 11 modules show | `lib/courses/course-bindings.ts` | `readiness`, `library:index` |
 | Course overview page | `content/courses/<dir>/summary.md` ([standard](./docs/COURSE_OVERVIEW_STANDARD.md)) | `content:check` |
 | Weekly pages (ITF, ICS) | `content/courses/<dir>/archive/weekNN.md` | `library:index`, `library:audit` |
+| PSTAT weeks — titles, dates, scope, Lecture Notes chapter, `released` | `lib/courses/pstat-weeks.ts` (one source for the week view and the weekly pages; routine in [docs/PSTAT_WEEKLY_UPDATE.md](./docs/PSTAT_WEEKLY_UPDATE.md)) | `library:index` |
 | Week titles (ITF, ICS) — declared **twice** | `ITF_WEEKS` / `ICS_LOGIC_WEEKS` / `ICS_SESSIONS` in `course-bindings.ts` **and** `ITF_SCHEDULE` / `ICS_SCHEDULE` in `lib/library/course-weeks.ts` | change both, then `library:index` |
 | Notes for content builders (never rendered) | `content/courses/<dir>/blueprint.md` | — |
 | Library card metadata — titles, scope, week, edition, `sourceUrl` | `lib/library/subject-library.ts` | `library:build`, `library:audit` |
@@ -191,6 +192,7 @@ Known baseline (16 Oct 2026): `bun run lint` already exits 1 — 13 errors in th
 | [CONTRIBUTING.md](./CONTRIBUTING.md) · [docs/FULL_CONTRIBUTING.md](./docs/FULL_CONTRIBUTING.md) | the contribution workflow, task by task |
 | [FILE_STRUCTURE.md](./docs/FILE_STRUCTURE.md) | paths, naming, scope taxonomy, generated files |
 | [docs/DROPZONE_SOP.md](./docs/DROPZONE_SOP.md) | filing a pile of raw course files |
+| [docs/PSTAT_WEEKLY_UPDATE.md](./docs/PSTAT_WEEKLY_UPDATE.md) | adding a new PSTAT week from Google Classroom (Chrome prompt + repo steps) |
 | [docs/COURSE_OVERVIEW_STANDARD.md](./docs/COURSE_OVERVIEW_STANDARD.md) | the `summary.md` / `blueprint.md` contract |
 | [docs/LEARNING_BLUEPRINT.md](./docs/LEARNING_BLUEPRINT.md) | the 11-module spine, bindings, readiness |
 | [docs/Current_Architecture_Report.md](./docs/Current_Architecture_Report.md) | architecture review and known inconsistencies |

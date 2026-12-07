@@ -1,5 +1,6 @@
 import type { CourseSchedule, CourseWeek } from "@/lib/library/subject-library-ui";
 import { PSCP_WEEKS } from "@/lib/pscp/pscp-weeks";
+import { PSTAT_WEEKS } from "@/lib/courses/pstat-weeks";
 
 /**
  * Week-by-week schedules for the courses whose library opens on the week view.
@@ -155,33 +156,35 @@ const MFIT_SCHEDULE: CourseSchedule = {
   ],
 };
 
+/**
+ * PSTAT follows the 2/2569 syllabus handed out on Google Classroom (15 teaching
+ * weeks; midterm 4 Feb 2570 after week 8, final 8 Apr 2570). The slide decks are
+ * numbered by lecture and already match these weeks; the Lecture Notes and
+ * exercise sets are numbered by chapter (ch. 10 spans weeks 10–11, ch. 13 spans
+ * weeks 14–15), so their cards carry the week explicitly. The weeks themselves
+ * live in lib/courses/pstat-weeks.ts, shared with the weekly pages; a week stays
+ * `upcoming` until its `released` flag flips in the weekly import
+ * (docs/PSTAT_WEEKLY_UPDATE.md).
+ */
 const PSTAT_SCHEDULE: CourseSchedule = {
+  source: "https://classroom.google.com/c/ODkzOTQ1OTkwMjgy",
   parts: {
     midterm: {
       label: { th: "ขอบเขตกลางภาค", en: "Midterm scope" },
-      detail: { th: "บทที่ 1–7 (ความน่าจะเป็น, ตัวแปรสุ่มร่วม)", en: "Chapters 1–7 (Probability, Joint RV)" },
+      detail: { th: "สัปดาห์ที่ 1–7 · ความน่าจะเป็นและตัวแปรสุ่ม", en: "Weeks 1–7 · Probability & random variables" },
     },
     final: {
       label: { th: "ขอบเขตปลายภาค", en: "Final scope" },
-      detail: { th: "บทที่ 8–13 (ตัวแปรสุ่มต่อเนื่อง, สถิติอนุมาน)", en: "Chapters 8–13 (Continuous RV, Inferential Stat)" },
+      detail: { th: "สัปดาห์ที่ 8–15 · สถิติ การอนุมาน และการถดถอย", en: "Weeks 8–15 · Statistics, inference & regression" },
     },
   },
-  weeks: [
-    { week: 1, scope: "midterm", title: { th: "ความน่าจะเป็นเบื้องต้นและแซมเปิลสเปซ", en: "Basic Probability & Sample Space" } },
-    { week: 2, scope: "midterm", title: { th: "การนับ การเรียงสับเปลี่ยน และการจัดหมู่", en: "Combinatorial Analysis & Counting" } },
-    { week: 3, scope: "midterm", title: { th: "ความน่าจะเป็นแบบมีเงื่อนไขและกฎของเบส์", en: "Conditional Probability & Bayes' Rule" } },
-    { week: 4, scope: "midterm", title: { th: "ตัวแปรสุ่มไม่ต่อเนื่องและการแจกแจงความน่าจะเป็น", en: "Discrete Random Variables & PMF" } },
-    { week: 5, scope: "midterm", title: { th: "ค่าคาดหมาย ความแปรปรวน และโมเมนต์", en: "Expected Value, Variance & Moments" } },
-    { week: 6, scope: "midterm", title: { th: "การแจกแจงไม่ต่อเนื่องที่สำคัญ (ทวินาม, ปัวซง)", en: "Common Discrete Distributions (Binomial, Poisson)" } },
-    { week: 7, scope: "midterm", title: { th: "ตัวแปรสุ่มร่วมและการแจกแจงร่วม", en: "Joint Probability Distributions" } },
-    { week: 8, scope: "final", title: { th: "ตัวแปรสุ่มต่อเนื่องและฟังก์ชันความหนาแน่น", en: "Continuous Random Variables & PDF" } },
-    { week: 9, scope: "final", title: { th: "การแจกแจงต่อเนื่องที่สำคัญ (ปกติ, เอกซ์โพเนนเชียล)", en: "Common Continuous Distributions (Normal, Exponential)" } },
-    { week: 10, scope: "final", title: { th: "ทฤษฎีบทขีดจำกัดส่วนกลางและการแจกแจงของตัวอย่าง", en: "Central Limit Theorem & Sampling Distributions" } },
-    { week: 11, scope: "final", title: { th: "การประมาณค่าและการหาช่วงความเชื่อมั่น", en: "Parameter Estimation & Confidence Intervals" } },
-    { week: 12, scope: "final", title: { th: "การทดสอบสมมติฐานทางสถิติ", en: "Hypothesis Testing" } },
-    { week: 13, scope: "final", title: { th: "การวิเคราะห์การถดถอยเชิงเส้นและสหสัมพันธ์", en: "Linear Regression & Correlation" } },
-    { week: 14, scope: "final", title: { th: "การถดถอยเชิงเส้นอย่างง่ายและการทบทวนปลายภาค", en: "Simple Linear Regression & Final Review" } },
-  ],
+  weeks: PSTAT_WEEKS.map(({ week, scope, title, released, date }) => ({
+    week,
+    scope,
+    title,
+    date,
+    ...(released ? {} : { upcoming: true }),
+  })),
 };
 
 export const COURSE_SCHEDULES: Record<string, CourseSchedule> = {

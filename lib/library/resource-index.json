@@ -5,15 +5,15 @@
   "totals": {
     "courses": 14,
     "coursesWithLibrary": 14,
-    "docs": 119,
-    "renderedDocs": 92,
-    "assets": 749,
-    "curated": 514,
+    "docs": 135,
+    "renderedDocs": 108,
+    "assets": 754,
+    "curated": 519,
     "generated": 235,
     "insider": 171,
-    "files": 732,
-    "sizeBytes": 1156892427,
-    "pages": 13620
+    "files": 737,
+    "sizeBytes": 1157940288,
+    "pages": 13679
   },
   "courses": {
     "ITF": {
@@ -3796,9 +3796,25 @@
         {
           "id": "syllabus_map",
           "segment": "map",
-          "status": "coming_soon",
-          "href": null,
-          "docs": []
+          "status": "available",
+          "href": "/courses/06066001-Probability-and-Statistics/map",
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week01.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week02.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week03.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week04.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week05.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week06.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week07.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week08.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week09.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week10.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week11.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week12.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week13.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week14.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week15.md"
+          ]
         },
         {
           "id": "deep_summary",
@@ -3806,7 +3822,7 @@
           "status": "available",
           "href": "/courses/06066001-Probability-and-Statistics/summary",
           "docs": [
-            "content/courses/06066001-Probability-and-Statistics/summary.md"
+            "content/courses/06066001-Probability-and-Statistics/study-guide.md"
           ]
         },
         {
@@ -3867,7 +3883,7 @@
         }
       ],
       "readiness": {
-        "available": 3,
+        "available": 4,
         "total": 11
       },
       "weeks": [
@@ -3875,13 +3891,19 @@
           "week": 1,
           "scope": "midterm",
           "title": {
-            "th": "ความน่าจะเป็นเบื้องต้นและแซมเปิลสเปซ",
-            "en": "Basic Probability & Sample Space"
+            "th": "แนวคิดพื้นฐานของความน่าจะเป็น",
+            "en": "Basic Concepts of Probability"
           },
           "upcoming": false,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week01.md"
+          ],
           "assets": [
+            "pstat-lec-week01-2569",
+            "pstat-note-lnotes01-2569",
+            "pstat-ex-set01-2569",
+            "pstat-ex-solution-set01-2569",
             "pstat-ex-01-practice-v2",
             "pstat-ex-01-practice",
             "pstat-ex-01",
@@ -3896,12 +3918,14 @@
           "week": 2,
           "scope": "midterm",
           "title": {
-            "th": "การนับ การเรียงสับเปลี่ยน และการจัดหมู่",
-            "en": "Combinatorial Analysis & Counting"
+            "th": "การนับและการคำนวณความน่าจะเป็นด้วยการนับ",
+            "en": "Combinatorial Analysis"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week02.md"
+          ],
           "assets": [
             "pstat-ex-02-practice",
             "pstat-ex-02",
@@ -3916,12 +3940,14 @@
           "week": 3,
           "scope": "midterm",
           "title": {
-            "th": "ความน่าจะเป็นแบบมีเงื่อนไขและกฎของเบส์",
-            "en": "Conditional Probability & Bayes' Rule"
+            "th": "ความน่าจะเป็นแบบมีเงื่อนไข กฎของเบส์ และความเป็นอิสระ",
+            "en": "Conditional Probability, Bayes' Rule & Independence"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week03.md"
+          ],
           "assets": [
             "pstat-ex-set03",
             "pstat-ex-solutions-probability",
@@ -3936,12 +3962,14 @@
           "week": 4,
           "scope": "midterm",
           "title": {
-            "th": "ตัวแปรสุ่มไม่ต่อเนื่องและการแจกแจงความน่าจะเป็น",
-            "en": "Discrete Random Variables & PMF"
+            "th": "ตัวแปรสุ่มไม่ต่อเนื่อง",
+            "en": "Discrete Random Variables"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
+          ],
           "assets": [
             "pstat-midterm-discreteprobdis-1",
             "pstat-ex-04",
@@ -3958,12 +3986,14 @@
           "week": 5,
           "scope": "midterm",
           "title": {
-            "th": "ค่าคาดหมาย ความแปรปรวน และโมเมนต์",
-            "en": "Expected Value, Variance & Moments"
+            "th": "ตัวแปรสุ่มไม่ต่อเนื่องหลายตัว",
+            "en": "Multiple Discrete Random Variables"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+          ],
           "assets": [
             "pstat-midterm-randomvariable-1",
             "pstat-ex-exercise-1-completed",
@@ -3981,12 +4011,14 @@
           "week": 6,
           "scope": "midterm",
           "title": {
-            "th": "การแจกแจงไม่ต่อเนื่องที่สำคัญ (ทวินาม, ปัวซง)",
-            "en": "Common Discrete Distributions (Binomial, Poisson)"
+            "th": "ตัวแปรสุ่มต่อเนื่อง",
+            "en": "Continuous Random Variables"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week06.md"
+          ],
           "assets": [
             "pstat-ex-set06",
             "pstat-ex-solution-set06",
@@ -4000,12 +4032,14 @@
           "week": 7,
           "scope": "midterm",
           "title": {
-            "th": "ตัวแปรสุ่มร่วมและการแจกแจงร่วม",
-            "en": "Joint Probability Distributions"
+            "th": "ตัวแปรสุ่มต่อเนื่องหลายตัว",
+            "en": "Multiple Continuous Random Variables"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week07.md"
+          ],
           "assets": [
             "pstat-lec-week07"
           ]
@@ -4014,12 +4048,14 @@
           "week": 8,
           "scope": "final",
           "title": {
-            "th": "ตัวแปรสุ่มต่อเนื่องและฟังก์ชันความหนาแน่น",
-            "en": "Continuous Random Variables & PDF"
+            "th": "สถิติเบื้องต้นและการนำเสนอข้อมูล",
+            "en": "Basic Statistics & Data Visualization"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week08.md"
+          ],
           "assets": [
             "pstat-ex-set08",
             "pstat-ex-solution-set08",
@@ -4033,12 +4069,14 @@
           "week": 9,
           "scope": "final",
           "title": {
-            "th": "การแจกแจงต่อเนื่องที่สำคัญ (ปกติ, เอกซ์โพเนนเชียล)",
-            "en": "Common Continuous Distributions (Normal, Exponential)"
+            "th": "การแจกแจงแบบปกติ",
+            "en": "Normal Distribution"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week09.md"
+          ],
           "assets": [
             "pstat-final-quiz3",
             "pstat-ex-set09",
@@ -4054,12 +4092,15 @@
           "week": 10,
           "scope": "final",
           "title": {
-            "th": "ทฤษฎีบทขีดจำกัดส่วนกลางและการแจกแจงของตัวอย่าง",
-            "en": "Central Limit Theorem & Sampling Distributions"
+            "th": "ช่วงความเชื่อมั่น I — ตัวอย่างขนาดใหญ่",
+            "en": "Confidence Intervals I (Large Sample)"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week10.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week11.md"
+          ],
           "assets": [
             "pstat-ex-set10",
             "pstat-ex-solution-set10",
@@ -4073,19 +4114,17 @@
           "week": 11,
           "scope": "final",
           "title": {
-            "th": "การประมาณค่าและการหาช่วงความเชื่อมั่น",
-            "en": "Parameter Estimation & Confidence Intervals"
+            "th": "ช่วงความเชื่อมั่น II — ตัวอย่างขนาดเล็ก",
+            "en": "Confidence Intervals II (Small Sample)"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week12.md"
+          ],
           "assets": [
-            "pstat-ex-set11",
-            "pstat-ex-solution-set11",
             "pstat-lec-week11-v2",
             "pstat-lec-week11",
-            "pstat-note-lnotes11",
-            "pstat-note-week11",
             "pstat-pstat-ref-t-table"
           ]
         },
@@ -4093,57 +4132,79 @@
           "week": 12,
           "scope": "final",
           "title": {
-            "th": "การทดสอบสมมติฐานทางสถิติ",
-            "en": "Hypothesis Testing"
+            "th": "การทดสอบสมมติฐาน I — ค่าเฉลี่ยประชากร",
+            "en": "Hypothesis Testing I"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week13.md"
+          ],
           "assets": [
             "pstat-final-quiz4",
-            "pstat-ex-set12",
-            "pstat-ex-solution-set12",
+            "pstat-ex-set11",
+            "pstat-ex-solution-set11",
             "pstat-lec-week12-v2",
             "pstat-lec-week12",
-            "pstat-note-lnotes12"
+            "pstat-note-lnotes11",
+            "pstat-note-week11"
           ]
         },
         {
           "week": 13,
           "scope": "final",
           "title": {
-            "th": "การวิเคราะห์การถดถอยเชิงเส้นและสหสัมพันธ์",
-            "en": "Linear Regression & Correlation"
+            "th": "การทดสอบสมมติฐาน II — ไคสแควร์",
+            "en": "Hypothesis Testing II (Chi-Square)"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
-          "docs": [],
+          "docs": [
+            "content/courses/06066001-Probability-and-Statistics/archive/week14.md",
+            "content/courses/06066001-Probability-and-Statistics/archive/week15.md"
+          ],
           "assets": [
-            "pstat-ex-set13",
-            "pstat-ex-solution-set13",
+            "pstat-ex-set12",
+            "pstat-ex-solution-set12",
             "pstat-lec-week13-v2",
             "pstat-lec-week13",
-            "pstat-note-lnotes13",
-            "pstat-note-week13"
+            "pstat-note-lnotes12"
           ]
         },
         {
           "week": 14,
           "scope": "final",
           "title": {
-            "th": "การถดถอยเชิงเส้นอย่างง่ายและการทบทวนปลายภาค",
-            "en": "Simple Linear Regression & Final Review"
+            "th": "สหสัมพันธ์และการถดถอยเชิงเส้นอย่างง่าย",
+            "en": "Correlation & Simple Linear Regression"
           },
-          "upcoming": false,
+          "upcoming": true,
           "video": null,
           "docs": [],
           "assets": [
+            "pstat-ex-set13",
+            "pstat-ex-solution-set13",
             "pstat-lec-week14-v2",
-            "pstat-lec-week14"
+            "pstat-lec-week14",
+            "pstat-note-lnotes13",
+            "pstat-note-week13"
           ]
+        },
+        {
+          "week": 15,
+          "scope": "final",
+          "title": {
+            "th": "การถดถอยเชิงเส้นพหุคูณ",
+            "en": "Multiple Linear Regression"
+          },
+          "upcoming": true,
+          "video": null,
+          "docs": [],
+          "assets": []
         }
       ],
       "unscheduledAssets": [
+        "pstat-ref-syllabus-2569",
         "pstat-final-2023-jp",
         "pstat-final-2023-tk",
         "pstat-final-2023-v2",
@@ -4174,6 +4235,11 @@
         "pstat-pstat-sheet-recap-final"
       ],
       "assets": [
+        "pstat-ref-syllabus-2569",
+        "pstat-lec-week01-2569",
+        "pstat-note-lnotes01-2569",
+        "pstat-ex-set01-2569",
+        "pstat-ex-solution-set01-2569",
         "pstat-final-2023-jp",
         "pstat-final-2023-tk",
         "pstat-final-2023-v2",
@@ -4295,23 +4361,39 @@
       "docs": [
         "content/courses/06066001-Probability-and-Statistics/RESOURCES_MANIFEST.md",
         "content/courses/06066001-Probability-and-Statistics/archive/links.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week01.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week02.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week03.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week04.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week06.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week07.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week08.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week09.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week10.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week11.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week12.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week13.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week14.md",
+        "content/courses/06066001-Probability-and-Statistics/archive/week15.md",
         "content/courses/06066001-Probability-and-Statistics/blueprint.md",
+        "content/courses/06066001-Probability-and-Statistics/study-guide.md",
         "content/courses/06066001-Probability-and-Statistics/summary.md"
       ],
       "counts": {
-        "assets": 117,
-        "curated": 117,
+        "assets": 122,
+        "curated": 122,
         "generated": 0,
         "insider": 30,
-        "legacy": 0,
-        "withScope": 116,
-        "withWeek": 89,
+        "legacy": 4,
+        "withScope": 120,
+        "withWeek": 93,
         "byCategory": {
           "cheatsheet": 3,
           "exam": 30,
-          "exercise": 31,
-          "lecture": 50,
-          "reference": 3
+          "exercise": 33,
+          "lecture": 52,
+          "reference": 4
         }
       }
     },
@@ -6491,6 +6573,432 @@
       "assetRefs": [],
       "unresolvedRefs": []
     },
+    "content/courses/06066001-Probability-and-Statistics/archive/week01.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week01.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week01.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 1 · แนวคิดพื้นฐานของความน่าจะเป็น",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week01",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week01",
+          "chapter": 1,
+          "scope": "midterm"
+        }
+      ],
+      "week": 1,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week01-2569",
+        "pstat-note-lnotes01-2569",
+        "pstat-ex-set01-2569",
+        "pstat-ex-solution-set01-2569",
+        "pstat-ref-syllabus-2569"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week02.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week02.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week02.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 2 · การนับและการคำนวณความน่าจะเป็นด้วยการนับ",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week02",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week02",
+          "chapter": 2,
+          "scope": "midterm"
+        }
+      ],
+      "week": 2,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week02-v2",
+        "pstat-lec-week02",
+        "pstat-note-lnotes02",
+        "pstat-note-week02",
+        "pstat-ex-02-practice",
+        "pstat-ex-02",
+        "pstat-ex-set02"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week03.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week03.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week03.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 3 · ความน่าจะเป็นแบบมีเงื่อนไข กฎของเบส์ และความเป็นอิสระ",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week03",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week03",
+          "chapter": 3,
+          "scope": "midterm"
+        }
+      ],
+      "week": 3,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week03-v2",
+        "pstat-lec-week03",
+        "pstat-note-lnotes03",
+        "pstat-note-week03",
+        "pstat-ex-set03",
+        "pstat-ex-solutions-probability",
+        "pstat-pstat-sheet-recap-probability"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week04.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week04.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week04.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 4 · ตัวแปรสุ่มไม่ต่อเนื่อง",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week04",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week04",
+          "chapter": 4,
+          "scope": "midterm"
+        }
+      ],
+      "week": 4,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week04-v2",
+        "pstat-lec-week04",
+        "pstat-note-lnotes04",
+        "pstat-note-week04",
+        "pstat-ex-04",
+        "pstat-ex-set04",
+        "pstat-ex-solution-set04",
+        "pstat-sheet-recap-week04-05"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week05.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week05.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week05.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 5 · ตัวแปรสุ่มไม่ต่อเนื่องหลายตัว",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week05",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week05",
+          "chapter": 5,
+          "scope": "midterm"
+        }
+      ],
+      "week": 5,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week05-v2",
+        "pstat-lec-week05",
+        "pstat-note-lnotes05",
+        "pstat-note-week05",
+        "pstat-ex-exercise-1-completed",
+        "pstat-ex-practice",
+        "pstat-ex-q4-practice",
+        "pstat-ex-set05",
+        "pstat-ex-solution-set05"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week06.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week06.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week06.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 6 · ตัวแปรสุ่มต่อเนื่อง",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week06",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week06",
+          "chapter": 6,
+          "scope": "midterm"
+        }
+      ],
+      "week": 6,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week06-v2",
+        "pstat-lec-week06",
+        "pstat-note-lnotes06",
+        "pstat-note-week06",
+        "pstat-ex-set06",
+        "pstat-ex-solution-set06"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week07.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week07.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week07.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 7 · ตัวแปรสุ่มต่อเนื่องหลายตัว",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week07",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week07",
+          "chapter": 7,
+          "scope": "midterm"
+        }
+      ],
+      "week": 7,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week07"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week08.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week08.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week08.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 8 · สถิติเบื้องต้นและการนำเสนอข้อมูล",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week08",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week08",
+          "chapter": 8,
+          "scope": "final"
+        }
+      ],
+      "week": 8,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week08-v2",
+        "pstat-lec-week08",
+        "pstat-note-lnotes08",
+        "pstat-note-week08",
+        "pstat-ex-set08",
+        "pstat-ex-solution-set08"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week09.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week09.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week09.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 9 · การแจกแจงแบบปกติ",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week09",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week09",
+          "chapter": 9,
+          "scope": "final"
+        }
+      ],
+      "week": 9,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week09-v2",
+        "pstat-lec-week09",
+        "pstat-note-lnotes09",
+        "pstat-note-week09",
+        "pstat-ex-set09",
+        "pstat-ex-solution-set09",
+        "pstat-pstat-ref-z-table"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week10.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week10.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week10.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 10 · ช่วงความเชื่อมั่น I — ตัวอย่างขนาดใหญ่",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week10",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week10",
+          "chapter": 10,
+          "scope": "final"
+        }
+      ],
+      "week": 10,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week10-v2",
+        "pstat-lec-week10",
+        "pstat-note-lnotes10",
+        "pstat-note-week10",
+        "pstat-ex-set10",
+        "pstat-ex-solution-set10"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week11.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week11.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week11.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 11 · ช่วงความเชื่อมั่น II — ตัวอย่างขนาดเล็ก",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week11",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week11",
+          "chapter": 10,
+          "scope": "final"
+        }
+      ],
+      "week": 10,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week11-v2",
+        "pstat-lec-week11",
+        "pstat-pstat-ref-t-table"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week12.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week12.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week12.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 12 · การทดสอบสมมติฐาน I — ค่าเฉลี่ยประชากร",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week12",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week12",
+          "chapter": 11,
+          "scope": "final"
+        }
+      ],
+      "week": 11,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week12-v2",
+        "pstat-lec-week12",
+        "pstat-note-lnotes11",
+        "pstat-note-week11",
+        "pstat-ex-set11",
+        "pstat-ex-solution-set11"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week13.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week13.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week13.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 13 · การทดสอบสมมติฐาน II — ไคสแควร์",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week13",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week13",
+          "chapter": 12,
+          "scope": "final"
+        }
+      ],
+      "week": 12,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week13-v2",
+        "pstat-lec-week13",
+        "pstat-note-lnotes12",
+        "pstat-ex-set12",
+        "pstat-ex-solution-set12"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week14.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week14.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week14.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 14 · สหสัมพันธ์และการถดถอยเชิงเส้นอย่างง่าย",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week14",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week14",
+          "chapter": 13,
+          "scope": "final"
+        }
+      ],
+      "week": 13,
+      "updated": null,
+      "assetRefs": [
+        "pstat-lec-week14-v2",
+        "pstat-lec-week14",
+        "pstat-note-lnotes13",
+        "pstat-note-week13",
+        "pstat-ex-set13",
+        "pstat-ex-solution-set13"
+      ],
+      "unresolvedRefs": []
+    },
+    "content/courses/06066001-Probability-and-Statistics/archive/week15.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/archive/week15.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/archive/week15.md",
+      "course": "PSTAT",
+      "role": "week",
+      "title": "สัปดาห์ที่ 15 · การถดถอยเชิงเส้นพหุคูณ",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "syllabus_map",
+          "segment": "map",
+          "slug": "week15",
+          "href": "/courses/06066001-Probability-and-Statistics/map?doc=week15",
+          "chapter": 13,
+          "scope": "final"
+        }
+      ],
+      "week": 13,
+      "updated": null,
+      "assetRefs": [],
+      "unresolvedRefs": []
+    },
     "content/courses/06066001-Probability-and-Statistics/blueprint.md": {
       "id": "content/courses/06066001-Probability-and-Statistics/blueprint.md",
       "path": "content/courses/06066001-Probability-and-Statistics/blueprint.md",
@@ -6509,6 +7017,28 @@
         "PSTAT_Ref_Casio-Calculator.pdf"
       ]
     },
+    "content/courses/06066001-Probability-and-Statistics/study-guide.md": {
+      "id": "content/courses/06066001-Probability-and-Statistics/study-guide.md",
+      "path": "content/courses/06066001-Probability-and-Statistics/study-guide.md",
+      "course": "PSTAT",
+      "role": "study-guide",
+      "title": "PSTAT — คู่มือทบทวน",
+      "rendered": true,
+      "bindings": [
+        {
+          "module": "deep_summary",
+          "segment": "summary",
+          "slug": "study-guide",
+          "href": "/courses/06066001-Probability-and-Statistics/summary",
+          "chapter": null,
+          "scope": null
+        }
+      ],
+      "week": null,
+      "updated": null,
+      "assetRefs": [],
+      "unresolvedRefs": []
+    },
     "content/courses/06066001-Probability-and-Statistics/summary.md": {
       "id": "content/courses/06066001-Probability-and-Statistics/summary.md",
       "path": "content/courses/06066001-Probability-and-Statistics/summary.md",
@@ -6524,18 +7054,10 @@
           "href": "/courses/06066001-Probability-and-Statistics/overview",
           "chapter": null,
           "scope": null
-        },
-        {
-          "module": "deep_summary",
-          "segment": "summary",
-          "slug": "overview",
-          "href": "/courses/06066001-Probability-and-Statistics/summary",
-          "chapter": null,
-          "scope": null
         }
       ],
       "week": null,
-      "updated": "2026-11-21",
+      "updated": "2026-12-07",
       "assetRefs": [],
       "unresolvedRefs": []
     },
@@ -31471,6 +31993,220 @@
       "onDisk": true,
       "usedBy": []
     },
+    "pstat-ref-syllabus-2569": {
+      "id": "pstat-ref-syllabus-2569",
+      "course": "PSTAT",
+      "origin": "curated",
+      "title": {
+        "th": "ประมวลรายวิชา ภาคเรียน 2/2569",
+        "en": "Course Syllabus, Semester 2/2569"
+      },
+      "description": {
+        "th": "ประมวลรายวิชาจาก Google Classroom: คำอธิบายรายวิชา เวลาเรียนทั้ง 3 กลุ่ม ข้อมูลติดต่ออาจารย์ สัดส่วนคะแนน (Quiz 30 · กลางภาค 30 · ปลายภาค 40) ตำรา 3 เล่ม และหัวข้อรายสัปดาห์ 15 สัปดาห์",
+        "en": "The syllabus posted on Google Classroom: course description, class times for all three sections, instructor contact, the grade split (quizzes 30 · midterm 30 · final 40), three textbooks and the 15-week topic schedule"
+      },
+      "category": "reference",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/references/pstat-ref-syllabus-2569.pdf",
+      "path": "public/assets/it-kmitl/pstat/references/pstat-ref-syllabus-2569.pdf",
+      "fileName": "pstat-ref-syllabus-2569.pdf",
+      "storage": {
+        "bucket": "ihelp-library",
+        "key": "it-kmitl/pstat/references/pstat-ref-syllabus-2569.pdf"
+      },
+      "access": "member",
+      "week": null,
+      "scope": null,
+      "edition": "2569",
+      "status": null,
+      "isCurrentYear": true,
+      "duplicateOf": null,
+      "sourceUrl": "https://docs.google.com/document/d/1vJCKe4CHpFWAWWOdbHCqNcL7hFXDcbRwc29IDeYh4is",
+      "groupId": null,
+      "tags": [
+        "PSTAT",
+        "Syllabus",
+        "2569"
+      ],
+      "sizeBytes": 58861,
+      "pages": 3,
+      "onDisk": true,
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week01.md"
+      ]
+    },
+    "pstat-lec-week01-2569": {
+      "id": "pstat-lec-week01-2569",
+      "course": "PSTAT",
+      "origin": "curated",
+      "title": {
+        "th": "Lecture 1 — แนวคิดพื้นฐานของความน่าจะเป็น",
+        "en": "Lecture 1 — Basic Concepts of Probability Theory"
+      },
+      "description": {
+        "th": "สไลด์สัปดาห์ที่ 1 ปี 2569: แซมเปิลสเปซ เหตุการณ์ และความน่าจะเป็น พร้อมเหตุผลว่าทำไมต้องเรียนความน่าจะเป็นและสถิติ",
+        "en": "Week 1 slides for 2569: sample spaces, events and probability, with why the subject is worth learning"
+      },
+      "category": "lecture",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/lectures/pstat-lec-week01-2569.pdf",
+      "path": "public/assets/it-kmitl/pstat/lectures/pstat-lec-week01-2569.pdf",
+      "fileName": "pstat-lec-week01-2569.pdf",
+      "storage": {
+        "bucket": "ihelp-library",
+        "key": "it-kmitl/pstat/lectures/pstat-lec-week01-2569.pdf"
+      },
+      "access": "member",
+      "week": 1,
+      "scope": "midterm",
+      "edition": "2569",
+      "status": null,
+      "isCurrentYear": true,
+      "duplicateOf": null,
+      "sourceUrl": "https://drive.google.com/file/d/1GL2epVgXpLT1WMPBtml-kgHyDVQwqqTw/view",
+      "groupId": null,
+      "tags": [
+        "PSTAT",
+        "Week 1",
+        "Slides",
+        "2569"
+      ],
+      "sizeBytes": 679523,
+      "pages": 34,
+      "onDisk": true,
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week01.md"
+      ]
+    },
+    "pstat-note-lnotes01-2569": {
+      "id": "pstat-note-lnotes01-2569",
+      "course": "PSTAT",
+      "origin": "curated",
+      "title": {
+        "th": "Lecture Notes บทที่ 1 — ความน่าจะเป็นเบื้องต้น",
+        "en": "Lecture Notes Chapter 1 — Introduction to Probability"
+      },
+      "description": {
+        "th": "เอกสารคำสอนแบบปุจฉา–วิสัชนา บทที่ 1 ฉบับปี 2569 ของ ศ.ดร. สุขสันต์ พาณิชพาพิบูล",
+        "en": "Prof. Sooksan Panichpapiboon's question-and-answer lecture notes, Chapter 1, 2569 edition"
+      },
+      "category": "lecture",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/lectures/pstat-note-lnotes01-2569.pdf",
+      "path": "public/assets/it-kmitl/pstat/lectures/pstat-note-lnotes01-2569.pdf",
+      "fileName": "pstat-note-lnotes01-2569.pdf",
+      "storage": {
+        "bucket": "ihelp-library",
+        "key": "it-kmitl/pstat/lectures/pstat-note-lnotes01-2569.pdf"
+      },
+      "access": "member",
+      "week": 1,
+      "scope": "midterm",
+      "edition": "2569",
+      "status": null,
+      "isCurrentYear": true,
+      "duplicateOf": null,
+      "sourceUrl": "https://drive.google.com/file/d/1PPjD2LPjAInTESGL_vQH9Gho5ppVGVuU/view",
+      "groupId": null,
+      "tags": [
+        "PSTAT",
+        "Week 1",
+        "Lecture Notes",
+        "2569"
+      ],
+      "sizeBytes": 241015,
+      "pages": 16,
+      "onDisk": true,
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week01.md"
+      ]
+    },
+    "pstat-ex-set01-2569": {
+      "id": "pstat-ex-set01-2569",
+      "course": "PSTAT",
+      "origin": "curated",
+      "title": {
+        "th": "แบบฝึกหัดชุดที่ 1 — แซมเปิลสเปซและเหตุการณ์",
+        "en": "Exercise Set 1 — Sample Spaces & Events"
+      },
+      "description": {
+        "th": "แบบฝึกหัดชุดที่ 1 ฉบับปี 2569 (ฉบับเปล่า): เขียนแซมเปิลสเปซและเหตุการณ์ของการโยนเหรียญและทอยลูกเต๋า แล้วคำนวณความน่าจะเป็น",
+        "en": "Exercise Set 1, 2569 edition (blank): write out sample spaces and events for coin and dice experiments, then compute probabilities"
+      },
+      "category": "exercise",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/exercises/pstat-ex-set01-2569.pdf",
+      "path": "public/assets/it-kmitl/pstat/exercises/pstat-ex-set01-2569.pdf",
+      "fileName": "pstat-ex-set01-2569.pdf",
+      "storage": {
+        "bucket": "ihelp-library",
+        "key": "it-kmitl/pstat/exercises/pstat-ex-set01-2569.pdf"
+      },
+      "access": "member",
+      "week": 1,
+      "scope": "midterm",
+      "edition": "2569",
+      "status": null,
+      "isCurrentYear": true,
+      "duplicateOf": null,
+      "sourceUrl": "https://drive.google.com/file/d/1uvE4YchblECgTuvK7mosaDABc_MidK-J/view",
+      "groupId": null,
+      "tags": [
+        "PSTAT",
+        "Week 1",
+        "Exercise",
+        "2569"
+      ],
+      "sizeBytes": 27413,
+      "pages": 1,
+      "onDisk": true,
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week01.md"
+      ]
+    },
+    "pstat-ex-solution-set01-2569": {
+      "id": "pstat-ex-solution-set01-2569",
+      "course": "PSTAT",
+      "origin": "curated",
+      "title": {
+        "th": "เฉลยแบบฝึกหัดชุดที่ 1",
+        "en": "Solutions to Exercise Set 1"
+      },
+      "description": {
+        "th": "เฉลยแสดงวิธีทำของแบบฝึกหัดชุดที่ 1 ฉบับปี 2569 จากอาจารย์ (5 หน้า) — คลังเดิมไม่มีเฉลยชุดนี้",
+        "en": "The lecturer's worked solutions to Exercise Set 1, 2569 edition (5 pages) — the archive had no solutions for this set"
+      },
+      "category": "exercise",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/exercises/pstat-ex-solution-set01-2569.pdf",
+      "path": "public/assets/it-kmitl/pstat/exercises/pstat-ex-solution-set01-2569.pdf",
+      "fileName": "pstat-ex-solution-set01-2569.pdf",
+      "storage": {
+        "bucket": "ihelp-library",
+        "key": "it-kmitl/pstat/exercises/pstat-ex-solution-set01-2569.pdf"
+      },
+      "access": "member",
+      "week": 1,
+      "scope": "midterm",
+      "edition": "2569",
+      "status": null,
+      "isCurrentYear": true,
+      "duplicateOf": null,
+      "sourceUrl": "https://drive.google.com/file/d/1kE3JrpxsFYkwBzmhYJFflJg9kDPLIh_7/view",
+      "groupId": null,
+      "tags": [
+        "PSTAT",
+        "Week 1",
+        "Solution",
+        "2569"
+      ],
+      "sizeBytes": 41049,
+      "pages": 5,
+      "onDisk": true,
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week01.md"
+      ]
+    },
     "pstat-final-2023-jp": {
       "id": "pstat-final-2023-jp",
       "course": "PSTAT",
@@ -32853,7 +33589,9 @@
       "sizeBytes": 136040,
       "pages": 2,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week02.md"
+      ]
     },
     "pstat-ex-02": {
       "id": "pstat-ex-02",
@@ -32893,7 +33631,9 @@
       "sizeBytes": 49815,
       "pages": 1,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week02.md"
+      ]
     },
     "pstat-ex-04": {
       "id": "pstat-ex-04",
@@ -32933,7 +33673,9 @@
       "sizeBytes": 32622,
       "pages": 2,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
+      ]
     },
     "pstat-ex-exercise-1-completed": {
       "id": "pstat-ex-exercise-1-completed",
@@ -32973,7 +33715,9 @@
       "sizeBytes": 728749,
       "pages": 4,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+      ]
     },
     "pstat-ex-practice": {
       "id": "pstat-ex-practice",
@@ -33013,7 +33757,9 @@
       "sizeBytes": 102888,
       "pages": 1,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+      ]
     },
     "pstat-ex-q4-practice": {
       "id": "pstat-ex-q4-practice",
@@ -33053,7 +33799,9 @@
       "sizeBytes": 161997,
       "pages": 2,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+      ]
     },
     "pstat-ex-set01": {
       "id": "pstat-ex-set01",
@@ -33080,7 +33828,7 @@
       "week": 1,
       "scope": "midterm",
       "edition": null,
-      "status": null,
+      "status": "legacy",
       "isCurrentYear": false,
       "duplicateOf": null,
       "sourceUrl": null,
@@ -33135,7 +33883,9 @@
       "sizeBytes": 81183,
       "pages": 1,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week02.md"
+      ]
     },
     "pstat-ex-set03": {
       "id": "pstat-ex-set03",
@@ -33176,7 +33926,9 @@
       "sizeBytes": 100409,
       "pages": 1,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week03.md"
+      ]
     },
     "pstat-ex-set04": {
       "id": "pstat-ex-set04",
@@ -33217,7 +33969,9 @@
       "sizeBytes": 2304666,
       "pages": 8,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
+      ]
     },
     "pstat-ex-set05": {
       "id": "pstat-ex-set05",
@@ -33258,7 +34012,9 @@
       "sizeBytes": 1745552,
       "pages": 5,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+      ]
     },
     "pstat-ex-set06": {
       "id": "pstat-ex-set06",
@@ -33299,7 +34055,9 @@
       "sizeBytes": 1778526,
       "pages": 8,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week06.md"
+      ]
     },
     "pstat-ex-set08": {
       "id": "pstat-ex-set08",
@@ -33340,7 +34098,9 @@
       "sizeBytes": 1777536,
       "pages": 7,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week08.md"
+      ]
     },
     "pstat-ex-set09": {
       "id": "pstat-ex-set09",
@@ -33381,7 +34141,9 @@
       "sizeBytes": 1341954,
       "pages": 3,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week09.md"
+      ]
     },
     "pstat-ex-set10": {
       "id": "pstat-ex-set10",
@@ -33422,7 +34184,9 @@
       "sizeBytes": 2081881,
       "pages": 4,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week10.md"
+      ]
     },
     "pstat-ex-set11": {
       "id": "pstat-ex-set11",
@@ -33446,7 +34210,7 @@
         "key": "it-kmitl/pstat/exercises/pstat-ex-set11.pdf"
       },
       "access": "member",
-      "week": 11,
+      "week": 12,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -33463,7 +34227,9 @@
       "sizeBytes": 1879465,
       "pages": 4,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week12.md"
+      ]
     },
     "pstat-ex-set12": {
       "id": "pstat-ex-set12",
@@ -33487,7 +34253,7 @@
         "key": "it-kmitl/pstat/exercises/pstat-ex-set12.pdf"
       },
       "access": "member",
-      "week": 12,
+      "week": 13,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -33504,7 +34270,9 @@
       "sizeBytes": 1829269,
       "pages": 3,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week13.md"
+      ]
     },
     "pstat-ex-set13": {
       "id": "pstat-ex-set13",
@@ -33528,7 +34296,7 @@
         "key": "it-kmitl/pstat/exercises/pstat-ex-set13.pdf"
       },
       "access": "member",
-      "week": 13,
+      "week": 14,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -33545,7 +34313,9 @@
       "sizeBytes": 330427,
       "pages": 4,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week14.md"
+      ]
     },
     "pstat-ex-solution-set04": {
       "id": "pstat-ex-solution-set04",
@@ -33586,7 +34356,9 @@
       "sizeBytes": 99343,
       "pages": 5,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
+      ]
     },
     "pstat-ex-solution-set05": {
       "id": "pstat-ex-solution-set05",
@@ -33627,7 +34399,9 @@
       "sizeBytes": 48563,
       "pages": 4,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+      ]
     },
     "pstat-ex-solution-set06": {
       "id": "pstat-ex-solution-set06",
@@ -33668,7 +34442,9 @@
       "sizeBytes": 47907,
       "pages": 5,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week06.md"
+      ]
     },
     "pstat-ex-solution-set08": {
       "id": "pstat-ex-solution-set08",
@@ -33709,7 +34485,9 @@
       "sizeBytes": 58169,
       "pages": 5,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week08.md"
+      ]
     },
     "pstat-ex-solution-set09": {
       "id": "pstat-ex-solution-set09",
@@ -33750,7 +34528,9 @@
       "sizeBytes": 38208,
       "pages": 2,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week09.md"
+      ]
     },
     "pstat-ex-solution-set10": {
       "id": "pstat-ex-solution-set10",
@@ -33791,7 +34571,9 @@
       "sizeBytes": 37842,
       "pages": 3,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week10.md"
+      ]
     },
     "pstat-ex-solution-set11": {
       "id": "pstat-ex-solution-set11",
@@ -33815,7 +34597,7 @@
         "key": "it-kmitl/pstat/exercises/pstat-ex-solution-set11.pdf"
       },
       "access": "member",
-      "week": 11,
+      "week": 12,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -33832,7 +34614,9 @@
       "sizeBytes": 42476,
       "pages": 4,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week12.md"
+      ]
     },
     "pstat-ex-solution-set12": {
       "id": "pstat-ex-solution-set12",
@@ -33856,7 +34640,7 @@
         "key": "it-kmitl/pstat/exercises/pstat-ex-solution-set12.pdf"
       },
       "access": "member",
-      "week": 12,
+      "week": 13,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -33873,7 +34657,9 @@
       "sizeBytes": 42086,
       "pages": 3,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week13.md"
+      ]
     },
     "pstat-ex-solution-set13": {
       "id": "pstat-ex-solution-set13",
@@ -33897,7 +34683,7 @@
         "key": "it-kmitl/pstat/exercises/pstat-ex-solution-set13.pdf"
       },
       "access": "member",
-      "week": 13,
+      "week": 14,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -33914,7 +34700,9 @@
       "sizeBytes": 96462,
       "pages": 6,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week14.md"
+      ]
     },
     "pstat-ex-solutions-probability": {
       "id": "pstat-ex-solutions-probability",
@@ -33954,7 +34742,9 @@
       "sizeBytes": 3579730,
       "pages": 4,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week03.md"
+      ]
     },
     "pstat-lec-week01-v2": {
       "id": "pstat-lec-week01-v2",
@@ -33981,7 +34771,7 @@
       "week": 1,
       "scope": "midterm",
       "edition": null,
-      "status": null,
+      "status": "legacy",
       "isCurrentYear": false,
       "duplicateOf": null,
       "sourceUrl": null,
@@ -34077,7 +34867,9 @@
       "sizeBytes": 141819,
       "pages": 26,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week02.md"
+      ]
     },
     "pstat-lec-week02": {
       "id": "pstat-lec-week02",
@@ -34118,7 +34910,9 @@
       "sizeBytes": 559058,
       "pages": 26,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week02.md"
+      ]
     },
     "pstat-lec-week03-v2": {
       "id": "pstat-lec-week03-v2",
@@ -34159,7 +34953,9 @@
       "sizeBytes": 624618,
       "pages": 21,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week03.md"
+      ]
     },
     "pstat-lec-week03": {
       "id": "pstat-lec-week03",
@@ -34200,7 +34996,9 @@
       "sizeBytes": 1730730,
       "pages": 22,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week03.md"
+      ]
     },
     "pstat-lec-week04-v2": {
       "id": "pstat-lec-week04-v2",
@@ -34241,7 +35039,9 @@
       "sizeBytes": 333674,
       "pages": 26,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
+      ]
     },
     "pstat-lec-week04": {
       "id": "pstat-lec-week04",
@@ -34282,7 +35082,9 @@
       "sizeBytes": 1821214,
       "pages": 29,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
+      ]
     },
     "pstat-lec-week05-v2": {
       "id": "pstat-lec-week05-v2",
@@ -34323,7 +35125,9 @@
       "sizeBytes": 135646,
       "pages": 16,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+      ]
     },
     "pstat-lec-week05": {
       "id": "pstat-lec-week05",
@@ -34364,7 +35168,9 @@
       "sizeBytes": 610972,
       "pages": 16,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+      ]
     },
     "pstat-lec-week06-v2": {
       "id": "pstat-lec-week06-v2",
@@ -34405,7 +35211,9 @@
       "sizeBytes": 286995,
       "pages": 22,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week06.md"
+      ]
     },
     "pstat-lec-week06": {
       "id": "pstat-lec-week06",
@@ -34446,7 +35254,9 @@
       "sizeBytes": 877987,
       "pages": 22,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week06.md"
+      ]
     },
     "pstat-lec-week07": {
       "id": "pstat-lec-week07",
@@ -34487,7 +35297,9 @@
       "sizeBytes": 114140,
       "pages": 14,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week07.md"
+      ]
     },
     "pstat-lec-week08-v2": {
       "id": "pstat-lec-week08-v2",
@@ -34528,7 +35340,9 @@
       "sizeBytes": 153403,
       "pages": 23,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week08.md"
+      ]
     },
     "pstat-lec-week08": {
       "id": "pstat-lec-week08",
@@ -34569,7 +35383,9 @@
       "sizeBytes": 950955,
       "pages": 23,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week08.md"
+      ]
     },
     "pstat-lec-week09-v2": {
       "id": "pstat-lec-week09-v2",
@@ -34610,7 +35426,9 @@
       "sizeBytes": 339000,
       "pages": 28,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week09.md"
+      ]
     },
     "pstat-lec-week09": {
       "id": "pstat-lec-week09",
@@ -34651,7 +35469,9 @@
       "sizeBytes": 666752,
       "pages": 28,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week09.md"
+      ]
     },
     "pstat-lec-week10-v2": {
       "id": "pstat-lec-week10-v2",
@@ -34692,7 +35512,9 @@
       "sizeBytes": 429670,
       "pages": 20,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week10.md"
+      ]
     },
     "pstat-lec-week10": {
       "id": "pstat-lec-week10",
@@ -34733,19 +35555,21 @@
       "sizeBytes": 187243,
       "pages": 20,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week10.md"
+      ]
     },
     "pstat-lec-week11-v2": {
       "id": "pstat-lec-week11-v2",
       "course": "PSTAT",
       "origin": "curated",
       "title": {
-        "th": "สไลด์บรรยายทางการ Week 11: การทดสอบสมมติฐาน",
-        "en": "Lecture Slides Week 11: Hypothesis Testing (Large & Small Samples)"
+        "th": "สไลด์บรรยายทางการ Week 11: ช่วงความเชื่อมั่นสำหรับตัวอย่างขนาดเล็ก",
+        "en": "Lecture Slides Week 11: Confidence Intervals (Small Sample)"
       },
       "description": {
-        "th": "สไลด์บรรยายทางการประจำสัปดาห์ที่ 11 เรื่องการทดสอบสมมติฐาน",
-        "en": "Clean presentation lecture slides for Week 11 on Hypothesis Testing (Large & Small Samples)"
+        "th": "สไลด์บรรยายทางการ Lecture 11 เรื่องช่วงความเชื่อมั่นของค่าเฉลี่ยประชากรเมื่อตัวอย่างมีขนาดเล็ก (การแจกแจง t)",
+        "en": "Clean presentation slides for Lecture 11 on small-sample confidence intervals for a population mean (t distribution)"
       },
       "category": "lecture",
       "fileType": "pdf",
@@ -34774,15 +35598,17 @@
       "sizeBytes": 1033718,
       "pages": 12,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week11.md"
+      ]
     },
     "pstat-lec-week11": {
       "id": "pstat-lec-week11",
       "course": "PSTAT",
       "origin": "curated",
       "title": {
-        "th": "สไลด์บรรยายพร้อมจด Week 11: การทดสอบสมมติฐาน",
-        "en": "In-Class Slides Week 11: Hypothesis Testing (Large & Small Samples)"
+        "th": "สไลด์บรรยายพร้อมจด Week 11: ช่วงความเชื่อมั่นสำหรับตัวอย่างขนาดเล็ก",
+        "en": "In-Class Slides Week 11: Confidence Intervals (Small Sample)"
       },
       "description": {
         "th": "สไลด์บรรยายในชั้นเรียนพร้อมลายมือจดประกอบประจำสัปดาห์ที่ 11",
@@ -34815,19 +35641,21 @@
       "sizeBytes": 111004,
       "pages": 12,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week11.md"
+      ]
     },
     "pstat-lec-week12-v2": {
       "id": "pstat-lec-week12-v2",
       "course": "PSTAT",
       "origin": "curated",
       "title": {
-        "th": "สไลด์บรรยายทางการ Week 12: การทดสอบสมมติฐานแบบไคสแควร์",
-        "en": "Lecture Slides Week 12: Chi-Square Tests & Contingency Tables"
+        "th": "สไลด์บรรยายทางการ Week 12: การทดสอบสมมติฐาน",
+        "en": "Lecture Slides Week 12: Hypothesis Testing (Large & Small Samples)"
       },
       "description": {
-        "th": "สไลด์บรรยายทางการประจำสัปดาห์ที่ 12 เรื่องการทดสอบสมมติฐานแบบไคสแควร์",
-        "en": "Clean presentation lecture slides for Week 12 on Chi-Square Tests & Contingency Tables"
+        "th": "สไลด์บรรยายทางการ Lecture 12 เรื่องการทดสอบสมมติฐานของค่าเฉลี่ยประชากร ตัวอย่างขนาดใหญ่และขนาดเล็ก",
+        "en": "Clean presentation slides for Lecture 12 on large- and small-sample tests for a population mean"
       },
       "category": "lecture",
       "fileType": "pdf",
@@ -34856,15 +35684,17 @@
       "sizeBytes": 181032,
       "pages": 18,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week12.md"
+      ]
     },
     "pstat-lec-week12": {
       "id": "pstat-lec-week12",
       "course": "PSTAT",
       "origin": "curated",
       "title": {
-        "th": "สไลด์บรรยายพร้อมจด Week 12: การทดสอบสมมติฐานแบบไคสแควร์",
-        "en": "In-Class Slides Week 12: Chi-Square Tests & Contingency Tables"
+        "th": "สไลด์บรรยายพร้อมจด Week 12: การทดสอบสมมติฐาน",
+        "en": "In-Class Slides Week 12: Hypothesis Testing (Large & Small Samples)"
       },
       "description": {
         "th": "สไลด์บรรยายในชั้นเรียนพร้อมลายมือจดประกอบประจำสัปดาห์ที่ 12",
@@ -34897,19 +35727,21 @@
       "sizeBytes": 94310,
       "pages": 18,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week12.md"
+      ]
     },
     "pstat-lec-week13-v2": {
       "id": "pstat-lec-week13-v2",
       "course": "PSTAT",
       "origin": "curated",
       "title": {
-        "th": "สไลด์บรรยายทางการ Week 13: การถดถอยเชิงเส้นและสหสัมพันธ์",
-        "en": "Lecture Slides Week 13: Linear Regression & Correlation Analysis"
+        "th": "สไลด์บรรยายทางการ Week 13: การทดสอบสมมติฐาน II — ไคสแควร์",
+        "en": "Lecture Slides Week 13: Hypothesis Testing II (Chi-Square Test)"
       },
       "description": {
-        "th": "สไลด์บรรยายทางการประจำสัปดาห์ที่ 13 เรื่องการถดถอยเชิงเส้นและสหสัมพันธ์",
-        "en": "Clean presentation lecture slides for Week 13 on Linear Regression & Correlation Analysis"
+        "th": "สไลด์บรรยายทางการ Lecture 13 เรื่องการทดสอบไคสแควร์",
+        "en": "Clean presentation slides for Lecture 13 on the chi-square test"
       },
       "category": "lecture",
       "fileType": "pdf",
@@ -34938,15 +35770,17 @@
       "sizeBytes": 103684,
       "pages": 16,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week13.md"
+      ]
     },
     "pstat-lec-week13": {
       "id": "pstat-lec-week13",
       "course": "PSTAT",
       "origin": "curated",
       "title": {
-        "th": "สไลด์บรรยายพร้อมจด Week 13: การถดถอยเชิงเส้นและสหสัมพันธ์",
-        "en": "In-Class Slides Week 13: Linear Regression & Correlation Analysis"
+        "th": "สไลด์บรรยายพร้อมจด Week 13: การทดสอบสมมติฐาน II — ไคสแควร์",
+        "en": "In-Class Slides Week 13: Hypothesis Testing II (Chi-Square Test)"
       },
       "description": {
         "th": "สไลด์บรรยายในชั้นเรียนพร้อมลายมือจดประกอบประจำสัปดาห์ที่ 13",
@@ -34979,19 +35813,21 @@
       "sizeBytes": 72858,
       "pages": 15,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week13.md"
+      ]
     },
     "pstat-lec-week14-v2": {
       "id": "pstat-lec-week14-v2",
       "course": "PSTAT",
       "origin": "curated",
       "title": {
-        "th": "สไลด์บรรยายทางการ Week 14: การถดถอยเชิงเส้นอย่างง่าย",
-        "en": "Lecture Slides Week 14: Simple Linear Regression & Diagnostics"
+        "th": "สไลด์บรรยายทางการ Week 14: สหสัมพันธ์และการถดถอยเชิงเส้นอย่างง่าย",
+        "en": "Lecture Slides Week 14: Correlation & Simple Linear Regression"
       },
       "description": {
-        "th": "สไลด์บรรยายทางการประจำสัปดาห์ที่ 14 เรื่องการถดถอยเชิงเส้นอย่างง่าย",
-        "en": "Clean presentation lecture slides for Week 14 on Simple Linear Regression & Diagnostics"
+        "th": "สไลด์บรรยายทางการ Lecture 14 เรื่องสหสัมพันธ์และการถดถอยเชิงเส้นอย่างง่าย",
+        "en": "Clean presentation slides for Lecture 14 on correlation and simple linear regression"
       },
       "category": "lecture",
       "fileType": "pdf",
@@ -35020,15 +35856,17 @@
       "sizeBytes": 168620,
       "pages": 13,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week14.md"
+      ]
     },
     "pstat-lec-week14": {
       "id": "pstat-lec-week14",
       "course": "PSTAT",
       "origin": "curated",
       "title": {
-        "th": "สไลด์บรรยายพร้อมจด Week 14: การถดถอยเชิงเส้นอย่างง่าย",
-        "en": "In-Class Slides Week 14: Simple Linear Regression & Diagnostics"
+        "th": "สไลด์บรรยายพร้อมจด Week 14: สหสัมพันธ์และการถดถอยเชิงเส้นอย่างง่าย",
+        "en": "In-Class Slides Week 14: Correlation & Simple Linear Regression"
       },
       "description": {
         "th": "สไลด์บรรยายในชั้นเรียนพร้อมลายมือจดประกอบประจำสัปดาห์ที่ 14",
@@ -35061,7 +35899,9 @@
       "sizeBytes": 157531,
       "pages": 13,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week14.md"
+      ]
     },
     "pstat-note-lnotes01": {
       "id": "pstat-note-lnotes01",
@@ -35088,7 +35928,7 @@
       "week": 1,
       "scope": "midterm",
       "edition": null,
-      "status": null,
+      "status": "legacy",
       "isCurrentYear": false,
       "duplicateOf": null,
       "sourceUrl": null,
@@ -35143,7 +35983,9 @@
       "sizeBytes": 183808,
       "pages": 13,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week02.md"
+      ]
     },
     "pstat-note-lnotes03": {
       "id": "pstat-note-lnotes03",
@@ -35184,7 +36026,9 @@
       "sizeBytes": 194774,
       "pages": 14,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week03.md"
+      ]
     },
     "pstat-note-lnotes04": {
       "id": "pstat-note-lnotes04",
@@ -35225,7 +36069,9 @@
       "sizeBytes": 300567,
       "pages": 17,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
+      ]
     },
     "pstat-note-lnotes05": {
       "id": "pstat-note-lnotes05",
@@ -35266,7 +36112,9 @@
       "sizeBytes": 354454,
       "pages": 17,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+      ]
     },
     "pstat-note-lnotes06": {
       "id": "pstat-note-lnotes06",
@@ -35307,7 +36155,9 @@
       "sizeBytes": 248502,
       "pages": 15,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week06.md"
+      ]
     },
     "pstat-note-lnotes08": {
       "id": "pstat-note-lnotes08",
@@ -35348,7 +36198,9 @@
       "sizeBytes": 206667,
       "pages": 14,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week08.md"
+      ]
     },
     "pstat-note-lnotes09": {
       "id": "pstat-note-lnotes09",
@@ -35389,7 +36241,9 @@
       "sizeBytes": 226516,
       "pages": 12,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week09.md"
+      ]
     },
     "pstat-note-lnotes10": {
       "id": "pstat-note-lnotes10",
@@ -35430,7 +36284,9 @@
       "sizeBytes": 359113,
       "pages": 22,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week10.md"
+      ]
     },
     "pstat-note-lnotes11": {
       "id": "pstat-note-lnotes11",
@@ -35454,7 +36310,7 @@
         "key": "it-kmitl/pstat/lectures/pstat-note-lnotes11.pdf"
       },
       "access": "member",
-      "week": 11,
+      "week": 12,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -35471,7 +36327,9 @@
       "sizeBytes": 380669,
       "pages": 16,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week12.md"
+      ]
     },
     "pstat-note-lnotes12": {
       "id": "pstat-note-lnotes12",
@@ -35495,7 +36353,7 @@
         "key": "it-kmitl/pstat/lectures/pstat-note-lnotes12.pdf"
       },
       "access": "member",
-      "week": 12,
+      "week": 13,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -35512,7 +36370,9 @@
       "sizeBytes": 319165,
       "pages": 12,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week13.md"
+      ]
     },
     "pstat-note-lnotes13": {
       "id": "pstat-note-lnotes13",
@@ -35536,7 +36396,7 @@
         "key": "it-kmitl/pstat/lectures/pstat-note-lnotes13.pdf"
       },
       "access": "member",
-      "week": 13,
+      "week": 14,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -35553,7 +36413,9 @@
       "sizeBytes": 352581,
       "pages": 16,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week14.md"
+      ]
     },
     "pstat-note-week01": {
       "id": "pstat-note-week01",
@@ -35580,7 +36442,7 @@
       "week": 1,
       "scope": "midterm",
       "edition": null,
-      "status": null,
+      "status": "legacy",
       "isCurrentYear": false,
       "duplicateOf": null,
       "sourceUrl": null,
@@ -35633,7 +36495,9 @@
       "sizeBytes": 281436,
       "pages": 13,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week02.md"
+      ]
     },
     "pstat-note-week03": {
       "id": "pstat-note-week03",
@@ -35673,7 +36537,9 @@
       "sizeBytes": 198952,
       "pages": 14,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week03.md"
+      ]
     },
     "pstat-note-week04": {
       "id": "pstat-note-week04",
@@ -35713,7 +36579,9 @@
       "sizeBytes": 210528,
       "pages": 17,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
+      ]
     },
     "pstat-note-week05": {
       "id": "pstat-note-week05",
@@ -35753,7 +36621,9 @@
       "sizeBytes": 204790,
       "pages": 17,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
+      ]
     },
     "pstat-note-week06": {
       "id": "pstat-note-week06",
@@ -35793,7 +36663,9 @@
       "sizeBytes": 205524,
       "pages": 15,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week06.md"
+      ]
     },
     "pstat-note-week08": {
       "id": "pstat-note-week08",
@@ -35833,7 +36705,9 @@
       "sizeBytes": 239826,
       "pages": 14,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week08.md"
+      ]
     },
     "pstat-note-week09": {
       "id": "pstat-note-week09",
@@ -35873,7 +36747,9 @@
       "sizeBytes": 220559,
       "pages": 12,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week09.md"
+      ]
     },
     "pstat-note-week10": {
       "id": "pstat-note-week10",
@@ -35913,7 +36789,9 @@
       "sizeBytes": 339543,
       "pages": 22,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week10.md"
+      ]
     },
     "pstat-note-week11": {
       "id": "pstat-note-week11",
@@ -35937,7 +36815,7 @@
         "key": "it-kmitl/pstat/lectures/pstat-note-week11.pdf"
       },
       "access": "member",
-      "week": 11,
+      "week": 12,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -35953,7 +36831,9 @@
       "sizeBytes": 252502,
       "pages": 16,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week12.md"
+      ]
     },
     "pstat-note-week13": {
       "id": "pstat-note-week13",
@@ -35977,7 +36857,7 @@
         "key": "it-kmitl/pstat/lectures/pstat-note-week13.pdf"
       },
       "access": "member",
-      "week": 13,
+      "week": 14,
       "scope": "final",
       "edition": null,
       "status": null,
@@ -35993,7 +36873,9 @@
       "sizeBytes": 279236,
       "pages": 16,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week14.md"
+      ]
     },
     "pstat-ref-casio-calculator": {
       "id": "pstat-ref-casio-calculator",
@@ -36076,7 +36958,9 @@
       "sizeBytes": 15617,
       "pages": 1,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week11.md"
+      ]
     },
     "pstat-pstat-ref-z-table": {
       "id": "pstat-pstat-ref-z-table",
@@ -36117,7 +37001,9 @@
       "sizeBytes": 14082,
       "pages": 1,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week09.md"
+      ]
     },
     "pstat-pstat-sheet-recap-final": {
       "id": "pstat-pstat-sheet-recap-final",
@@ -36199,7 +37085,9 @@
       "sizeBytes": 1318672,
       "pages": 2,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week03.md"
+      ]
     },
     "pstat-sheet-recap-week04-05": {
       "id": "pstat-sheet-recap-week04-05",
@@ -36240,7 +37128,9 @@
       "sizeBytes": 2089078,
       "pages": 2,
       "onDisk": true,
-      "usedBy": []
+      "usedBy": [
+        "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
+      ]
     },
     "fe2-fe2-sheet-workbook": {
       "id": "fe2-fe2-sheet-workbook",

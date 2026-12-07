@@ -1,4 +1,5 @@
 import type { LText } from "@/lib/i18n";
+import type { SubjectAsset } from "@/lib/library/subject-library-ui";
 import { scheduleForCourse } from "@/lib/library/course-weeks";
 import { COURSE_CHAPTERS_MAP } from "@/lib/courses/course-chapters";
 import { COURSE_BINDINGS } from "@/lib/courses/course-bindings";
@@ -11,6 +12,10 @@ import type {
 } from "./course-timeline-types";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Recap material a student reads instead of the full deck. */
+const countSummaries = (list: SubjectAsset[]) =>
+  list.filter((a) => a.category === "cheatsheet" || a.category === "note").length;
 
 const L = {
   chapterLabel: { th: "บทที่", en: "Chapter" } satisfies LText,
@@ -195,8 +200,8 @@ export function resolveCourseTimeline(
         (a) =>
           a.category === "exercise" ||
           a.category === "reference" ||
-          a.fileName.includes("lab") ||
-          a.fileName.includes("sheet"),
+          (a.category !== "cheatsheet" &&
+            (a.fileName.includes("lab") || a.fileName.includes("sheet"))),
       ).length;
 
       const label: LText = isWeekZero
@@ -227,10 +232,13 @@ export function resolveCourseTimeline(
         readerHref,
         slidesCount,
         handoutsCount,
+        summaryCount: countSummaries(matchingAssets),
         totalFiles: matchingAssets.length,
         quizCount: chapterQuestions.get(wNum) ?? 0,
         videoUrl: week.video,
         hasDoc: Boolean(matchedDoc),
+        date: week.date,
+        upcoming: week.upcoming,
       });
     }
   } else if (code === "MFIT") {
@@ -248,6 +256,7 @@ export function resolveCourseTimeline(
         scope: "midterm",
         slidesCount: matchingAssets.filter((a) => a.category === "lecture").length,
         handoutsCount: matchingAssets.filter((a) => a.category === "exercise").length,
+        summaryCount: countSummaries(matchingAssets),
         totalFiles: matchingAssets.length,
         quizCount: chapterQuestions.get(wNum) ?? 0,
         hasDoc: false,
@@ -269,6 +278,7 @@ export function resolveCourseTimeline(
         readerHref: summaryDoc ? `/courses/${cDir}/summary?doc=${summaryDoc.slug}` : undefined,
         slidesCount: matchingAssets.filter((a) => a.category === "lecture").length,
         handoutsCount: matchingAssets.filter((a) => a.category === "exercise").length,
+        summaryCount: countSummaries(matchingAssets),
         totalFiles: matchingAssets.length,
         quizCount: chapterQuestions.get(w) ?? 0,
         hasDoc: Boolean(summaryDoc),
@@ -294,6 +304,7 @@ export function resolveCourseTimeline(
         scope: wScope,
         slidesCount: matchingAssets.filter((a) => a.category === "lecture").length,
         handoutsCount: matchingAssets.filter((a) => a.category === "exercise").length,
+        summaryCount: countSummaries(matchingAssets),
         totalFiles: matchingAssets.length,
         quizCount: chapterQuestions.get(wNum) ?? 0,
         hasDoc: false,

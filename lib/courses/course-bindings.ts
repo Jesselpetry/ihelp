@@ -14,6 +14,7 @@ import { EN_KMITL_CURATED_QUIZ, EN_KMITL_QUIZ_ID } from "@/lib/quiz/en-kmitl-qui
 import { EN_KMITL_MOCK_EXAM } from "@/lib/quiz/en-kmitl-mock-exam";
 import { CHEM_QUIZ, CHEM_QUIZ_ID } from "@/lib/quiz/chem-quiz";
 import { COMPRO_PROBLEMS } from "@/lib/pscp/compro-labs";
+import { PSTAT_WEEKS } from "@/lib/courses/pstat-weeks";
 
 /**
  * Progress key for COMPRO's mock paper, now that it is its own module.
@@ -234,6 +235,28 @@ function itfWeekDocs(): ModuleDoc[] {
       title: { th: `สัปดาห์ที่ ${week} — ${topic.th}`, en: `Week ${week} — ${topic.en}` },
       load: () => loadCourseDoc("06016402", `archive/week${padded}.md`),
       chapter: week,
+      scope,
+    };
+  });
+}
+
+/**
+ * PSTAT's fifteen weeks, one page each: the lecture clips, the week's files,
+ * exam notes, traps and what the exercise set asks. The weeks come from
+ * lib/courses/pstat-weeks.ts, shared with the library's week view.
+ *
+ * `chapter` is the Lecture Notes chapter, which is not the week number from
+ * week 11 on (chapter 10 spans weeks 10–11, chapter 13 spans 14–15). Weeks not
+ * yet released on Classroom are skeleton pages that list last year's files.
+ */
+function pstatWeekDocs(): ModuleDoc[] {
+  return PSTAT_WEEKS.map(({ week, scope, chapter, title }) => {
+    const padded = String(week).padStart(2, "0");
+    return {
+      slug: `week${padded}`,
+      title: { th: `สัปดาห์ที่ ${week} — ${title.th}`, en: `Week ${week} — ${title.en}` },
+      load: () => loadCourseDoc("06066001", `archive/week${padded}.md`),
+      chapter,
       scope,
     };
   });
@@ -605,7 +628,33 @@ export const COURSE_BINDINGS: Record<string, CourseBinding> = {
   BFIT: baseline("06066101-Business-for-IT"),
   DSA: baseline("06066301-Data-Structures-and-Algorithms"),
   OOP: baseline("06016408-Object-Oriented-Programming"),
-  PSTAT: baseline("06066001-Probability-and-Statistics"),
+  PSTAT: {
+    ...baseline("06066001-Probability-and-Statistics"),
+    syllabus_map: {
+      title: { th: "สัปดาห์เรียน + วิดีโอบรรยาย", en: "Weekly Sessions + Lecture Videos" },
+      subtitle: {
+        th: "หนึ่งหน้าต่อหนึ่งสัปดาห์ — คลิปบรรยายเล่นต่อกันอัตโนมัติ เอกสารประจำสัปดาห์ สรุปอ่านสอบ จุดที่มักพลาด และแบบฝึกหัดสั่งทำอะไร",
+        en: "One page per week — lecture clips that play straight through, the week's files, exam notes, common traps, and what the exercise set asks",
+      },
+      docs: pstatWeekDocs(),
+    },
+    // The overview stops at the scope (§1–2); chapter notes live here.
+    deep_summary: {
+      title: { th: "คู่มือทบทวน", en: "Study Guide" },
+      subtitle: {
+        th: "สรุป Lecture Notes บทที่ 1–13 สิ่งที่ต้องจำ หัวข้อที่ออกบ่อย และจุดที่มักพลาด",
+        en: "Lecture Notes chapters 1–13 in brief, what to memorise, frequent exam topics and common traps",
+      },
+      scope: "all",
+      docs: [
+        {
+          slug: "study-guide",
+          title: { th: "คู่มือทบทวนรายบท", en: "Chapter Study Guide" },
+          load: () => loadCourseDoc("06066001", "study-guide.md"),
+        },
+      ],
+    },
+  },
   FE2: baseline("90644008-Foundation-English-II"),
   DC: baseline("90641007-Digital-Citizen"),
   DL: baseline("90641007-Digital-Citizen"),

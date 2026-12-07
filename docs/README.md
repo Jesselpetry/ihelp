@@ -50,6 +50,7 @@
 - [`COURSE_OVERVIEW_STANDARD.md`](file:///Users/chatan/Desktop/Keep/KMITL/IT-KMITL/ihelp/docs/COURSE_OVERVIEW_STANDARD.md) — ข้อกำหนดมาตรฐานโครงสร้างไฟล์ `summary.md` และ `blueprint.md` ของทุกวิชา
 - [`DROPZONE_SOP.md`](file:///Users/chatan/Desktop/Keep/KMITL/IT-KMITL/ihelp/docs/DROPZONE_SOP.md) — ขั้นตอนการคัดแยก ตั้งชื่อ (kebab-case) บีบอัด และนำเข้าไฟล์สื่อการสอนจาก `_dropzone/`
 - [`FILE_STRUCTURE.md`](file:///Users/chatan/Desktop/Keep/KMITL/IT-KMITL/ihelp/docs/FILE_STRUCTURE.md) — แผนผังโครงสร้างโฟลเดอร์ การจัดเก็บไฟล์ การตั้งชื่อ และอนุกรมวิธานขอบเขตเนื้อหา (Scope Taxonomy)
+- [`PSTAT_WEEKLY_UPDATE.md`](file:///Users/chatan/Desktop/Keep/KMITL/IT-KMITL/ihelp/docs/PSTAT_WEEKLY_UPDATE.md) — ขั้นตอนรายสัปดาห์นำไฟล์ PSTAT 2/2569 จาก Google Classroom เข้าคลัง: พรอมต์ Claude in Chrome ตารางสัปดาห์ ↔ ไฟล์ การ์ด legacy และตารางสถานะ
 - [`VERSION_CONTROL_GUIDE.md`](file:///Users/chatan/Desktop/Keep/KMITL/IT-KMITL/ihelp/docs/VERSION_CONTROL_GUIDE.md) — มาตรฐานการควบคุมเวอร์ชัน Semantic Versioning, บันทึก `CHANGELOG.md` และการเชื่อมต่อสองภาษา
 
 ### กลุ่มที่ 4: อัตลักษณ์ การออกแบบ และความปลอดภัย (Design, Security & Audits)

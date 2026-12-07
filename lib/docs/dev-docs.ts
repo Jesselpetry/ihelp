@@ -153,6 +153,15 @@ const DOC_CONFIGS: RawDocConfig[] = [
     customTitle: "Version Control & Changelog Standard",
     customDescription: "มาตรฐานการตัดเวอร์ชัน SemVer บันทึกประวัติ และการผูกข้อมูลหน้ารายการเวอร์ชัน",
   },
+  {
+    fileName: "PSTAT_WEEKLY_UPDATE.md",
+    slug: "pstat-weekly-update",
+    category: "standards",
+    order: 5,
+    shortTitle: "PSTAT Weekly Update",
+    customTitle: "PSTAT Weekly Classroom Import",
+    customDescription: "ขั้นตอนรายสัปดาห์: Claude in Chrome ดาวน์โหลดไฟล์ PSTAT จาก Google Classroom แล้ว agent จัดเข้าคลัง พร้อมพรอมต์และตารางสถานะ",
+  },
 
   // 4. Design & Audits
   {

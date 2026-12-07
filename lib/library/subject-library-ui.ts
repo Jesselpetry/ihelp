@@ -116,6 +116,8 @@ export interface CourseWeek {
   video?: string;
   /** Not yet released on the course site; any files under it are earlier editions. */
   upcoming?: boolean;
+  /** ISO date of the week's class, for courses running this term. */
+  date?: string;
 }
 
 /** Heading for one half of the term — a track name, or the exam it leads to. */

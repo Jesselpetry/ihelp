@@ -494,7 +494,7 @@ function WeekRow({
           </span>
         </td>
         <td className="py-2.5 px-3 text-xs text-muted-foreground whitespace-nowrap">
-          {VIDEO_PROVIDERS.onlearn.label}
+          {(providerForUrl(row.href) ?? VIDEO_PROVIDERS.onlearn).label}
         </td>
         <td className={`${ACTIONS_CELL} py-2.5`}>
           <a

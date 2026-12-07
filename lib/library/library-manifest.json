@@ -13408,6 +13408,26 @@
       "courseCode": "PSTAT"
     },
     {
+      "id": "gen-pstat-exercises-pstat-ex-set01-2569-pdf",
+      "title": {
+        "th": "Exercise · Set 01 2569",
+        "en": "Exercise · Set 01 2569"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "PSTAT",
+        "exercises"
+      ],
+      "category": "exercise",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/exercises/pstat-ex-set01-2569.pdf",
+      "fileName": "pstat-ex-set01-2569.pdf",
+      "courseCode": "PSTAT"
+    },
+    {
       "id": "gen-pstat-exercises-pstat-ex-set01-pdf",
       "title": {
         "th": "Exercise · Set 01",
@@ -13648,6 +13668,26 @@
       "courseCode": "PSTAT"
     },
     {
+      "id": "gen-pstat-exercises-pstat-ex-solution-set01-2569-pdf",
+      "title": {
+        "th": "Exercise · Solution Set 01 2569",
+        "en": "Exercise · Solution Set 01 2569"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "PSTAT",
+        "exercises"
+      ],
+      "category": "exercise",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/exercises/pstat-ex-solution-set01-2569.pdf",
+      "fileName": "pstat-ex-solution-set01-2569.pdf",
+      "courseCode": "PSTAT"
+    },
+    {
       "id": "gen-pstat-exercises-pstat-ex-solution-set04-pdf",
       "title": {
         "th": "Exercise · Solution Set 04",
@@ -13846,6 +13886,27 @@
       "url": "/assets/it-kmitl/pstat/exercises/pstat-ex-solutions-probability.pdf",
       "fileName": "pstat-ex-solutions-probability.pdf",
       "courseCode": "PSTAT"
+    },
+    {
+      "id": "gen-pstat-lectures-pstat-lec-week01-2569-pdf",
+      "title": {
+        "th": "Lecture · Week 01 2569",
+        "en": "Lecture · Week 01 2569"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "PSTAT",
+        "lectures"
+      ],
+      "category": "lecture",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/lectures/pstat-lec-week01-2569.pdf",
+      "fileName": "pstat-lec-week01-2569.pdf",
+      "courseCode": "PSTAT",
+      "chapter": 1
     },
     {
       "id": "gen-pstat-lectures-pstat-lec-week01-v2-pdf",
@@ -14415,6 +14476,26 @@
       "chapter": 14
     },
     {
+      "id": "gen-pstat-lectures-pstat-note-lnotes01-2569-pdf",
+      "title": {
+        "th": "Note · Lnotes 01 2569",
+        "en": "Note · Lnotes 01 2569"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "PSTAT",
+        "lectures"
+      ],
+      "category": "lecture",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/lectures/pstat-note-lnotes01-2569.pdf",
+      "fileName": "pstat-note-lnotes01-2569.pdf",
+      "courseCode": "PSTAT"
+    },
+    {
       "id": "gen-pstat-lectures-pstat-note-lnotes01-pdf",
       "title": {
         "th": "Note · Lnotes 01",
@@ -14903,6 +14984,26 @@
       "fileType": "pdf",
       "url": "/assets/it-kmitl/pstat/references/pstat-ref-casio-calculator.pdf",
       "fileName": "pstat-ref-casio-calculator.pdf",
+      "courseCode": "PSTAT"
+    },
+    {
+      "id": "gen-pstat-references-pstat-ref-syllabus-2569-pdf",
+      "title": {
+        "th": "Reference · Syllabus 2569",
+        "en": "Reference · Syllabus 2569"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "PSTAT",
+        "references"
+      ],
+      "category": "reference",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/pstat/references/pstat-ref-syllabus-2569.pdf",
+      "fileName": "pstat-ref-syllabus-2569.pdf",
       "courseCode": "PSTAT"
     },
     {
