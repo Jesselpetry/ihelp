@@ -8415,41 +8415,429 @@ export const PSTAT_ASSETS: SubjectAsset[] = [
 ];
 
 // ── Business for IT Assets (06066101) ────────────────────────────────────────
-// Year 1 semester 2.
+// Year 1 semester 2. Two halves: weeks 1–8 calculation (economics, time value
+// of money, financial statements, marketing) for the midterm, weeks 9–14 theory
+// (Olarn's chapters 1–6) for the final. Week numbers for the first half follow a
+// past cohort's week-headed notebook (notes/bfit-note-week01-08-weekly-notebook);
+// the 2/2569 schedule is not out yet. Slides are lectures/, a student's
+// handwritten or annotated copies are notes/, summaries made by students are
+// sheets/, quizzes are exams/ (restricted).
+const BFIT_PART1_TAG = "ส่วนที่ 1";
+const BFIT_PART2_TAG = "ส่วนที่ 2";
+const bfit = (
+  folder: string,
+  name: string,
+  card: Omit<SubjectAsset, "id" | "url" | "fileName" | "courseCode" | "fileType">,
+): SubjectAsset => ({
+  id: name,
+  ...card,
+  courseCode: "BFIT",
+  fileType: "pdf",
+  url: `/assets/it-kmitl/bfit/${folder}/${name}.pdf`,
+  fileName: `${name}.pdf`,
+});
+
 export const BFIT_ASSETS: SubjectAsset[] = [
-  {
-    id: "bfit-bfit-sheet-economics",
-    title: { th: "ชีทสรุปเศรษฐศาสตร์", en: "Economics Summary Sheet" },
-    description: { th: "สรุปอุปสงค์ อุปทาน โครงสร้างตลาด และตัวชี้วัดเศรษฐกิจมหภาค", en: "Supply and demand, market structures, and the macro indicators" },
-    tags: ["Cheatsheet","Economics"],
+  // Lecture slides
+  bfit("lectures", "bfit-lec-week07-marketing-product", {
+    title: { th: "สไลด์การตลาด (1) — การออกแบบผลิตภัณฑ์", en: "Marketing I — Designing Products" },
+    description: {
+      th: "ระดับของผลิตภัณฑ์ (core · actual · augmented) ประเภทสินค้าผู้บริโภค และการตัดสินใจเรื่องแบรนด์ — handout 6 สไลด์ต่อหน้า",
+      en: "Product levels (core, actual, augmented), consumer product types and brand decisions — 6 slides per page",
+    },
+    tags: [BFIT_PART1_TAG, "Week 07", "Marketing", "Product"],
+    category: "lecture",
+    scope: "midterm",
+    week: 7,
+  }),
+  bfit("lectures", "bfit-lec-week08-marketing-price", {
+    title: { th: "สไลด์การตลาด (2) — การตั้งราคา", en: "Marketing II — Pricing" },
+    description: {
+      th: "ปัจจัยภายในและภายนอกที่กำหนดราคา cost-based · value-based · competition-based กลยุทธ์ราคาสินค้าใหม่ (skimming / penetration) และการปรับราคา",
+      en: "Internal and external pricing factors, cost-, value- and competition-based pricing, new-product pricing (skimming, penetration) and price adjustments",
+    },
+    tags: [BFIT_PART1_TAG, "Week 08", "Marketing", "Price"],
+    category: "lecture",
+    scope: "midterm",
+    week: 8,
+  }),
+  bfit("lectures", "bfit-lec-inventory-eoq", {
+    title: { th: "สไลด์สินค้าคงคลังและ EOQ", en: "Inventory & EOQ" },
+    description: {
+      th: "บทสินค้าคงคลัง — ต้นทุนการสั่งซื้อ + ต้นทุนการเก็บรักษา และปริมาณสั่งซื้อที่ประหยัดที่สุด (EOQ) · สัปดาห์ที่สอนยังไม่ยืนยัน (ไม่อยู่ในสมุดจดรุ่นก่อน)",
+      en: "The inventory chapter — ordering plus holding cost and the economic order quantity (EOQ). Teaching week not confirmed",
+    },
+    tags: [BFIT_PART1_TAG, "Inventory", "EOQ"],
+    category: "lecture",
+    scope: "midterm",
+  }),
+  bfit("lectures", "bfit-lec-week09-ch1-business-changing-world", {
+    title: { th: "สไลด์บทที่ 1 — ธุรกิจในโลกของการเปลี่ยนแปลง", en: "Ch. 1 — Business in a Changing World" },
+    description: {
+      th: "นิยามและเป้าหมายของธุรกิจ ระบบเศรษฐกิจและการแข่งขัน ธุรกิจระหว่างประเทศ รูปแบบการดำเนินธุรกิจ การควบรวมกิจการ SME แฟรนไชส์ และสตาร์ทอัพ",
+      en: "What a business is, economic systems and competition, international business, forms of ownership, mergers, SMEs, franchising and startups",
+    },
+    tags: [BFIT_PART2_TAG, "Week 09", "บทที่ 1"],
+    category: "lecture",
+    scope: "final",
+    week: 9,
+  }),
+  bfit("lectures", "bfit-lec-week10-ch2-management-basics", {
+    title: { th: "สไลด์บทที่ 2 — พื้นฐานการจัดการ", en: "Ch. 2 — Management Basics" },
+    description: {
+      th: "นิยามการจัดการ efficiency vs effectiveness ระดับผู้บริหาร ทักษะของผู้บริหาร และหน้าที่ทั้ง 4 — วางแผน จัดองค์กร นำ ควบคุม",
+      en: "Management defined, efficiency vs effectiveness, levels and skills of managers, and the four functions: planning, organizing, leading, controlling",
+    },
+    tags: [BFIT_PART2_TAG, "Week 10", "บทที่ 2"],
+    category: "lecture",
+    scope: "final",
+    week: 10,
+  }),
+  bfit("lectures", "bfit-lec-week11-ch3-organizing", {
+    title: { th: "สไลด์บทที่ 3 — การจัดองค์กร", en: "Ch. 3 — Organizing" },
+    description: {
+      th: "แผนภูมิองค์กร ช่วงการควบคุม การจัดแบ่งแผนก การกระจายอำนาจ โครงสร้างแบบเมทริกซ์ และการกำกับดูแลบริษัท",
+      en: "Organization charts, span of control, departmentalization, centralization, matrix structures and corporate governance",
+    },
+    tags: [BFIT_PART2_TAG, "Week 11", "บทที่ 3"],
+    category: "lecture",
+    scope: "final",
+    week: 11,
+  }),
+  bfit("lectures", "bfit-lec-week12-ch4-human-resource-management", {
+    title: { th: "สไลด์บทที่ 4 — การจัดการทรัพยากรมนุษย์", en: "Ch. 4 — Human Resource Management" },
+    description: {
+      th: "ทฤษฎีแรงจูงใจ (Taylor · Hawthorne · Maslow · Herzberg · X/Y/Z) การทำงานเป็นทีม และกระบวนการ HRM ตั้งแต่สรรหา คัดเลือก ค่าตอบแทน จนถึงประเมินผล",
+      en: "Motivation theories (Taylor, Hawthorne, Maslow, Herzberg, X/Y/Z), teams, and the HRM process from recruiting to appraisal",
+    },
+    tags: [BFIT_PART2_TAG, "Week 12", "บทที่ 4"],
+    category: "lecture",
+    scope: "final",
+    week: 12,
+  }),
+  bfit("lectures", "bfit-lec-week13-ch5-information-systems", {
+    title: { th: "สไลด์บทที่ 5 — ระบบสารสนเทศในธุรกิจ", en: "Ch. 5 — Information Systems in Business" },
+    description: {
+      th: "พื้นฐานระบบสารสนเทศ บทบาทของ IT ในธุรกิจ ระบบตามฟังก์ชันธุรกิจ TPS · MIS · DSS · ESS และความท้าทายของระบบสารสนเทศ",
+      en: "Information system basics, the role of IT, functional business systems, TPS/MIS/DSS/ESS and the challenges of information systems",
+    },
+    tags: [BFIT_PART2_TAG, "Week 13", "บทที่ 5"],
+    category: "lecture",
+    scope: "final",
+    week: 13,
+  }),
+  bfit("lectures", "bfit-lec-week14-ch6-ethics-social-responsibility", {
+    title: { th: "สไลด์บทที่ 6 — จริยธรรมและความรับผิดชอบต่อสังคม", en: "Ch. 6 — Ethics & Social Responsibility" },
+    description: {
+      th: "จริยธรรมทางธุรกิจ ประเด็นทางจริยธรรม ปัจจัยที่มีผลต่อพฤติกรรม ความรับผิดชอบต่อสังคม แนวคิดบริโภคนิยม และสิ่งแวดล้อม — แยกจากสมุดสไลด์ส่วนที่ 2 (หน้าเหล่านี้ไม่มีโน้ต)",
+      en: "Business ethics, ethical issues, what shapes ethical behaviour, social responsibility, consumerism and the environment — split out of the part-2 slide notebook (these pages carry no notes)",
+    },
+    tags: [BFIT_PART2_TAG, "Week 14", "บทที่ 6"],
+    category: "lecture",
+    scope: "final",
+    week: 14,
+  }),
+
+  // Exercises, case studies and reference tables
+  bfit("exercises", "bfit-ex-week04-time-value-of-money", {
+    title: { th: "แบบฝึกหัดมูลค่าเงินตามเวลา (8 ข้อ)", en: "Time Value of Money Exercise (8 problems)" },
+    description: {
+      th: "โจทย์ภาษาอังกฤษ — บัญชีเงินฝากทบต้นรายเดือน เงินออมรายงวด เงินกู้บ้าน และอัตราดอกเบี้ยแฝง (ไม่มีเฉลย)",
+      en: "Monthly compounding, savings annuities, a mortgage and implied interest rates (no answers)",
+    },
+    tags: [BFIT_PART1_TAG, "Week 04", "Finance", "TVM"],
+    category: "exercise",
+    scope: "midterm",
+    week: 4,
+  }),
+  bfit("exercises", "bfit-ex-week04-discounted-cash-flow", {
+    title: { th: "แบบฝึกหัดกระแสเงินสดคิดลด (DCF) + ตัวอย่างงบการเงิน", en: "Discounted Cash Flow Exercise + Statement Examples" },
+    description: {
+      th: "โจทย์ DCF 9 ข้อ (FV, PV, annuity, อัตราดอกเบี้ยแฝง) ตามด้วยสไลด์สรุปงบการเงินและตัวอย่างงบดุล–งบกำไรขาดทุน",
+      en: "Nine DCF problems (FV, PV, annuities, implied rates) followed by financial statement slides and sample statements",
+    },
+    tags: [BFIT_PART1_TAG, "Week 04", "Finance", "DCF"],
+    category: "exercise",
+    scope: "midterm",
+    week: 4,
+  }),
+  bfit("cases", "bfit-case-kimball-restaurant", {
+    title: { th: "กรณีศึกษา ภัตตาคารคิมบอล (Kimball's Restaurant)", en: "Case Study — Kimball's Restaurant" },
+    description: {
+      th: "คู่สามีภรรยาเปิดร้านอาหารของตัวเอง — การวิจัยธุรกิจ แหล่งเงินทุน และการเริ่มต้นกิจการขนาดย่อม ใช้ประกอบบทที่ 1",
+      en: "A couple opens their own restaurant — researching the business, funding and starting a small business. Goes with chapter 1",
+    },
+    tags: [BFIT_PART2_TAG, "Week 09", "Case Study"],
+    category: "exercise",
+    scope: "final",
+    week: 9,
+  }),
+  bfit("cases", "bfit-case-amazon", {
+    title: { th: "กรณีศึกษา Amazon — ร้านหนังสือที่ใหญ่ที่สุดในโลก", en: "Case Study — Amazon, the World's Biggest Bookstore" },
+    description: {
+      th: "Jeff Bezos กับแผนกลยุทธ์ระยะยาวของ Amazon ตั้งแต่ร้านหนังสือออนไลน์ถึง Kindle — ผู้บริหารระดับสูงและการวางแผน ใช้ประกอบบทที่ 2",
+      en: "Jeff Bezos and Amazon's long-term strategy, from online bookstore to Kindle — top management and planning. Goes with chapter 2",
+    },
+    tags: [BFIT_PART2_TAG, "Week 10", "Case Study"],
+    category: "exercise",
+    scope: "final",
+    week: 10,
+  }),
+  bfit("cases", "bfit-case-google-culture", {
+    title: { th: "กรณีศึกษา วัฒนธรรมองค์กรของ Google", en: "Case Study — Inside Google's High-Performance Culture" },
+    description: {
+      th: "สวัสดิการ สภาพแวดล้อมการทำงาน และการทำงานแบบ hybrid ของ Google — แรงจูงใจและการดูแลพนักงาน ใช้ประกอบบทที่ 4",
+      en: "Google's perks, workplace and hybrid work — motivation and looking after staff. Goes with chapter 4",
+    },
+    tags: [BFIT_PART2_TAG, "Week 12", "Case Study"],
+    category: "exercise",
+    scope: "final",
+    week: 12,
+  }),
+  bfit("references", "bfit-ref-pv-fv-tables", {
+    title: { th: "ตารางมูลค่าปัจจุบัน–มูลค่าอนาคต (Table A-1 ถึง A-4)", en: "Present & Future Value Tables (A-1 to A-4)" },
+    description: {
+      th: "ตารางตัวคูณ FVIF · FVIFA · PVIF · PVIFA ที่ใช้ทำโจทย์มูลค่าเงินและ flat rate — ฉบับสะอาด",
+      en: "FVIF, FVIFA, PVIF and PVIFA factor tables for the time-value and flat-rate problems — clean copy",
+    },
+    tags: [BFIT_PART1_TAG, "Week 04", "ตาราง", "Finance"],
+    category: "reference",
+    scope: "midterm",
+    week: 4,
+  }),
+  bfit("references", "bfit-ref-pv-fv-tables-annotated", {
+    title: { th: "ตารางมูลค่าเงิน (ฉบับมีโน้ตลายมือ)", en: "Value Tables (with handwritten notes)" },
+    description: {
+      th: "ตาราง Table A-1 และ A-2 ชุดเดียวกัน พร้อมโน้ตว่าแต่ละตารางใช้กับโจทย์แบบไหน",
+      en: "The same Table A-1 and A-2 with notes on which problem each table is for",
+    },
+    tags: [BFIT_PART1_TAG, "Week 04", "ตาราง"],
+    category: "reference",
+    scope: "midterm",
+    week: 4,
+  }),
+  bfit("references", "bfit-ref-week06-se-ed-financial-statements-2546", {
+    title: { th: "งบการเงินจริง — บมจ. ซีเอ็ดยูเคชั่น (2546)", en: "Real Financial Statements — SE-ED Education (2003)" },
+    description: {
+      th: "งบดุลและงบกำไรขาดทุนจากรายงานประจำปี ใช้เป็นตัวอย่างอ่านงบการเงิน",
+      en: "Balance sheet and income statement from an annual report, used as a reading example",
+    },
+    tags: [BFIT_PART1_TAG, "Week 06", "งบการเงิน"],
+    category: "reference",
+    scope: "midterm",
+    week: 6,
+  }),
+
+  // Summary sheets made by students
+  bfit("sheets", "bfit-sheet-part1-fill-in-workbook", {
+    title: { th: "ชีทเติมคำ เศรษฐศาสตร์และธุรกิจ 1 (เติมแล้ว)", en: "Part 1 Fill-in Workbook (completed)" },
+    description: {
+      th: "ชีทเติมช่องว่างครบส่วนที่ 1 — เศรษฐศาสตร์ มูลค่าเงินตามเวลา งบการเงิน และการตลาด พร้อมคำตอบที่เติมไว้",
+      en: "Fill-in-the-blank sheet across part 1 — economics, time value of money, financial statements and marketing, with the blanks filled in",
+    },
+    tags: [BFIT_PART1_TAG, "Week 01–08", "Cheatsheet"],
     category: "cheatsheet",
-    courseCode: "BFIT",
-    fileType: "pdf",
-    url: "/assets/it-kmitl/bfit/sheets/bfit-sheet-economics.pdf",
-    fileName: "bfit-sheet-economics.pdf",
-  },
-  {
-    id: "bfit-bfit-sheet-studentsguide",
-    title: { th: "คู่มือนักศึกษาประจำวิชา", en: "Student Course Guide" },
-    description: { th: "แนวทางการเรียน การประเมินผล และทรัพยากรที่ควรใช้", en: "How the course runs, how it is assessed, and what to read" },
-    tags: ["คู่มือ"],
-    category: "reference",
-    courseCode: "BFIT",
-    fileType: "pdf",
-    url: "/assets/it-kmitl/bfit/sheets/bfit-sheet-students-guide.pdf",
-    fileName: "bfit-sheet-students-guide.pdf",
-  },
-  {
-    id: "bfit-bfit-ref-futurevaluetables",
-    title: { th: "ตารางมูลค่าเงินในอนาคต", en: "Future Value Tables" },
-    description: { th: "ตารางตัวคูณมูลค่าเงินในอนาคตและปัจจุบัน สำหรับโจทย์การเงิน", en: "Future- and present-value factor tables for the finance problems" },
-    tags: ["ตาราง","Finance"],
-    category: "reference",
-    courseCode: "BFIT",
-    fileType: "pdf",
-    url: "/assets/it-kmitl/bfit/references/bfit-ref-future-value-tables.pdf",
-    fileName: "bfit-ref-future-value-tables.pdf",
-  },
+    scope: "midterm",
+  }),
+  bfit("sheets", "bfit-sheet-part1-summary-before-midterm", {
+    title: { th: "สรุปก่อนสอบกลางภาค (ลายมือ)", en: "Before-Midterm Summary (handwritten)" },
+    description: {
+      th: "สรุปลายมือ 16 หน้า — GDP/GNP/GNI นโยบายเศรษฐกิจ มูลค่าเงิน flat rate งบดุล หุ้นและ EPS",
+      en: "16 handwritten pages — GDP/GNP/GNI, economic policy, time value of money, flat rate, balance sheet, shares and EPS",
+    },
+    tags: [BFIT_PART1_TAG, "Week 01–08", "Summary"],
+    category: "cheatsheet",
+    scope: "midterm",
+  }),
+  bfit("sheets", "bfit-sheet-part1-summary-gen-b", {
+    title: { th: "สรุป Gen-B Midterm 1", en: "Gen-B Midterm 1 Summary" },
+    description: {
+      th: "สรุปสีจัดหน้าสวย — ระบบเศรษฐกิจ นโยบายการคลังและการเงิน มูลค่าของเงิน งบการเงิน ค่าเสื่อมราคา และหุ้น (Gen-B คือชื่อเดิมของวิชา)",
+      en: "A colour summary — economic systems, fiscal and monetary policy, time value of money, financial statements, depreciation and shares (Gen-B is the course's old name)",
+    },
+    tags: [BFIT_PART1_TAG, "Week 01–06", "Summary"],
+    category: "cheatsheet",
+    scope: "midterm",
+  }),
+  bfit("sheets", "bfit-sheet-part1-recap-calculations", {
+    title: { th: "Recap กลางภาค — โจทย์คำนวณ", en: "Midterm Recap — Calculations" },
+    description: {
+      th: "รูปแบบข้อสอบกลางภาค (ปรนัย 20 ข้อ + เขียน 2 ข้อ) แล้วไล่โจทย์ flat rate · effective rate · ค่าเสื่อมราคา · cost-based pricing และงบดุลจริงของ Apple",
+      en: "The midterm format (20 multiple choice + 2 written) then worked flat rate, effective rate, depreciation, cost-based pricing and Apple's balance sheet",
+    },
+    tags: [BFIT_PART1_TAG, "Week 04–08", "Recap"],
+    category: "cheatsheet",
+    scope: "midterm",
+  }),
+  bfit("sheets", "bfit-sheet-midterm-topics-checklist", {
+    title: { th: "เช็กลิสต์หัวข้อออกสอบกลางภาค", en: "Midterm Topic Checklist" },
+    description: {
+      th: "หัวข้อที่รุ่นก่อนบอกว่าออกสอบ — GNI per capita ระบบเศรษฐกิจ เครื่องมือนโยบาย flat rate งบดุล ค่าเสื่อม segmentation แบรนด์ ราคา และ PR",
+      en: "The topics a past cohort said were examined — GNI per capita, economic systems, policy tools, flat rate, balance sheet, depreciation, segmentation, brands, price and PR",
+    },
+    tags: [BFIT_PART1_TAG, "Midterm", "Checklist"],
+    category: "cheatsheet",
+    scope: "midterm",
+  }),
+  bfit("sheets", "bfit-sheet-part2-summary-after-midterm", {
+    title: { th: "สรุปหลังกลางภาค (ลายมือ)", en: "After-Midterm Summary (handwritten)" },
+    description: {
+      th: "สรุปลายมือ 23 หน้าครบส่วนที่ 2 — ธุรกิจ การจัดการ การจัดองค์กร HRM ระบบสารสนเทศ และจริยธรรม",
+      en: "23 handwritten pages across part 2 — business, management, organizing, HRM, information systems and ethics",
+    },
+    tags: [BFIT_PART2_TAG, "Week 09–14", "Summary"],
+    category: "cheatsheet",
+    scope: "final",
+  }),
+  bfit("sheets", "bfit-sheet-part2-summary-general-business", {
+    title: { th: "สรุปความรู้ทั่วไปเกี่ยวกับธุรกิจ (พิมพ์)", en: "General Business Summary (typed)" },
+    description: {
+      th: "สรุปพิมพ์ 19 หน้า ไล่ตามบท — ธุรกิจในโลกแห่งการเปลี่ยนแปลง พื้นฐานการจัดการ การจัดองค์กร และการจัดการทรัพยากรมนุษย์",
+      en: "19 typed pages, chapter by chapter — business in a changing world, management, organizing and human resource management",
+    },
+    tags: [BFIT_PART2_TAG, "Week 09–12", "Summary"],
+    category: "cheatsheet",
+    scope: "final",
+  }),
+
+  // Students' notebooks
+  bfit("notes", "bfit-note-week01-08-weekly-notebook", {
+    title: { th: "สมุดจดรายสัปดาห์ Week 1–8", en: "Weekly Notebook, Weeks 1–8" },
+    description: {
+      th: "สมุดจดที่แบ่งหัวตามสัปดาห์จริงของรุ่นก่อน — ใช้ดูว่าแต่ละสัปดาห์สอนอะไร ปิดท้ายด้วยรูปแบบข้อสอบกลางภาค",
+      en: "A past cohort's notebook headed by teaching week — shows what each week covered, ending with the midterm format",
+    },
+    tags: [BFIT_PART1_TAG, "Week 01–08", "Notes"],
+    category: "note",
+    scope: "midterm",
+  }),
+  bfit("notes", "bfit-note-week01-08-lined-notebook", {
+    title: { th: "สมุดจดส่วนที่ 1 (กระดาษเส้น)", en: "Part 1 Notebook (lined)" },
+    description: {
+      th: "จดเต็มส่วนที่ 1 — เศรษฐศาสตร์ ตารางมูลค่าเงิน โจทย์ DCF ที่ทำแล้ว งบการเงิน และการตลาด",
+      en: "Full part-1 notes — economics, value tables, worked DCF problems, financial statements and marketing",
+    },
+    tags: [BFIT_PART1_TAG, "Week 01–08", "Notes"],
+    category: "note",
+    scope: "midterm",
+  }),
+  bfit("notes", "bfit-note-week01-06-grid-notebook", {
+    title: { th: "สมุดจดส่วนที่ 1 (กระดาษตาราง)", en: "Part 1 Notebook (grid)" },
+    description: {
+      th: "เศรษฐศาสตร์ มูลค่าเงินตามเวลา โจทย์ DCF และสไลด์งบการเงินพร้อมโน้ต",
+      en: "Economics, time value of money, DCF problems and annotated financial statement slides",
+    },
+    tags: [BFIT_PART1_TAG, "Week 01–06", "Notes"],
+    category: "note",
+    scope: "midterm",
+  }),
+  bfit("notes", "bfit-note-week01-05-colour-notes", {
+    title: { th: "โน้ตสี เศรษฐศาสตร์ถึง flat rate", en: "Colour Notes, Economics to Flat Rate" },
+    description: {
+      th: "เริ่มจากโครงสร้างคะแนนส่วนที่ 1 แล้วไล่ GDP · หนี้สาธารณะ · มูลค่าเงิน · effective rate · linear interpolation",
+      en: "Opens with the part-1 marking scheme, then GDP, public debt, time value of money, effective rate and linear interpolation",
+    },
+    tags: [BFIT_PART1_TAG, "Week 01–05", "Notes"],
+    category: "note",
+    scope: "midterm",
+  }),
+  bfit("notes", "bfit-note-week01-economics", {
+    title: { th: "โน้ตเศรษฐศาสตร์ Week 1", en: "Economics Notes, Week 1" },
+    description: {
+      th: "GDP · GNP · GDP per capita · GDP growth และตารางเทียบเศรษฐกิจประเทศในอาเซียน",
+      en: "GDP, GNP, GDP per capita, GDP growth and a comparison table of ASEAN economies",
+    },
+    tags: [BFIT_PART1_TAG, "Week 01", "Notes"],
+    category: "note",
+    scope: "midterm",
+    week: 1,
+  }),
+  bfit("notes", "bfit-note-week05-flat-rate-example", {
+    title: { th: "ตัวอย่างโจทย์ flat rate (ลายมือ)", en: "Flat Rate Worked Example (handwritten)" },
+    description: {
+      th: "ขั้นตอน 6 ข้อแปลง flat rate เป็นอัตราจริงด้วย Table A-4 และ linear interpolation — เงินกู้ 50,000 บาท 24 งวด",
+      en: "Six steps from flat rate to the true rate with Table A-4 and linear interpolation — a 50,000-baht, 24-instalment loan",
+    },
+    tags: [BFIT_PART1_TAG, "Week 05", "Flat rate"],
+    category: "note",
+    scope: "midterm",
+    week: 5,
+  }),
+  // A past group's project, shared on purpose as a learning resource (owner's
+  // decision, 8 Dec 2026). It names no students, so the thanks stays generic.
+  bfit("notes", "bfit-note-midterm-group-project", {
+    title: { th: "ตัวอย่างโปรเจกต์กลุ่ม — ข้อเสนอแผนการตลาดแข่ง 7-11", en: "Sample Group Project — a Marketing Plan Against 7-11" },
+    description: {
+      th: "🙏 ขอบคุณรุ่นพี่กลุ่มนี้ที่แบ่งปันงานให้รุ่นน้องได้เรียนรู้ — หน้าแรกจดโจทย์โปรเจกต์ครึ่งแรก (กลุ่ม 7 คน เลือกร้านที่แข่งกับ 7-11 ส่ง 16 ก.พ.) ต่อด้วยข้อเสนอแผนการตลาดที่ใช้ 4P โฆษณา PR และส่งเสริมการขาย",
+      en: "🙏 Thanks to the seniors in this group for sharing their work so others can learn — page 1 notes the part-1 project brief (groups of 7, pick a store competing with 7-11, due 16 Feb), then their marketing proposal using the 4Ps, advertising, PR and sales promotion",
+    },
+    tags: [BFIT_PART1_TAG, "Week 08", "Project", "Community"],
+    category: "note",
+    scope: "midterm",
+    week: 8,
+  }),
+  bfit("notes", "bfit-note-part2-annotated-slides-ch1-6", {
+    title: { th: "สไลด์ส่วนที่ 2 บทที่ 1–6 (ฉบับมีโน้ต)", en: "Part 2 Slides, Ch. 1–6 (annotated)" },
+    description: {
+      th: "สไลด์ทั้งหกบทรวมเล่ม 406 หน้า มีโน้ตและไฮไลต์ของนักศึกษา — ไฟล์ใหญ่ ถ้าต้องการรายบทให้เปิดสไลด์ Week 09–14",
+      en: "All six chapters in one 406-page file with a student's notes and highlights — large; open the Week 09–14 slides for one chapter",
+    },
+    tags: [BFIT_PART2_TAG, "Week 09–14", "Notes"],
+    category: "note",
+    scope: "final",
+  }),
+
+  // Quizzes (restricted)
+  bfit("exams", "bfit-quiz-gen-b-quizzes-1-6-answers", {
+    title: { th: "ควิซ Gen-B ครั้งที่ 1–6 พร้อมเฉลย", en: "Gen-B Quizzes 1–6 with Answers" },
+    description: {
+      th: "รวมข้อควิซหลังกลางภาค 6 ครั้ง เฉลยเป็นตัวสีแดง — รูปแบบธุรกิจ การจัดการ การจัดองค์กร และ HRM",
+      en: "Six after-midterm quizzes, answers in red — forms of business, management, organizing and HRM",
+    },
+    tags: [BFIT_PART2_TAG, "Quiz"],
+    category: "exam",
+    scope: "final",
+  }),
+  bfit("exams", "bfit-quiz-gen-b-handwritten-answers", {
+    title: { th: "ควิซ Gen-B (จดคำตอบลายมือ)", en: "Gen-B Quiz (handwritten answers)" },
+    description: {
+      th: "จดคำถามควิซพร้อมคำตอบที่ถูก 4 หน้า",
+      en: "Quiz questions copied out with the correct answers, 4 pages",
+    },
+    tags: [BFIT_PART2_TAG, "Quiz"],
+    category: "exam",
+    scope: "final",
+  }),
+  bfit("exams", "bfit-quiz-part2-google-form-answers", {
+    title: { th: "ควิซส่วนที่ 2 — ภาพหน้าจอ Google Form พร้อมเฉลย", en: "Part 2 Quizzes — Google Form screenshots with answers" },
+    description: {
+      th: "ภาพหน้าจอควิซในชั้นเรียน 45 หน้า ติ๊กคำตอบที่ถูกและสถิติคำตอบของห้อง",
+      en: "45 pages of in-class quiz screenshots with the correct answers ticked and the class's response charts",
+    },
+    tags: [BFIT_PART2_TAG, "Quiz"],
+    category: "exam",
+    scope: "final",
+  }),
+  bfit("exams", "bfit-quiz-part2-class-results", {
+    title: { th: "ควิซส่วนที่ 2 — ภาพถ่ายผลเฉลยบนจอในห้อง", en: "Part 2 Quizzes — photos of the answer screen" },
+    description: {
+      th: "ภาพถ่ายจอโปรเจกเตอร์ตอนเฉลยควิซช่วง HRM (Maslow · Herzberg · Hawthorne · การสรรหา · การประเมินผล)",
+      en: "Photos of the projector while the HRM quizzes were answered (Maslow, Herzberg, Hawthorne, recruiting, appraisal)",
+    },
+    tags: [BFIT_PART2_TAG, "Quiz"],
+    category: "exam",
+    scope: "final",
+  }),
+  bfit("exams", "bfit-quiz-final-practice-paper", {
+    title: { th: "ควิซรวมปลายภาค (กระดาษ ปิดคำตอบ)", en: "Final Practice Quiz (paper, answers covered)" },
+    description: {
+      th: "ภาพถ่ายชุดควิซ General Business Final (All) ที่ปิดตัวเลือกไว้ให้ลองทำเอง",
+      en: "Photos of the General Business Final (All) quiz with the choices covered so you can try it yourself",
+    },
+    tags: [BFIT_PART2_TAG, "Quiz"],
+    category: "exam",
+    scope: "final",
+  }),
 ];
 
 // ── Foundation English II Assets (90644008) ──────────────────────────────────

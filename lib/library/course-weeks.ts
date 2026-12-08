@@ -187,12 +187,61 @@ const PSTAT_SCHEDULE: CourseSchedule = {
   })),
 };
 
+/**
+ * BFIT runs in two halves with different lecturers' material: a calculation half
+ * before the midterm and a theory half (Olarn's chapters 1–6) after it. The
+ * second half's weeks are the chapter order of its slides. The first half's
+ * weeks come from a past cohort's week-headed notebook
+ * (notes/bfit-note-week01-08-weekly-notebook.pdf), because no 2/2569 schedule
+ * has been posted yet; the inventory / EOQ deck appears in no week there, so it
+ * carries no week. Topics match content/courses/06066101-Business-for-IT/summary.md §2.
+ */
+const BFIT_SCHEDULE: CourseSchedule = {
+  parts: {
+    midterm: {
+      label: { th: "ครึ่งแรก · เชิงคำนวณ", en: "First half · Calculation" },
+      detail: {
+        th: "เศรษฐศาสตร์ มูลค่าเงิน งบการเงิน การตลาด · ลำดับสัปดาห์อิงรุ่นก่อน",
+        en: "Economics, time value of money, statements, marketing · week order from a past cohort",
+      },
+      short: "Midterm",
+      tab: { th: "ครึ่งแรก · คำนวณ", en: "1st half · Calculation" },
+    },
+    final: {
+      label: { th: "ครึ่งหลัง · เชิงทฤษฎี (บทที่ 1–6)", en: "Second half · Theory (Ch. 1–6)" },
+      detail: {
+        th: "ธุรกิจ การจัดการ องค์กร HRM ระบบสารสนเทศ จริยธรรม",
+        en: "Business, management, organizing, HRM, information systems, ethics",
+      },
+      short: "Final",
+      tab: { th: "ครึ่งหลัง · ทฤษฎี", en: "2nd half · Theory" },
+    },
+  },
+  weeks: [
+    { week: 1, scope: "midterm", title: { th: "ตัวชี้วัดเศรษฐกิจ — GDP · GNP · GNI", en: "Economic Indicators — GDP, GNP, GNI" } },
+    { week: 2, scope: "midterm", title: { th: "หนี้สาธารณะและระบบเศรษฐกิจ", en: "Public Debt & Economic Systems" } },
+    { week: 3, scope: "midterm", title: { th: "นโยบายการคลัง–การเงิน และเงินเฟ้อ", en: "Fiscal & Monetary Policy, Inflation" } },
+    { week: 4, scope: "midterm", title: { th: "มูลค่าเงินตามเวลา (FV · PV · Annuity)", en: "Time Value of Money (FV, PV, Annuity)" } },
+    { week: 5, scope: "midterm", title: { th: "Flat rate และ Effective rate", en: "Flat Rate & Effective Rate" } },
+    { week: 6, scope: "midterm", title: { th: "งบการเงินและค่าเสื่อมราคา", en: "Financial Statements & Depreciation" } },
+    { week: 7, scope: "midterm", title: { th: "การตลาด (1) — STP ผลิตภัณฑ์ แบรนด์", en: "Marketing I — STP, Product, Brand" } },
+    { week: 8, scope: "midterm", title: { th: "การตลาด (2) — ราคาและการส่งเสริมการตลาด", en: "Marketing II — Price & Promotion" } },
+    { week: 9, scope: "final", title: { th: "บทที่ 1 ธุรกิจในโลกของการเปลี่ยนแปลง", en: "Ch. 1 Business in a Changing World" } },
+    { week: 10, scope: "final", title: { th: "บทที่ 2 พื้นฐานการจัดการ", en: "Ch. 2 Management Basics" } },
+    { week: 11, scope: "final", title: { th: "บทที่ 3 การจัดองค์กร", en: "Ch. 3 Organizing" } },
+    { week: 12, scope: "final", title: { th: "บทที่ 4 การจัดการทรัพยากรมนุษย์", en: "Ch. 4 Human Resource Management" } },
+    { week: 13, scope: "final", title: { th: "บทที่ 5 ระบบสารสนเทศในธุรกิจ", en: "Ch. 5 Information Systems in Business" } },
+    { week: 14, scope: "final", title: { th: "บทที่ 6 จริยธรรมและความรับผิดชอบต่อสังคม", en: "Ch. 6 Ethics & Social Responsibility" } },
+  ],
+};
+
 export const COURSE_SCHEDULES: Record<string, CourseSchedule> = {
   ITF: ITF_SCHEDULE,
   ICS: ICS_SCHEDULE,
   PSCP: PSCP_SCHEDULE,
   MFIT: MFIT_SCHEDULE,
   PSTAT: PSTAT_SCHEDULE,
+  BFIT: BFIT_SCHEDULE,
 };
 
 export function scheduleForCourse(code: string): CourseSchedule | undefined {

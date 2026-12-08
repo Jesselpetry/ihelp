@@ -55,173 +55,141 @@
     "sizeBytes": 428541,
     "pages": 3
   },
-  "/assets/it-kmitl/bfit/exams/bfit-final-01.pdf": {
-    "sizeBytes": 152771,
-    "pages": 19
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-final-business-final.pdf": {
-    "sizeBytes": 9510414,
-    "pages": 406
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-final-drive-google-com.pdf": {
-    "sizeBytes": 23404,
-    "pages": 1
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-final-gen-b.pdf": {
-    "sizeBytes": 163112,
-    "pages": 8
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-final-ho-ch1-bizinchangingworld.pdf": {
-    "sizeBytes": 2206234,
-    "pages": 118
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-final-ho-ch2-management.pdf": {
-    "sizeBytes": 1373375,
-    "pages": 50
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-final-quiz-edit-201110.pdf": {
-    "sizeBytes": 746987,
-    "pages": 22
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-midterm-and.pdf": {
-    "sizeBytes": 466352,
-    "pages": 10
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-midterm-business-before-mid-1.pdf": {
-    "sizeBytes": 11022853,
-    "pages": 16
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-midterm-business-before-mid-2.pdf": {
-    "sizeBytes": 11001708,
-    "pages": 16
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-midterm-business-before-mid.pdf": {
-    "sizeBytes": 10944298,
-    "pages": 16
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-midterm-business.pdf": {
-    "sizeBytes": 13045260,
-    "pages": 23
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-midterm-gen-b-01.pdf": {
-    "sizeBytes": 2314447,
-    "pages": 25
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-midterm-project.pdf": {
-    "sizeBytes": 1618860,
-    "pages": 4
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-quiz-01.pdf": {
-    "sizeBytes": 2464928,
-    "pages": 4
-  },
-  "/assets/it-kmitl/bfit/exams/bfit-quiz-02.pdf": {
+  "/assets/it-kmitl/bfit/exams/bfit-quiz-final-practice-paper.pdf": {
     "sizeBytes": 2875333,
     "pages": 7
   },
-  "/assets/it-kmitl/bfit/exams/bfit-quiz-final.pdf": {
+  "/assets/it-kmitl/bfit/exams/bfit-quiz-gen-b-handwritten-answers.pdf": {
+    "sizeBytes": 2464928,
+    "pages": 4
+  },
+  "/assets/it-kmitl/bfit/exams/bfit-quiz-gen-b-quizzes-1-6-answers.pdf": {
+    "sizeBytes": 163112,
+    "pages": 8
+  },
+  "/assets/it-kmitl/bfit/exams/bfit-quiz-part2-class-results.pdf": {
     "sizeBytes": 1447927,
     "pages": 29
   },
-  "/assets/it-kmitl/bfit/exams/bfit-quiz-jn.pdf": {
+  "/assets/it-kmitl/bfit/exams/bfit-quiz-part2-google-form-answers.pdf": {
     "sizeBytes": 4353011,
     "pages": 45
   },
-  "/assets/it-kmitl/bfit/exercises/bfit-ex-deposited-money-market-account.pdf": {
-    "sizeBytes": 54120,
-    "pages": 1
-  },
-  "/assets/it-kmitl/bfit/exercises/bfit-ex-econ-biz-solutions.pdf": {
-    "sizeBytes": 1361261,
-    "pages": 10
-  },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-after-midterm.pdf": {
-    "sizeBytes": 853502,
-    "pages": 23
-  },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-all-weeks-1to8.pdf": {
-    "sizeBytes": 8008447,
-    "pages": 27
-  },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-computational-intelligen-project-aritelitkmitl.pdf": {
-    "sizeBytes": 11734819,
-    "pages": 29
-  },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-finance.pdf": {
+  "/assets/it-kmitl/bfit/exercises/bfit-ex-week04-discounted-cash-flow.pdf": {
     "sizeBytes": 353266,
     "pages": 5
   },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-flat-rate.pdf": {
-    "sizeBytes": 252965,
+  "/assets/it-kmitl/bfit/exercises/bfit-ex-week04-time-value-of-money.pdf": {
+    "sizeBytes": 54120,
     "pages": 1
   },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-inventory.pdf": {
+  "/assets/it-kmitl/bfit/lectures/bfit-lec-inventory-eoq.pdf": {
     "sizeBytes": 11272762,
     "pages": 11
   },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-marketing-1.pdf": {
+  "/assets/it-kmitl/bfit/lectures/bfit-lec-week07-marketing-product.pdf": {
     "sizeBytes": 207137,
     "pages": 7
   },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-marketing-2.pdf": {
+  "/assets/it-kmitl/bfit/lectures/bfit-lec-week08-marketing-price.pdf": {
     "sizeBytes": 134944,
     "pages": 8
   },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-se-ed.pdf": {
-    "sizeBytes": 37543,
-    "pages": 4
-  },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-week01.pdf": {
-    "sizeBytes": 1174939,
-    "pages": 6
-  },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-week09.pdf": {
+  "/assets/it-kmitl/bfit/lectures/bfit-lec-week09-ch1-business-changing-world.pdf": {
     "sizeBytes": 2548167,
     "pages": 118
   },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-week10.pdf": {
+  "/assets/it-kmitl/bfit/lectures/bfit-lec-week10-ch2-management-basics.pdf": {
     "sizeBytes": 1391263,
     "pages": 50
   },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-week11.pdf": {
+  "/assets/it-kmitl/bfit/lectures/bfit-lec-week11-ch3-organizing.pdf": {
     "sizeBytes": 1364780,
     "pages": 56
   },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-week12.pdf": {
+  "/assets/it-kmitl/bfit/lectures/bfit-lec-week12-ch4-human-resource-management.pdf": {
     "sizeBytes": 1628122,
     "pages": 87
   },
-  "/assets/it-kmitl/bfit/lectures/bfit-lec-week13.pdf": {
+  "/assets/it-kmitl/bfit/lectures/bfit-lec-week13-ch5-information-systems.pdf": {
     "sizeBytes": 3563483,
     "pages": 56
   },
-  "/assets/it-kmitl/bfit/references/bfit-ref-future-value-tables.pdf": {
-    "sizeBytes": 166824,
-    "pages": 2
+  "/assets/it-kmitl/bfit/lectures/bfit-lec-week14-ch6-ethics-social-responsibility.pdf": {
+    "sizeBytes": 369231,
+    "pages": 34
   },
-  "/assets/it-kmitl/bfit/references/bfit-ref-futurevaluetables-v2.pdf": {
-    "sizeBytes": 60607,
-    "pages": 3
+  "/assets/it-kmitl/bfit/notes/bfit-note-midterm-group-project.pdf": {
+    "sizeBytes": 1618860,
+    "pages": 4
   },
-  "/assets/it-kmitl/bfit/sheets/bfit-sheet-economics.pdf": {
-    "sizeBytes": 1641291,
-    "pages": 14
+  "/assets/it-kmitl/bfit/notes/bfit-note-part2-annotated-slides-ch1-6.pdf": {
+    "sizeBytes": 9510414,
+    "pages": 406
   },
-  "/assets/it-kmitl/bfit/sheets/bfit-sheet-mint.pdf": {
+  "/assets/it-kmitl/bfit/notes/bfit-note-week01-05-colour-notes.pdf": {
+    "sizeBytes": 11734819,
+    "pages": 29
+  },
+  "/assets/it-kmitl/bfit/notes/bfit-note-week01-06-grid-notebook.pdf": {
+    "sizeBytes": 13045260,
+    "pages": 23
+  },
+  "/assets/it-kmitl/bfit/notes/bfit-note-week01-08-lined-notebook.pdf": {
     "sizeBytes": 7011279,
     "pages": 14
   },
-  "/assets/it-kmitl/bfit/sheets/bfit-sheet-recap-before-midterm.pdf": {
-    "sizeBytes": 11066678,
-    "pages": 16
+  "/assets/it-kmitl/bfit/notes/bfit-note-week01-08-weekly-notebook.pdf": {
+    "sizeBytes": 8008447,
+    "pages": 27
   },
-  "/assets/it-kmitl/bfit/sheets/bfit-sheet-recap-extra.pdf": {
+  "/assets/it-kmitl/bfit/notes/bfit-note-week01-economics.pdf": {
+    "sizeBytes": 1174939,
+    "pages": 6
+  },
+  "/assets/it-kmitl/bfit/notes/bfit-note-week05-flat-rate-example.pdf": {
+    "sizeBytes": 252965,
+    "pages": 1
+  },
+  "/assets/it-kmitl/bfit/references/bfit-ref-pv-fv-tables-annotated.pdf": {
+    "sizeBytes": 166824,
+    "pages": 2
+  },
+  "/assets/it-kmitl/bfit/references/bfit-ref-pv-fv-tables.pdf": {
+    "sizeBytes": 60607,
+    "pages": 3
+  },
+  "/assets/it-kmitl/bfit/references/bfit-ref-week06-se-ed-financial-statements-2546.pdf": {
+    "sizeBytes": 37543,
+    "pages": 4
+  },
+  "/assets/it-kmitl/bfit/sheets/bfit-sheet-midterm-topics-checklist.pdf": {
+    "sizeBytes": 201331,
+    "pages": 1
+  },
+  "/assets/it-kmitl/bfit/sheets/bfit-sheet-part1-fill-in-workbook.pdf": {
+    "sizeBytes": 1641291,
+    "pages": 14
+  },
+  "/assets/it-kmitl/bfit/sheets/bfit-sheet-part1-recap-calculations.pdf": {
     "sizeBytes": 1305435,
     "pages": 12
   },
-  "/assets/it-kmitl/bfit/sheets/bfit-sheet-students-guide.pdf": {
-    "sizeBytes": 201331,
-    "pages": 1
+  "/assets/it-kmitl/bfit/sheets/bfit-sheet-part1-summary-before-midterm.pdf": {
+    "sizeBytes": 11066678,
+    "pages": 16
+  },
+  "/assets/it-kmitl/bfit/sheets/bfit-sheet-part1-summary-gen-b.pdf": {
+    "sizeBytes": 2314447,
+    "pages": 25
+  },
+  "/assets/it-kmitl/bfit/sheets/bfit-sheet-part2-summary-after-midterm.pdf": {
+    "sizeBytes": 853502,
+    "pages": 23
+  },
+  "/assets/it-kmitl/bfit/sheets/bfit-sheet-part2-summary-general-business.pdf": {
+    "sizeBytes": 152771,
+    "pages": 19
   },
   "/assets/it-kmitl/charm/exercises/charm-ex-worksheet01-know-you-know-future-completed-y1-s1-2569.pdf": {
     "sizeBytes": 219336,

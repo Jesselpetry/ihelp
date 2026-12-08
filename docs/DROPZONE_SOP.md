@@ -539,7 +539,7 @@ Rules:
   must list the name the card carries
 - two curated cards in one course may not share a `url` unless a `#page=` fragment
   tells them apart (`duplicate-url`)
-- ITF and ICS open on the week view: the card's `week` (or `chapter`) must be a
+- ITF, ICS, PSCP, MFIT, PSTAT and BFIT open on the week view: the card's `week` (or `chapter`) must be a
   row of that course's schedule in `lib/library/course-weeks.ts`, and for ICS the
   `scope` too, because both halves number their weeks 1–7 (`week-not-in-schedule`)
 - if the file belongs on a weekly page or overview, add a row to that page's file

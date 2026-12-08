@@ -104,7 +104,7 @@ Node — use `bun run dev`, never `bun --bun next`.
 | Week titles (ITF, ICS) — declared **twice** | `ITF_WEEKS` / `ICS_LOGIC_WEEKS` / `ICS_SESSIONS` in `course-bindings.ts` **and** `ITF_SCHEDULE` / `ICS_SCHEDULE` in `lib/library/course-weeks.ts` | change both, then `library:index` |
 | Notes for content builders (never rendered) | `content/courses/<dir>/blueprint.md` | — |
 | Library card metadata — titles, scope, week, edition, `sourceUrl` | `lib/library/subject-library.ts` | `library:build`, `library:audit` |
-| Library week view (ITF, ICS) | `lib/library/course-weeks.ts` | `library:index` |
+| Library week view (ITF, ICS, PSCP, MFIT, PSTAT, BFIT) | `lib/library/course-weeks.ts` | `library:index` |
 | Library files | `public/assets/<ns>/<subject>/<category>/<kebab-name>` (gitignored) | `library:build` → `library:audit` → `assets:sync` |
 | Quiz banks | `lib/quiz/*.ts`, notes in `data/it-kmitl/<subject>/` | `content:check` |
 | Grade calculator — Y1-S1 presets, score categories, cutoffs, arithmetic parser | `lib/exams/grade-calculator.ts` | `tsc` |

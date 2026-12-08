@@ -294,10 +294,10 @@
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-exams-bfit-final-01-pdf",
+      "id": "gen-bfit-exams-bfit-quiz-final-practice-paper-pdf",
       "title": {
-        "th": "Final · 01",
-        "en": "Final · 01"
+        "th": "Quiz · Final Practice Paper",
+        "en": "Quiz · Final Practice Paper"
       },
       "description": {
         "th": "",
@@ -309,15 +309,15 @@
       ],
       "category": "exam",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-final-01.pdf",
-      "fileName": "bfit-final-01.pdf",
+      "url": "/assets/it-kmitl/bfit/exams/bfit-quiz-final-practice-paper.pdf",
+      "fileName": "bfit-quiz-final-practice-paper.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-exams-bfit-final-business-final-pdf",
+      "id": "gen-bfit-exams-bfit-quiz-gen-b-handwritten-answers-pdf",
       "title": {
-        "th": "Final · Business Final",
-        "en": "Final · Business Final"
+        "th": "Quiz · Gen B Handwritten Answers",
+        "en": "Quiz · Gen B Handwritten Answers"
       },
       "description": {
         "th": "",
@@ -329,15 +329,15 @@
       ],
       "category": "exam",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-final-business-final.pdf",
-      "fileName": "bfit-final-business-final.pdf",
+      "url": "/assets/it-kmitl/bfit/exams/bfit-quiz-gen-b-handwritten-answers.pdf",
+      "fileName": "bfit-quiz-gen-b-handwritten-answers.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-exams-bfit-final-drive-google-com-pdf",
+      "id": "gen-bfit-exams-bfit-quiz-gen-b-quizzes-1-6-answers-pdf",
       "title": {
-        "th": "Final · Drive Google Com",
-        "en": "Final · Drive Google Com"
+        "th": "Quiz · Gen B Quizzes 1 6 Answers",
+        "en": "Quiz · Gen B Quizzes 1 6 Answers"
       },
       "description": {
         "th": "",
@@ -349,15 +349,15 @@
       ],
       "category": "exam",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-final-drive-google-com.pdf",
-      "fileName": "bfit-final-drive-google-com.pdf",
+      "url": "/assets/it-kmitl/bfit/exams/bfit-quiz-gen-b-quizzes-1-6-answers.pdf",
+      "fileName": "bfit-quiz-gen-b-quizzes-1-6-answers.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-exams-bfit-final-gen-b-pdf",
+      "id": "gen-bfit-exams-bfit-quiz-part2-class-results-pdf",
       "title": {
-        "th": "Final · Gen B",
-        "en": "Final · Gen B"
+        "th": "Quiz · Part 2 Class Results",
+        "en": "Quiz · Part 2 Class Results"
       },
       "description": {
         "th": "",
@@ -369,15 +369,15 @@
       ],
       "category": "exam",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-final-gen-b.pdf",
-      "fileName": "bfit-final-gen-b.pdf",
+      "url": "/assets/it-kmitl/bfit/exams/bfit-quiz-part2-class-results.pdf",
+      "fileName": "bfit-quiz-part2-class-results.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-exams-bfit-final-ho-ch1-bizinchangingworld-pdf",
+      "id": "gen-bfit-exams-bfit-quiz-part2-google-form-answers-pdf",
       "title": {
-        "th": "Final · Ho Ch 1 Bizinchangingworld",
-        "en": "Final · Ho Ch 1 Bizinchangingworld"
+        "th": "Quiz · Part 2 Google Form Answers",
+        "en": "Quiz · Part 2 Google Form Answers"
       },
       "description": {
         "th": "",
@@ -389,277 +389,15 @@
       ],
       "category": "exam",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-final-ho-ch1-bizinchangingworld.pdf",
-      "fileName": "bfit-final-ho-ch1-bizinchangingworld.pdf",
-      "courseCode": "BFIT",
-      "chapter": 1
-    },
-    {
-      "id": "gen-bfit-exams-bfit-final-ho-ch2-management-pdf",
-      "title": {
-        "th": "Final · Ho Ch 2 Management",
-        "en": "Final · Ho Ch 2 Management"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-final-ho-ch2-management.pdf",
-      "fileName": "bfit-final-ho-ch2-management.pdf",
-      "courseCode": "BFIT",
-      "chapter": 2
-    },
-    {
-      "id": "gen-bfit-exams-bfit-final-quiz-edit-201110-pdf",
-      "title": {
-        "th": "Final · Quiz Edit 201110",
-        "en": "Final · Quiz Edit 201110"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-final-quiz-edit-201110.pdf",
-      "fileName": "bfit-final-quiz-edit-201110.pdf",
+      "url": "/assets/it-kmitl/bfit/exams/bfit-quiz-part2-google-form-answers.pdf",
+      "fileName": "bfit-quiz-part2-google-form-answers.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-exams-bfit-midterm-and-pdf",
+      "id": "gen-bfit-exercises-bfit-ex-week04-discounted-cash-flow-pdf",
       "title": {
-        "th": "Midterm · And",
-        "en": "Midterm · And"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-midterm-and.pdf",
-      "fileName": "bfit-midterm-and.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-midterm-business-before-mid-1-pdf",
-      "title": {
-        "th": "Midterm · Business Before Mid 1",
-        "en": "Midterm · Business Before Mid 1"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-midterm-business-before-mid-1.pdf",
-      "fileName": "bfit-midterm-business-before-mid-1.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-midterm-business-before-mid-2-pdf",
-      "title": {
-        "th": "Midterm · Business Before Mid 2",
-        "en": "Midterm · Business Before Mid 2"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-midterm-business-before-mid-2.pdf",
-      "fileName": "bfit-midterm-business-before-mid-2.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-midterm-business-before-mid-pdf",
-      "title": {
-        "th": "Midterm · Business Before Mid",
-        "en": "Midterm · Business Before Mid"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-midterm-business-before-mid.pdf",
-      "fileName": "bfit-midterm-business-before-mid.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-midterm-business-pdf",
-      "title": {
-        "th": "Midterm · Business",
-        "en": "Midterm · Business"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-midterm-business.pdf",
-      "fileName": "bfit-midterm-business.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-midterm-gen-b-01-pdf",
-      "title": {
-        "th": "Midterm · Gen B 01",
-        "en": "Midterm · Gen B 01"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-midterm-gen-b-01.pdf",
-      "fileName": "bfit-midterm-gen-b-01.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-midterm-project-pdf",
-      "title": {
-        "th": "Midterm · Project",
-        "en": "Midterm · Project"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-midterm-project.pdf",
-      "fileName": "bfit-midterm-project.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-quiz-01-pdf",
-      "title": {
-        "th": "Quiz · 01",
-        "en": "Quiz · 01"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-quiz-01.pdf",
-      "fileName": "bfit-quiz-01.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-quiz-02-pdf",
-      "title": {
-        "th": "Quiz · 02",
-        "en": "Quiz · 02"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-quiz-02.pdf",
-      "fileName": "bfit-quiz-02.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-quiz-final-pdf",
-      "title": {
-        "th": "Quiz · Final",
-        "en": "Quiz · Final"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-quiz-final.pdf",
-      "fileName": "bfit-quiz-final.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exams-bfit-quiz-jn-pdf",
-      "title": {
-        "th": "Quiz · Jn",
-        "en": "Quiz · Jn"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "exams"
-      ],
-      "category": "exam",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exams/bfit-quiz-jn.pdf",
-      "fileName": "bfit-quiz-jn.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-exercises-bfit-ex-deposited-money-market-account-pdf",
-      "title": {
-        "th": "Exercise · Deposited Money Market Account",
-        "en": "Exercise · Deposited Money Market Account"
+        "th": "Exercise · Week 04 Discounted Cash Flow",
+        "en": "Exercise · Week 04 Discounted Cash Flow"
       },
       "description": {
         "th": "",
@@ -671,15 +409,16 @@
       ],
       "category": "exercise",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exercises/bfit-ex-deposited-money-market-account.pdf",
-      "fileName": "bfit-ex-deposited-money-market-account.pdf",
-      "courseCode": "BFIT"
+      "url": "/assets/it-kmitl/bfit/exercises/bfit-ex-week04-discounted-cash-flow.pdf",
+      "fileName": "bfit-ex-week04-discounted-cash-flow.pdf",
+      "courseCode": "BFIT",
+      "chapter": 4
     },
     {
-      "id": "gen-bfit-exercises-bfit-ex-econ-biz-solutions-pdf",
+      "id": "gen-bfit-exercises-bfit-ex-week04-time-value-of-money-pdf",
       "title": {
-        "th": "Exercise · Econ Biz Solutions",
-        "en": "Exercise · Econ Biz Solutions"
+        "th": "Exercise · Week 04 Time Value Of Money",
+        "en": "Exercise · Week 04 Time Value Of Money"
       },
       "description": {
         "th": "",
@@ -691,216 +430,16 @@
       ],
       "category": "exercise",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/exercises/bfit-ex-econ-biz-solutions.pdf",
-      "fileName": "bfit-ex-econ-biz-solutions.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-after-midterm-pdf",
-      "title": {
-        "th": "Lecture · After Midterm",
-        "en": "Lecture · After Midterm"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-after-midterm.pdf",
-      "fileName": "bfit-lec-after-midterm.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-all-weeks-1to8-pdf",
-      "title": {
-        "th": "Lecture · All Weeks 1to8",
-        "en": "Lecture · All Weeks 1to8"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-all-weeks-1to8.pdf",
-      "fileName": "bfit-lec-all-weeks-1to8.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-computational-intelligen-project-aritelitkmitl-pdf",
-      "title": {
-        "th": "Lecture · Computational Intelligen Project Aritelitkmitl",
-        "en": "Lecture · Computational Intelligen Project Aritelitkmitl"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-computational-intelligen-project-aritelitkmitl.pdf",
-      "fileName": "bfit-lec-computational-intelligen-project-aritelitkmitl.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-finance-pdf",
-      "title": {
-        "th": "Lecture · Finance",
-        "en": "Lecture · Finance"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-finance.pdf",
-      "fileName": "bfit-lec-finance.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-flat-rate-pdf",
-      "title": {
-        "th": "Lecture · Flat Rate",
-        "en": "Lecture · Flat Rate"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-flat-rate.pdf",
-      "fileName": "bfit-lec-flat-rate.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-inventory-pdf",
-      "title": {
-        "th": "Lecture · Inventory",
-        "en": "Lecture · Inventory"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-inventory.pdf",
-      "fileName": "bfit-lec-inventory.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-marketing-1-pdf",
-      "title": {
-        "th": "Lecture · Marketing 1",
-        "en": "Lecture · Marketing 1"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-marketing-1.pdf",
-      "fileName": "bfit-lec-marketing-1.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-marketing-2-pdf",
-      "title": {
-        "th": "Lecture · Marketing 2",
-        "en": "Lecture · Marketing 2"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-marketing-2.pdf",
-      "fileName": "bfit-lec-marketing-2.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-se-ed-pdf",
-      "title": {
-        "th": "Lecture · Se Ed",
-        "en": "Lecture · Se Ed"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-se-ed.pdf",
-      "fileName": "bfit-lec-se-ed.pdf",
-      "courseCode": "BFIT"
-    },
-    {
-      "id": "gen-bfit-lectures-bfit-lec-week01-pdf",
-      "title": {
-        "th": "Lecture · Week 01",
-        "en": "Lecture · Week 01"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "BFIT",
-        "lectures"
-      ],
-      "category": "lecture",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week01.pdf",
-      "fileName": "bfit-lec-week01.pdf",
+      "url": "/assets/it-kmitl/bfit/exercises/bfit-ex-week04-time-value-of-money.pdf",
+      "fileName": "bfit-ex-week04-time-value-of-money.pdf",
       "courseCode": "BFIT",
-      "chapter": 1
+      "chapter": 4
     },
     {
-      "id": "gen-bfit-lectures-bfit-lec-week09-pdf",
+      "id": "gen-bfit-lectures-bfit-lec-inventory-eoq-pdf",
       "title": {
-        "th": "Lecture · Week 09",
-        "en": "Lecture · Week 09"
+        "th": "Lecture · Inventory Eoq",
+        "en": "Lecture · Inventory Eoq"
       },
       "description": {
         "th": "",
@@ -912,16 +451,78 @@
       ],
       "category": "lecture",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week09.pdf",
-      "fileName": "bfit-lec-week09.pdf",
+      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-inventory-eoq.pdf",
+      "fileName": "bfit-lec-inventory-eoq.pdf",
+      "courseCode": "BFIT"
+    },
+    {
+      "id": "gen-bfit-lectures-bfit-lec-week07-marketing-product-pdf",
+      "title": {
+        "th": "Lecture · Week 07 Marketing Product",
+        "en": "Lecture · Week 07 Marketing Product"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "lectures"
+      ],
+      "category": "lecture",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week07-marketing-product.pdf",
+      "fileName": "bfit-lec-week07-marketing-product.pdf",
+      "courseCode": "BFIT",
+      "chapter": 7
+    },
+    {
+      "id": "gen-bfit-lectures-bfit-lec-week08-marketing-price-pdf",
+      "title": {
+        "th": "Lecture · Week 08 Marketing Price",
+        "en": "Lecture · Week 08 Marketing Price"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "lectures"
+      ],
+      "category": "lecture",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week08-marketing-price.pdf",
+      "fileName": "bfit-lec-week08-marketing-price.pdf",
+      "courseCode": "BFIT",
+      "chapter": 8
+    },
+    {
+      "id": "gen-bfit-lectures-bfit-lec-week09-ch1-business-changing-world-pdf",
+      "title": {
+        "th": "Lecture · Week 09 Ch 1 Business Changing World",
+        "en": "Lecture · Week 09 Ch 1 Business Changing World"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "lectures"
+      ],
+      "category": "lecture",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week09-ch1-business-changing-world.pdf",
+      "fileName": "bfit-lec-week09-ch1-business-changing-world.pdf",
       "courseCode": "BFIT",
       "chapter": 9
     },
     {
-      "id": "gen-bfit-lectures-bfit-lec-week10-pdf",
+      "id": "gen-bfit-lectures-bfit-lec-week10-ch2-management-basics-pdf",
       "title": {
-        "th": "Lecture · Week 10",
-        "en": "Lecture · Week 10"
+        "th": "Lecture · Week 10 Ch 2 Management Basics",
+        "en": "Lecture · Week 10 Ch 2 Management Basics"
       },
       "description": {
         "th": "",
@@ -933,16 +534,16 @@
       ],
       "category": "lecture",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week10.pdf",
-      "fileName": "bfit-lec-week10.pdf",
+      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week10-ch2-management-basics.pdf",
+      "fileName": "bfit-lec-week10-ch2-management-basics.pdf",
       "courseCode": "BFIT",
       "chapter": 10
     },
     {
-      "id": "gen-bfit-lectures-bfit-lec-week11-pdf",
+      "id": "gen-bfit-lectures-bfit-lec-week11-ch3-organizing-pdf",
       "title": {
-        "th": "Lecture · Week 11",
-        "en": "Lecture · Week 11"
+        "th": "Lecture · Week 11 Ch 3 Organizing",
+        "en": "Lecture · Week 11 Ch 3 Organizing"
       },
       "description": {
         "th": "",
@@ -954,16 +555,16 @@
       ],
       "category": "lecture",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week11.pdf",
-      "fileName": "bfit-lec-week11.pdf",
+      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week11-ch3-organizing.pdf",
+      "fileName": "bfit-lec-week11-ch3-organizing.pdf",
       "courseCode": "BFIT",
       "chapter": 11
     },
     {
-      "id": "gen-bfit-lectures-bfit-lec-week12-pdf",
+      "id": "gen-bfit-lectures-bfit-lec-week12-ch4-human-resource-management-pdf",
       "title": {
-        "th": "Lecture · Week 12",
-        "en": "Lecture · Week 12"
+        "th": "Lecture · Week 12 Ch 4 Human Resource Management",
+        "en": "Lecture · Week 12 Ch 4 Human Resource Management"
       },
       "description": {
         "th": "",
@@ -975,16 +576,16 @@
       ],
       "category": "lecture",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week12.pdf",
-      "fileName": "bfit-lec-week12.pdf",
+      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week12-ch4-human-resource-management.pdf",
+      "fileName": "bfit-lec-week12-ch4-human-resource-management.pdf",
       "courseCode": "BFIT",
       "chapter": 12
     },
     {
-      "id": "gen-bfit-lectures-bfit-lec-week13-pdf",
+      "id": "gen-bfit-lectures-bfit-lec-week13-ch5-information-systems-pdf",
       "title": {
-        "th": "Lecture · Week 13",
-        "en": "Lecture · Week 13"
+        "th": "Lecture · Week 13 Ch 5 Information Systems",
+        "en": "Lecture · Week 13 Ch 5 Information Systems"
       },
       "description": {
         "th": "",
@@ -996,16 +597,204 @@
       ],
       "category": "lecture",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week13.pdf",
-      "fileName": "bfit-lec-week13.pdf",
+      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week13-ch5-information-systems.pdf",
+      "fileName": "bfit-lec-week13-ch5-information-systems.pdf",
       "courseCode": "BFIT",
       "chapter": 13
     },
     {
-      "id": "gen-bfit-references-bfit-ref-future-value-tables-pdf",
+      "id": "gen-bfit-lectures-bfit-lec-week14-ch6-ethics-social-responsibility-pdf",
       "title": {
-        "th": "Reference · Future Value Tables",
-        "en": "Reference · Future Value Tables"
+        "th": "Lecture · Week 14 Ch 6 Ethics Social Responsibility",
+        "en": "Lecture · Week 14 Ch 6 Ethics Social Responsibility"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "lectures"
+      ],
+      "category": "lecture",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/lectures/bfit-lec-week14-ch6-ethics-social-responsibility.pdf",
+      "fileName": "bfit-lec-week14-ch6-ethics-social-responsibility.pdf",
+      "courseCode": "BFIT",
+      "chapter": 14
+    },
+    {
+      "id": "gen-bfit-notes-bfit-note-midterm-group-project-pdf",
+      "title": {
+        "th": "Note · Midterm Group Project",
+        "en": "Note · Midterm Group Project"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "notes"
+      ],
+      "category": "note",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/notes/bfit-note-midterm-group-project.pdf",
+      "fileName": "bfit-note-midterm-group-project.pdf",
+      "courseCode": "BFIT"
+    },
+    {
+      "id": "gen-bfit-notes-bfit-note-part2-annotated-slides-ch1-6-pdf",
+      "title": {
+        "th": "Note · Part 2 Annotated Slides Ch 1 6",
+        "en": "Note · Part 2 Annotated Slides Ch 1 6"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "notes"
+      ],
+      "category": "note",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/notes/bfit-note-part2-annotated-slides-ch1-6.pdf",
+      "fileName": "bfit-note-part2-annotated-slides-ch1-6.pdf",
+      "courseCode": "BFIT",
+      "chapter": 1
+    },
+    {
+      "id": "gen-bfit-notes-bfit-note-week01-05-colour-notes-pdf",
+      "title": {
+        "th": "Note · Week 01 05 Colour Notes",
+        "en": "Note · Week 01 05 Colour Notes"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "notes"
+      ],
+      "category": "note",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/notes/bfit-note-week01-05-colour-notes.pdf",
+      "fileName": "bfit-note-week01-05-colour-notes.pdf",
+      "courseCode": "BFIT",
+      "chapter": 1
+    },
+    {
+      "id": "gen-bfit-notes-bfit-note-week01-06-grid-notebook-pdf",
+      "title": {
+        "th": "Note · Week 01 06 Grid Notebook",
+        "en": "Note · Week 01 06 Grid Notebook"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "notes"
+      ],
+      "category": "note",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/notes/bfit-note-week01-06-grid-notebook.pdf",
+      "fileName": "bfit-note-week01-06-grid-notebook.pdf",
+      "courseCode": "BFIT",
+      "chapter": 1
+    },
+    {
+      "id": "gen-bfit-notes-bfit-note-week01-08-lined-notebook-pdf",
+      "title": {
+        "th": "Note · Week 01 08 Lined Notebook",
+        "en": "Note · Week 01 08 Lined Notebook"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "notes"
+      ],
+      "category": "note",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/notes/bfit-note-week01-08-lined-notebook.pdf",
+      "fileName": "bfit-note-week01-08-lined-notebook.pdf",
+      "courseCode": "BFIT",
+      "chapter": 1
+    },
+    {
+      "id": "gen-bfit-notes-bfit-note-week01-08-weekly-notebook-pdf",
+      "title": {
+        "th": "Note · Week 01 08 Weekly Notebook",
+        "en": "Note · Week 01 08 Weekly Notebook"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "notes"
+      ],
+      "category": "note",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/notes/bfit-note-week01-08-weekly-notebook.pdf",
+      "fileName": "bfit-note-week01-08-weekly-notebook.pdf",
+      "courseCode": "BFIT",
+      "chapter": 1
+    },
+    {
+      "id": "gen-bfit-notes-bfit-note-week01-economics-pdf",
+      "title": {
+        "th": "Note · Week 01 Economics",
+        "en": "Note · Week 01 Economics"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "notes"
+      ],
+      "category": "note",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/notes/bfit-note-week01-economics.pdf",
+      "fileName": "bfit-note-week01-economics.pdf",
+      "courseCode": "BFIT",
+      "chapter": 1
+    },
+    {
+      "id": "gen-bfit-notes-bfit-note-week05-flat-rate-example-pdf",
+      "title": {
+        "th": "Note · Week 05 Flat Rate Example",
+        "en": "Note · Week 05 Flat Rate Example"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "notes"
+      ],
+      "category": "note",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/notes/bfit-note-week05-flat-rate-example.pdf",
+      "fileName": "bfit-note-week05-flat-rate-example.pdf",
+      "courseCode": "BFIT",
+      "chapter": 5
+    },
+    {
+      "id": "gen-bfit-references-bfit-ref-pv-fv-tables-annotated-pdf",
+      "title": {
+        "th": "Reference · Pv Fv Tables Annotated",
+        "en": "Reference · Pv Fv Tables Annotated"
       },
       "description": {
         "th": "",
@@ -1017,15 +806,15 @@
       ],
       "category": "reference",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/references/bfit-ref-future-value-tables.pdf",
-      "fileName": "bfit-ref-future-value-tables.pdf",
+      "url": "/assets/it-kmitl/bfit/references/bfit-ref-pv-fv-tables-annotated.pdf",
+      "fileName": "bfit-ref-pv-fv-tables-annotated.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-references-bfit-ref-futurevaluetables-v2-pdf",
+      "id": "gen-bfit-references-bfit-ref-pv-fv-tables-pdf",
       "title": {
-        "th": "Reference · Futurevaluetables V 2",
-        "en": "Reference · Futurevaluetables V 2"
+        "th": "Reference · Pv Fv Tables",
+        "en": "Reference · Pv Fv Tables"
       },
       "description": {
         "th": "",
@@ -1037,15 +826,36 @@
       ],
       "category": "reference",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/references/bfit-ref-futurevaluetables-v2.pdf",
-      "fileName": "bfit-ref-futurevaluetables-v2.pdf",
+      "url": "/assets/it-kmitl/bfit/references/bfit-ref-pv-fv-tables.pdf",
+      "fileName": "bfit-ref-pv-fv-tables.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-sheets-bfit-sheet-economics-pdf",
+      "id": "gen-bfit-references-bfit-ref-week06-se-ed-financial-statements-2546-pdf",
       "title": {
-        "th": "Sheet · Economics",
-        "en": "Sheet · Economics"
+        "th": "Reference · Week 06 Se Ed Financial Statements 2546",
+        "en": "Reference · Week 06 Se Ed Financial Statements 2546"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "references"
+      ],
+      "category": "reference",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/references/bfit-ref-week06-se-ed-financial-statements-2546.pdf",
+      "fileName": "bfit-ref-week06-se-ed-financial-statements-2546.pdf",
+      "courseCode": "BFIT",
+      "chapter": 6
+    },
+    {
+      "id": "gen-bfit-sheets-bfit-sheet-midterm-topics-checklist-pdf",
+      "title": {
+        "th": "Sheet · Midterm Topics Checklist",
+        "en": "Sheet · Midterm Topics Checklist"
       },
       "description": {
         "th": "",
@@ -1057,15 +867,15 @@
       ],
       "category": "cheatsheet",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-economics.pdf",
-      "fileName": "bfit-sheet-economics.pdf",
+      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-midterm-topics-checklist.pdf",
+      "fileName": "bfit-sheet-midterm-topics-checklist.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-sheets-bfit-sheet-mint-pdf",
+      "id": "gen-bfit-sheets-bfit-sheet-part1-fill-in-workbook-pdf",
       "title": {
-        "th": "Sheet · Mint",
-        "en": "Sheet · Mint"
+        "th": "Sheet · Part 1 Fill In Workbook",
+        "en": "Sheet · Part 1 Fill In Workbook"
       },
       "description": {
         "th": "",
@@ -1077,15 +887,15 @@
       ],
       "category": "cheatsheet",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-mint.pdf",
-      "fileName": "bfit-sheet-mint.pdf",
+      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-part1-fill-in-workbook.pdf",
+      "fileName": "bfit-sheet-part1-fill-in-workbook.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-sheets-bfit-sheet-recap-before-midterm-pdf",
+      "id": "gen-bfit-sheets-bfit-sheet-part1-recap-calculations-pdf",
       "title": {
-        "th": "Sheet · Recap Before Midterm",
-        "en": "Sheet · Recap Before Midterm"
+        "th": "Sheet · Part 1 Recap Calculations",
+        "en": "Sheet · Part 1 Recap Calculations"
       },
       "description": {
         "th": "",
@@ -1097,15 +907,15 @@
       ],
       "category": "cheatsheet",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-recap-before-midterm.pdf",
-      "fileName": "bfit-sheet-recap-before-midterm.pdf",
+      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-part1-recap-calculations.pdf",
+      "fileName": "bfit-sheet-part1-recap-calculations.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-sheets-bfit-sheet-recap-extra-pdf",
+      "id": "gen-bfit-sheets-bfit-sheet-part1-summary-before-midterm-pdf",
       "title": {
-        "th": "Sheet · Recap Extra",
-        "en": "Sheet · Recap Extra"
+        "th": "Sheet · Part 1 Summary Before Midterm",
+        "en": "Sheet · Part 1 Summary Before Midterm"
       },
       "description": {
         "th": "",
@@ -1117,15 +927,15 @@
       ],
       "category": "cheatsheet",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-recap-extra.pdf",
-      "fileName": "bfit-sheet-recap-extra.pdf",
+      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-part1-summary-before-midterm.pdf",
+      "fileName": "bfit-sheet-part1-summary-before-midterm.pdf",
       "courseCode": "BFIT"
     },
     {
-      "id": "gen-bfit-sheets-bfit-sheet-students-guide-pdf",
+      "id": "gen-bfit-sheets-bfit-sheet-part1-summary-gen-b-pdf",
       "title": {
-        "th": "Sheet · Students Guide",
-        "en": "Sheet · Students Guide"
+        "th": "Sheet · Part 1 Summary Gen B",
+        "en": "Sheet · Part 1 Summary Gen B"
       },
       "description": {
         "th": "",
@@ -1137,8 +947,48 @@
       ],
       "category": "cheatsheet",
       "fileType": "pdf",
-      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-students-guide.pdf",
-      "fileName": "bfit-sheet-students-guide.pdf",
+      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-part1-summary-gen-b.pdf",
+      "fileName": "bfit-sheet-part1-summary-gen-b.pdf",
+      "courseCode": "BFIT"
+    },
+    {
+      "id": "gen-bfit-sheets-bfit-sheet-part2-summary-after-midterm-pdf",
+      "title": {
+        "th": "Sheet · Part 2 Summary After Midterm",
+        "en": "Sheet · Part 2 Summary After Midterm"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "sheets"
+      ],
+      "category": "cheatsheet",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-part2-summary-after-midterm.pdf",
+      "fileName": "bfit-sheet-part2-summary-after-midterm.pdf",
+      "courseCode": "BFIT"
+    },
+    {
+      "id": "gen-bfit-sheets-bfit-sheet-part2-summary-general-business-pdf",
+      "title": {
+        "th": "Sheet · Part 2 Summary General Business",
+        "en": "Sheet · Part 2 Summary General Business"
+      },
+      "description": {
+        "th": "",
+        "en": ""
+      },
+      "tags": [
+        "BFIT",
+        "sheets"
+      ],
+      "category": "cheatsheet",
+      "fileType": "pdf",
+      "url": "/assets/it-kmitl/bfit/sheets/bfit-sheet-part2-summary-general-business.pdf",
+      "fileName": "bfit-sheet-part2-summary-general-business.pdf",
       "courseCode": "BFIT"
     }
   ],
