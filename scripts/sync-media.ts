@@ -31,7 +31,7 @@ const BUCKET = BUCKETS.media;
 const CONCURRENCY = 4;
 // A clip is never edited in place — a re-cut gets a new name — so the CDN may
 // keep it for a year.
-const CACHE_CONTROL = "31536000";
+const CACHE_CONTROL = "max-age=31536000";
 const FILE_SIZE_LIMIT = 50 * 1024 * 1024;
 
 const dryRun = process.argv.includes("--dry-run");

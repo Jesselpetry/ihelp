@@ -36,7 +36,7 @@ const ASSETS_DIR = path.join(ROOT, "public", "assets");
 const CONCURRENCY = 8;
 // Assets are immutable in practice — a revised handout arrives under a new
 // name — so let the CDN hold them for a year instead of Storage's 1h default.
-const CACHE_CONTROL = "31536000";
+const CACHE_CONTROL = "max-age=31536000";
 
 const config = storageConfig(ROOT);
 if (!config) {
