@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { VideoPlayer } from "@/components/media/video-player";
-import { parseYouTubeFence, parseWarRoomFence } from "@/lib/docs/fences";
+import { HostedVideoPlayer } from "@/components/media/hosted-video-player";
+import { parseVideoFence, parseYouTubeFence, parseWarRoomFence } from "@/lib/docs/fences";
 import { MfitWarRoomPortal } from "@/components/mfit-war-room-portal";
 
 /**
@@ -36,6 +37,11 @@ export const FENCES: Record<string, FenceRenderer> = {
   youtube: (source) => {
     const videos = parseYouTubeFence(source);
     return videos.length > 0 ? <VideoPlayer provider="youtube" videos={videos} /> : null;
+  },
+  // Self-hosted clips in the ihelp-media bucket (docs/MEDIA_HOSTING.md).
+  video: (source) => {
+    const videos = parseVideoFence(source);
+    return videos.length > 0 ? <HostedVideoPlayer videos={videos} /> : null;
   },
   "mfit-war-room": (source) => {
     const config = parseWarRoomFence(source);

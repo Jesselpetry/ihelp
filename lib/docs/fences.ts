@@ -25,6 +25,7 @@
  */
 
 import { VIDEO_PROVIDERS } from "@/lib/media/providers";
+import { isValidMediaKey } from "@/lib/media/media-key";
 
 /** One clip a fence lists. */
 export interface FenceVideo {
@@ -46,6 +47,33 @@ export function parseYouTubeFence(source: string): FenceVideo[] {
     const id = rawId.trim();
     if (!embed.isValidId(id)) continue;
     // A label may itself contain `|`, so everything after the first one is it.
+    videos.push({ id, label: rest.join("|").trim() || id });
+  }
+  return videos;
+}
+
+/**
+ * What a ```video fence asks for: self-hosted clips in the `ihelp-media` bucket.
+ *
+ * Same shape as ```youtube, one clip per line, `key | label`:
+ *
+ *     ```video
+ *     it-kmitl/pstat/week01/01-intro.mp4 | 01 · Intro
+ *     it-kmitl/pstat/week01/02-sample-space-01.mp4 | 02 · Sample Space 1
+ *     ```
+ *
+ * The key is the file's path under public/media/ and its object key in the
+ * bucket (docs/MEDIA_HOSTING.md). A key that is not lowercase kebab-case `.mp4`
+ * is dropped, never put into a src.
+ */
+export function parseVideoFence(source: string): FenceVideo[] {
+  const videos: FenceVideo[] = [];
+  for (const line of source.split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const [rawKey, ...rest] = trimmed.split("|");
+    const id = rawKey.trim();
+    if (!isValidMediaKey(id)) continue;
     videos.push({ id, label: rest.join("|").trim() || id });
   }
   return videos;

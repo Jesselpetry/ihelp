@@ -21,6 +21,7 @@ export const BUCKETS = {
   resources: "ihelp-resources",
   avatars: "ihelp-avatars",
   scores: "ihelp-scores",
+  media: "ihelp-media",
 } as const;
 
 export type BucketId = keyof typeof BUCKETS;
@@ -54,6 +55,10 @@ export const BUCKET_ACCESS = {
   // Strictly private (no public or client Storage policies); read server-side
   // only via service role after verifying a signed-in @kmitl.ac.th student.
   scores: "private",
+  // Lecture videos, compressed .mp4 (`bun run media:sync`, docs/MEDIA_HOSTING.md).
+  // Public for the same reason as library: a <video> needs a plain URL it can
+  // range-request, and the slides of the same lectures are already public.
+  media: "public",
 } as const satisfies Record<BucketId, BucketAccess>;
 
 /**

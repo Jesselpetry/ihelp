@@ -68,6 +68,9 @@ next-env.d.ts
 # Keep them here locally so scripts/build-library-{manifest,stats} can scan
 # them, and run `bun run assets:sync` after adding any.
 /public/assets/
+# Lecture videos (compressed .mp4) — live in the Supabase bucket ihelp-media;
+# `bun run media:sync` uploads them. See docs/MEDIA_HOSTING.md.
+/public/media/
 __pycache__/
 
 # Raw iJudge page cache — a scrape artifact for debugging the RSC parsers.

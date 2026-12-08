@@ -79,7 +79,7 @@ Node — use `bun run dev`, never `bun --bun next`.
    (`oklch(1 0 0 / 8.5%)`) in `app/globals.css`. Never reintroduce saturated navy/blue surfaces.
 10. **Don't guess course facts.** Mark unverified facts *ยังไม่ยืนยัน*. Midterm/final `scope`
    comes from the course's `summary.md` §2, never from a week number in a filename.
-11. **Ask before outward-facing actions, every time:** `bun run assets:sync` (uploads),
+11. **Ask before outward-facing actions, every time:** `bun run assets:sync` / `bun run media:sync` (uploads),
    `git push`, deleting Storage objects, posting anywhere outside the repo. A read-only bucket
    listing (`bun run library:audit -- --remote`) needs no approval.
 12. **Commits only when asked.** Conventional Commits with a scope — `feat(itf): …`,
@@ -117,6 +117,7 @@ Node — use `bun run dev`, never `bun --bun next`.
 | Study space (`/profile/<id>/study`, owner only) — a student's day plan; course weeks, links, exam dates | personal plans: `lib/study-space/plans/` (`server-only`; `plans/index.ts` maps student ID → plan, and the page renders only when the session's verified ID matches the URL and has a plan) · shared: `lib/study-space/units.ts`, `links.ts`, `subjects.ts` ([docs/STUDY_SPACE.md](./docs/STUDY_SPACE.md)) | `tsc`, then open every changed link |
 | PSCP problems & workspace | `components/pscp/` (CodeMirror editor, header, I/O section, test runner) and archive `OP` branch | `tsc` |
 | Developer docs, system architecture, workflow specs | `docs/*.md` and `docs/README.md` | `tsc`, verify `/docs` |
+| Lecture videos we host — compressed `.mp4`, ```` ```video ```` fence | `public/media/<ns>/<subject>/week<NN>/` (gitignored) → bucket `ihelp-media` ([docs/MEDIA_HOSTING.md](./docs/MEDIA_HOSTING.md)) | `media:sync` (ask first) |
 | UI | `app/`, `components/` (`components/ui/` = shadcn primitives) | `lint` |
 
 Paths, naming rules and the scope taxonomy: [FILE_STRUCTURE.md](./docs/FILE_STRUCTURE.md).
@@ -193,6 +194,7 @@ Known baseline (16 Oct 2026): `bun run lint` already exits 1 — 13 errors in th
 | [FILE_STRUCTURE.md](./docs/FILE_STRUCTURE.md) | paths, naming, scope taxonomy, generated files |
 | [docs/DROPZONE_SOP.md](./docs/DROPZONE_SOP.md) | filing a pile of raw course files |
 | [docs/PSTAT_WEEKLY_UPDATE.md](./docs/PSTAT_WEEKLY_UPDATE.md) | adding a new PSTAT week from Google Classroom (Chrome prompt + repo steps) |
+| [docs/MEDIA_HOSTING.md](./docs/MEDIA_HOSTING.md) | compressing lecture clips and hosting them in `ihelp-media` (```` ```video ```` fence) |
 | [docs/COURSE_OVERVIEW_STANDARD.md](./docs/COURSE_OVERVIEW_STANDARD.md) | the `summary.md` / `blueprint.md` contract |
 | [docs/LEARNING_BLUEPRINT.md](./docs/LEARNING_BLUEPRINT.md) | the 11-module spine, bindings, readiness |
 | [docs/Current_Architecture_Report.md](./docs/Current_Architecture_Report.md) | architecture review and known inconsistencies |

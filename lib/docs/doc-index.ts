@@ -17,12 +17,12 @@
  * Pure string work, no `fs` — this is imported by a client component.
  */
 
-import { parseYouTubeFence } from "@/lib/docs/fences";
+import { parseVideoFence, parseYouTubeFence } from "@/lib/docs/fences";
 
 export interface DocFacts {
   /** The document's own lead line, plain text, or null when it has no lead. */
   lead: string | null;
-  /** Clips a reader can play from ```youtube fences — the player's count, not the lines written. */
+  /** Clips a reader can play from ```youtube and ```video fences — the player's count, not the lines written. */
   videos: number;
   /** Distinct document files named anywhere in the body. */
   files: number;
@@ -31,6 +31,7 @@ export interface DocFacts {
 }
 
 const YOUTUBE_FENCE = /```youtube\n([\s\S]*?)```/g;
+const VIDEO_FENCE = /```video\n([\s\S]*?)```/g;
 const ANY_FENCE = /```[\s\S]*?```/g;
 const DOC_FILE = /[\w.-]+\.(?:pdf|zip|docx|pptx|ova)/gi;
 
@@ -102,6 +103,9 @@ export function docFacts(markdown: string): DocFacts {
     // blank line or a mistyped id is not a clip, and a card that promised it
     // would promise more than the page delivers.
     videos += parseYouTubeFence(block).length;
+  }
+  for (const [, block] of markdown.matchAll(VIDEO_FENCE)) {
+    videos += parseVideoFence(block).length;
   }
 
   // Fences are stripped before the prose scans so a code sample can never be

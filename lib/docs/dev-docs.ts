@@ -162,6 +162,15 @@ const DOC_CONFIGS: RawDocConfig[] = [
     customTitle: "PSTAT Weekly Classroom Import",
     customDescription: "ขั้นตอนรายสัปดาห์: Claude in Chrome ดาวน์โหลดไฟล์ PSTAT จาก Google Classroom แล้ว agent จัดเข้าคลัง พร้อมพรอมต์และตารางสถานะ",
   },
+  {
+    fileName: "MEDIA_HOSTING.md",
+    slug: "media-hosting",
+    category: "standards",
+    order: 6,
+    shortTitle: "Media Hosting",
+    customTitle: "Self-hosted Lecture Videos",
+    customDescription: "บีบอัดคลิปบรรยายเป็น mp4 เล็ก อัปขึ้น bucket ihelp-media ด้วย media:sync และฝังด้วย fence video พร้อมเล่นต่ออัตโนมัติ",
+  },
 
   // 4. Design & Audits
   {

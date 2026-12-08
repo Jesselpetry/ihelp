@@ -23,9 +23,26 @@
 ## วิดีโอบรรยาย
 
 > อาจารย์ตัดบรรยายเป็น **14 คลิปสั้นตามหัวข้อ รวมราว 41 นาที** (คลิปละ 1½–5 นาที) · กดเล่นคลิปแรกครั้งเดียว คลิปถัดไปจะเล่นต่อเอง
-> ปิดได้ที่ช่อง "เล่นคลิปถัดไปอัตโนมัติ" ใต้วิดีโอ
+> ปิดได้ที่ช่อง "เล่นคลิปถัดไปอัตโนมัติ" · ปรับความเร็วได้ 0.75×–2× (จำค่าไว้ทุกคลิป)
 >
-> *กำลังอัปโหลดคลิปเข้า iHelp* — ระหว่างนี้ดูได้ที่โพสต์ [VDO Lecture 01 บน Google Classroom](https://classroom.google.com/c/ODkzOTQ1OTkwMjgy/m/OTAyNDQ5NzcxNjA4/details)
+> ต้นฉบับอยู่ที่โพสต์ [VDO Lecture 01 บน Google Classroom](https://classroom.google.com/c/ODkzOTQ1OTkwMjgy/m/OTAyNDQ5NzcxNjA4/details)
+
+```video
+it-kmitl/pstat/week01/01-intro.mp4 | 01 · Intro
+it-kmitl/pstat/week01/02-sample-space-01.mp4 | 02 · Sample Space 1
+it-kmitl/pstat/week01/03-sample-space-02.mp4 | 03 · Sample Space 2
+it-kmitl/pstat/week01/04-sample-space-03.mp4 | 04 · Sample Space 3
+it-kmitl/pstat/week01/05-sample-space-type.mp4 | 05 · Types
+it-kmitl/pstat/week01/06-events-01.mp4 | 06 · Events 1
+it-kmitl/pstat/week01/07-events-02.mp4 | 07 · Events 2
+it-kmitl/pstat/week01/08-events-03.mp4 | 08 · Events 3
+it-kmitl/pstat/week01/09-prob-01.mp4 | 09 · Probability 1
+it-kmitl/pstat/week01/10-prob-02.mp4 | 10 · Probability 2
+it-kmitl/pstat/week01/11-prob-03.mp4 | 11 · Probability 3
+it-kmitl/pstat/week01/12-prob-04.mp4 | 12 · Probability 4
+it-kmitl/pstat/week01/13-prob-05.mp4 | 13 · Probability 5
+it-kmitl/pstat/week01/14-axioms.mp4 | 14 · Axioms
+```
 
 ### ในแต่ละคลิปมีอะไร
 
