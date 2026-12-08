@@ -13348,26 +13348,6 @@
       "courseCode": "PSTAT"
     },
     {
-      "id": "gen-pstat-exercises-pstat-ex-exercise-1-completed-pdf",
-      "title": {
-        "th": "Exercise · Exercise 1 Completed",
-        "en": "Exercise · Exercise 1 Completed"
-      },
-      "description": {
-        "th": "",
-        "en": ""
-      },
-      "tags": [
-        "PSTAT",
-        "exercises"
-      ],
-      "category": "exercise",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/pstat/exercises/pstat-ex-exercise-1-completed.pdf",
-      "fileName": "pstat-ex-exercise-1-completed.pdf",
-      "courseCode": "PSTAT"
-    },
-    {
       "id": "gen-pstat-exercises-pstat-ex-practice-pdf",
       "title": {
         "th": "Exercise · Practice",

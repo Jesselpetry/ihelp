@@ -7,13 +7,13 @@
     "coursesWithLibrary": 14,
     "docs": 135,
     "renderedDocs": 108,
-    "assets": 754,
-    "curated": 519,
+    "assets": 753,
+    "curated": 518,
     "generated": 235,
     "insider": 171,
-    "files": 737,
-    "sizeBytes": 1157940288,
-    "pages": 13679
+    "files": 736,
+    "sizeBytes": 1157211539,
+    "pages": 13675
   },
   "courses": {
     "ITF": {
@@ -3996,7 +3996,6 @@
           ],
           "assets": [
             "pstat-midterm-randomvariable-1",
-            "pstat-ex-exercise-1-completed",
             "pstat-ex-practice",
             "pstat-ex-q4-practice",
             "pstat-ex-set05",
@@ -4276,7 +4275,6 @@
         "pstat-ex-02-practice",
         "pstat-ex-02",
         "pstat-ex-04",
-        "pstat-ex-exercise-1-completed",
         "pstat-ex-practice",
         "pstat-ex-q4-practice",
         "pstat-ex-set01",
@@ -4381,17 +4379,17 @@
         "content/courses/06066001-Probability-and-Statistics/summary.md"
       ],
       "counts": {
-        "assets": 122,
-        "curated": 122,
+        "assets": 121,
+        "curated": 121,
         "generated": 0,
         "insider": 30,
         "legacy": 4,
-        "withScope": 120,
-        "withWeek": 93,
+        "withScope": 119,
+        "withWeek": 92,
         "byCategory": {
           "cheatsheet": 3,
           "exam": 30,
-          "exercise": 33,
+          "exercise": 32,
           "lecture": 52,
           "reference": 4
         }
@@ -6716,7 +6714,6 @@
         "pstat-lec-week05",
         "pstat-note-lnotes05",
         "pstat-note-week05",
-        "pstat-ex-exercise-1-completed",
         "pstat-ex-practice",
         "pstat-ex-q4-practice",
         "pstat-ex-set05",
@@ -33675,48 +33672,6 @@
       "onDisk": true,
       "usedBy": [
         "content/courses/06066001-Probability-and-Statistics/archive/week04.md"
-      ]
-    },
-    "pstat-ex-exercise-1-completed": {
-      "id": "pstat-ex-exercise-1-completed",
-      "course": "PSTAT",
-      "origin": "curated",
-      "title": {
-        "th": "แบบฝึกหัดเสริม PSTAT (pstat-ex-exercise-1-completed.pdf)",
-        "en": "PSTAT Supplementary Exercise (pstat-ex-exercise-1-completed.pdf)"
-      },
-      "description": {
-        "th": "โจทย์แบบฝึกหัดเสริมทบทวนการคำนวณสถิติและความน่าจะเป็น",
-        "en": "Supplementary practice problems for probability and statistics"
-      },
-      "category": "exercise",
-      "fileType": "pdf",
-      "url": "/assets/it-kmitl/pstat/exercises/pstat-ex-exercise-1-completed.pdf",
-      "path": "public/assets/it-kmitl/pstat/exercises/pstat-ex-exercise-1-completed.pdf",
-      "fileName": "pstat-ex-exercise-1-completed.pdf",
-      "storage": {
-        "bucket": "ihelp-library",
-        "key": "it-kmitl/pstat/exercises/pstat-ex-exercise-1-completed.pdf"
-      },
-      "access": "member",
-      "week": 5,
-      "scope": "midterm",
-      "edition": null,
-      "status": null,
-      "isCurrentYear": false,
-      "duplicateOf": null,
-      "sourceUrl": null,
-      "groupId": null,
-      "tags": [
-        "PSTAT",
-        "แบบฝึกหัดเสริม",
-        "Practice"
-      ],
-      "sizeBytes": 728749,
-      "pages": 4,
-      "onDisk": true,
-      "usedBy": [
-        "content/courses/06066001-Probability-and-Statistics/archive/week05.md"
       ]
     },
     "pstat-ex-practice": {
