@@ -35,6 +35,7 @@
 | สไลด์บรรยายพร้อมจด Week 05: ตัวแปรสุ่มไม่ต่อเนื่องหลายตัว | 16 | `pstat-lec-week05.pdf` |
 | เอกสารคำสอน บทที่ 5: ตัวแปรสุ่มไม่ต่อเนื่องหลายตัว | 17 | `pstat-note-lnotes05.pdf` |
 | โน้ตบรรยาย สัปดาห์ที่ 05: ตัวแปรสุ่มไม่ต่อเนื่องหลายตัว (ฉบับคู่ขนาน) | 17 | `pstat-note-week05.pdf` |
+| แบบฝึกหัดเสริม PSTAT (pstat-ex-exercise-1-completed.pdf) | 4 | `pstat-ex-exercise-1-completed.pdf` |
 | แบบฝึกหัดเสริม PSTAT (pstat-ex-practice.pdf) | 1 | `pstat-ex-practice.pdf` |
 | แบบฝึกหัดเสริม PSTAT (pstat-ex-q4-practice.pdf) | 2 | `pstat-ex-q4-practice.pdf` |
 | แบบฝึกหัดชุดที่ 05: ตัวแปรสุ่มไม่ต่อเนื่องหลายตัว | 5 | `pstat-ex-set05.pdf` |
