@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  ArrowUpRight,
   Compass,
   Calculator,
   CalendarClock,
@@ -19,6 +18,7 @@ import {
   type QuickNavIconName,
 } from "@/lib/home/quick-nav-data";
 import { StudentProfileCapsule } from "./student-profile-capsule";
+import { SectionTitle } from "@/components/ui/section-title";
 import { cn } from "@/lib/utils";
 
 const PILL_ICON_MAP: Record<QuickNavIconName, LucideIcon> = {
@@ -29,6 +29,9 @@ const PILL_ICON_MAP: Record<QuickNavIconName, LucideIcon> = {
   cpu: Cpu,
 };
 
+const RULER_TOP = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] as const;
+const RULER_SIDE = [1, 2, 3, 4] as const;
+
 export function QuickNavPill({ item }: { item: QuickNavPillItem }) {
   const { locale } = useLocale();
   const Icon = PILL_ICON_MAP[item.icon] ?? Compass;
@@ -36,31 +39,10 @@ export function QuickNavPill({ item }: { item: QuickNavPillItem }) {
   return (
     <Link
       href={item.href}
-      className="group relative flex items-center justify-between gap-3 rounded-2xl sm:rounded-full border border-border/80 bg-card px-3.5 py-2.5 sm:px-4 sm:py-2.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-accent/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:border-white/10 cursor-pointer min-h-[52px]"
+      className="inline-flex h-10 sm:h-10.5 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-xs sm:text-sm font-semibold text-black shadow-[0_2px_0_rgba(0,0,0,0.18),0_4px_10px_rgba(0,0,0,0.16)] transition-[translate,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#f4f4f5] hover:shadow-[0_3px_0_rgba(0,0,0,0.2),0_8px_16px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#127647] active:translate-y-0"
     >
-      {/* ── Left: Icon + 2-Line Cluster (Line 1: Full Title, Line 2: Badge) ── */}
-      <div className="flex items-center gap-2.5 min-w-0 flex-1">
-        <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">
-          <Icon className="size-4 text-primary shrink-0" strokeWidth={2.25} />
-        </div>
-        <div className="min-w-0 flex-1 leading-tight">
-          <div className="truncate text-xs sm:text-sm font-semibold text-foreground tracking-tight transition-colors group-hover:text-primary">
-            {t(item.label, locale)}
-          </div>
-          {item.badge && (
-            <div className="mt-1 flex items-center">
-              <span className="inline-flex items-center rounded-full bg-muted/80 dark:bg-white/10 px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground border border-border/40 dark:border-white/10">
-                {t(item.badge, locale)}
-              </span>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* ── Right: Arrow Up-Right Indicator ── */}
-      <div className="flex items-center shrink-0 pl-1 text-muted-foreground/40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary">
-        <ArrowUpRight className="size-4 shrink-0" />
-      </div>
+      <Icon className="size-4 shrink-0 text-black" strokeWidth={2.2} aria-hidden="true" />
+      <span>{t(item.label, locale)}</span>
     </Link>
   );
 }
@@ -77,35 +59,89 @@ export function QuickNavPillsSection({
   return (
     <section
       aria-label={t(QUICK_NAV_TITLE, locale)}
-      className={cn("w-full space-y-3.5", className)}
+      className={cn("w-full space-y-5", className)}
     >
-      {/* Section Header with Student Profile Badge on Right — Standardized height & icon */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/80 pb-3 sm:pb-3.5">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-xs">
-            <Compass className="size-5 text-white" strokeWidth={2.25} />
-          </div>
-          <div className="min-w-0">
-            <h2 className="text-base sm:text-lg font-bold tracking-tight text-foreground truncate">
-              {t(QUICK_NAV_TITLE, locale)}
-            </h2>
-            <p className="text-xs text-muted-foreground leading-normal line-clamp-1 sm:line-clamp-none">
-              {t(QUICK_NAV_SUBTITLE, locale)}
-            </p>
-          </div>
-        </div>
+      {/* Centered Section Header + Student Profile Capsule */}
+      <div className="flex flex-col items-center gap-3">
+        <SectionTitle
+          icon={<Compass className="size-full" strokeWidth={2.1} />}
+          align="center"
+          size="lg"
+          subtitle={t(QUICK_NAV_SUBTITLE, locale)}
+        >
+          {t(QUICK_NAV_TITLE, locale)}
+        </SectionTitle>
 
-        {/* Clean Student Profile Badge / Google Sign-in */}
-        <div className="shrink-0 self-start sm:self-center">
-          <StudentProfileCapsule />
-        </div>
+        <StudentProfileCapsule />
       </div>
 
-      {/* Dynamic 5-column Pill Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-3">
-        {items.map((item) => (
-          <QuickNavPill key={item.id} item={item} />
-        ))}
+      {/* Centered Emerald Cutting Mat — 2-row balanced craft board */}
+      <div className="mx-auto w-full max-w-[740px] rounded-2xl border border-[#0b4e2f]/40 bg-[#127647] p-2.5 sm:p-3.5 shadow-[0_12px_28px_-10px_rgba(6,46,26,0.48)] dark:border-white/15 dark:bg-[#0e633b]">
+        {/* Top ruler tick strip */}
+        <div
+          aria-hidden="true"
+          className="mb-1.5 flex items-end justify-between px-4 sm:px-6 font-mono text-[8px] leading-none text-white/75 select-none"
+        >
+          <span className="mr-3 uppercase tracking-wider">cm</span>
+          <span className="flex flex-1 items-end justify-between gap-2">
+            {RULER_TOP.map((n) => (
+              <span
+                key={n}
+                className={cn(
+                  "flex flex-col items-center gap-0.5",
+                  n > 7 && "hidden sm:flex",
+                )}
+              >
+                <span>{n}</span>
+                <span className="h-1.5 w-px bg-white/60" />
+              </span>
+            ))}
+          </span>
+        </div>
+
+        {/* Middle band: left ruler + framed cutting grid + right ruler */}
+        <div className="flex items-stretch gap-1.5 sm:gap-2">
+          <div
+            aria-hidden="true"
+            className="hidden sm:flex flex-col justify-between py-4 font-mono text-[8px] leading-none text-white/70 select-none"
+          >
+            {RULER_SIDE.map((n) => (
+              <span key={n} className="flex items-center gap-0.5">
+                <span>{n}</span>
+                <span className="h-px w-1.5 bg-white/55" />
+              </span>
+            ))}
+          </div>
+
+          <div className="cutting-mat flex-1 rounded-xl border border-white/70 px-4 py-6 sm:px-7 sm:py-8">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              {items.map((item) => (
+                <QuickNavPill key={item.id} item={item} />
+              ))}
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="hidden sm:flex flex-col justify-between py-4 font-mono text-[8px] leading-none text-white/70 select-none"
+          >
+            {RULER_SIDE.map((n) => (
+              <span key={n} className="flex items-center gap-0.5">
+                <span className="h-px w-1.5 bg-white/55" />
+                <span>{n}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom self-healing mat label */}
+        <div
+          aria-hidden="true"
+          className="mt-1.5 flex items-center justify-between px-4 sm:px-6 font-mono text-[8px] leading-none text-white/70 select-none"
+        >
+          <span>IT KMITL</span>
+          <span className="uppercase tracking-wider">Self-Healing Mat</span>
+        </div>
       </div>
     </section>
   );

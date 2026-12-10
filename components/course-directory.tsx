@@ -181,7 +181,7 @@ export function CourseDirectory({
                 </span>
               </div>
 
-              <div className="flex flex-col gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
                 {courses.map((c) => (
                   <CourseBookCard key={c.code} course={c} readiness={readiness[c.code] ?? 0} />
                 ))}

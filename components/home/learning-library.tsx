@@ -36,6 +36,20 @@ export function LearningLibrary({
     setSortBy("current-first");
   }, []);
 
+  const groupCounts = useMemo(() => {
+    const byQuery = filterAndSortCourses(
+      COURSES,
+      { query, selectedGroup: "all", sortBy },
+      locale
+    );
+    return {
+      all: byQuery.length,
+      "Y1-S2": byQuery.filter((c) => c.group === "Y1-S2").length,
+      "Y1-S1": byQuery.filter((c) => c.group === "Y1-S1").length,
+      "EN-KMITL": byQuery.filter((c) => c.group === "EN-KMITL").length,
+    };
+  }, [query, sortBy, locale]);
+
   const filteredCourses = useMemo(() => {
     return filterAndSortCourses(
       COURSES,
@@ -71,6 +85,7 @@ export function LearningLibrary({
         sortBy={sortBy}
         onSortChange={setSortBy}
         matchCount={filteredCourses.length}
+        groupCounts={groupCounts}
       />
 
       {/* ── 3. Empty State ── */}
@@ -78,9 +93,9 @@ export function LearningLibrary({
         <LibraryEmptyState onReset={resetFilters} className="mt-6" />
       )}
 
-      {/* ── 4. Semester Groups (Card-Based Accordion Stream) ── */}
+      {/* ── 4. Semester Shelves (Open Header + 3-Col Book Grid) ── */}
       {filteredCourses.length > 0 && (
-        <div className="space-y-3 sm:space-y-3.5 pt-2">
+        <div className="space-y-8 pt-2">
           {orderedGroups.map((group) => {
             const groupCourses = filteredCourses.filter(
               (c) => c.group === group.id

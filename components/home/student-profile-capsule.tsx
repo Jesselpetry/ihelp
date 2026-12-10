@@ -128,7 +128,7 @@ export function StudentProfileCapsule({ className }: { className?: string }) {
       </Avatar>
 
       <div className="min-w-0 leading-tight">
-        <div className="truncate text-xs font-bold text-foreground group-hover:text-primary transition-colors max-w-[130px] sm:max-w-[160px]">
+        <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
           {displayName}
         </div>
         {me?.studentId ? (
