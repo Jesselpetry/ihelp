@@ -1,0 +1,115 @@
+/*
+ * Landing page motion (app/page.tsx): the hero's clouds and IT building, and
+ * the "pull the post-it" gimmick on the วิชามาแรง notes. Imported by
+ * app/globals.css. Everything here stops for prefers-reduced-motion (last block).
+ */
+
+/*
+ * Clouds (components/home/cloud-bank.tsx) drift on a slow ellipse: --sway
+ * wide, --bob tall, both set inline per cloud with its duration and delay.
+ * Eight points on the ellipse, so the path reads as a smooth loop, not a
+ * zigzag. Only `translate` moves, so a mirrored cloud's
+ * `transform: scaleX(-1)` is left alone.
+ */
+@keyframes cloud-sway {
+  0%, 100% { translate: calc(var(--sway) * -1) 0; }
+  12.5% { translate: calc(var(--sway) * -0.707) calc(var(--bob, 0px) * -0.707); }
+  25% { translate: 0 calc(var(--bob, 0px) * -1); }
+  37.5% { translate: calc(var(--sway) * 0.707) calc(var(--bob, 0px) * -0.707); }
+  50% { translate: var(--sway) 0; }
+  62.5% { translate: calc(var(--sway) * 0.707) calc(var(--bob, 0px) * 0.707); }
+  75% { translate: 0 var(--bob, 0px); }
+  87.5% { translate: calc(var(--sway) * -0.707) calc(var(--bob, 0px) * 0.707); }
+}
+
+.cloud-sway {
+  animation-name: cloud-sway;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/*
+ * A band of light sweeping left to right across the IT building in the landing
+ * hero (components/home/landing-hero.tsx), then a rest before the next pass.
+ * The band is 45% of the building wide, so -100% to 230% runs edge to edge.
+ */
+@keyframes building-light {
+  0% { translate: -100% 0; }
+  55%, 100% { translate: 230% 0; }
+}
+
+.building-light {
+  animation: building-light 9s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+/*
+ * "Pull the post-it" on the วิชามาแรง notes (components/home/post-it-pull.ts).
+ * The paper hangs from its tape (origin at the top edge): it follows the
+ * --pull-* values while held, springs back with an overshoot when let go, then
+ * wobbles to rest. Hovering gives a small sway, as if the note caught a breeze.
+ */
+.post-it-pull {
+  transform-origin: 50% 0;
+  translate: var(--pull-x, 0px) var(--pull-y, 0px);
+  rotate: var(--pull-r, 0deg);
+  transition:
+    translate 650ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 650ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 200ms ease-out;
+}
+
+.group:hover .post-it-pull {
+  animation: post-it-sway 1.1s ease-out;
+}
+
+.group[data-wobble] .post-it-pull {
+  animation: post-it-wobble 1s ease-out;
+}
+
+.group[data-pulling] .post-it-pull {
+  animation: none;
+  transition: box-shadow 200ms ease-out;
+  box-shadow: 0 18px 28px -8px rgb(0 0 0 / 0.4);
+}
+
+.group[data-pulling] {
+  cursor: grabbing;
+}
+
+/* A held or settling note rides over its neighbours. */
+.group[data-pulling],
+.group[data-wobble] {
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes post-it-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(1.4deg); }
+  65% { transform: rotate(-0.8deg); }
+}
+
+@keyframes post-it-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  18% { transform: rotate(-3deg); }
+  38% { transform: rotate(2deg); }
+  58% { transform: rotate(-1.1deg); }
+  78% { transform: rotate(0.5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-sway,
+  .building-light {
+    animation: none;
+  }
+
+  .post-it-pull,
+  .group[data-pulling] .post-it-pull {
+    transition: none;
+  }
+
+  .group:hover .post-it-pull,
+  .group[data-wobble] .post-it-pull {
+    animation: none;
+  }
+}

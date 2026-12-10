@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
-import { HeroCarousel } from "@/components/home/hero-carousel";
+import { LandingHero } from "@/components/home/landing-hero";
 import { QuickNavPillsSection } from "@/components/home/quick-nav-pills";
 import { LearningLibrary } from "@/components/home/learning-library";
 import { COURSES, courseDir, courseHref } from "@/lib/courses/catalog";
@@ -48,16 +48,17 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(COURSE_LIST_JSONLD) }}
       />
-      <Navbar />
-      <main className="mx-auto w-full max-w-6xl px-3 py-6 sm:px-6 sm:py-8 space-y-10 sm:space-y-12 animate-in fade-in-0 duration-500">
-        {/* 1. Hero Highlights Carousel */}
-        <HeroCarousel />
-
-        {/* 2. Quick Navigation Pills & Student Greeting Bar */}
+      <Navbar variant="landing" />
+      {/* 1. Hero + วิชามาแรง (Figma 702:166) */}
+      <LandingHero />
+      <main className="mx-auto w-full max-w-6xl px-3 py-6 sm:px-6 sm:py-8 space-y-10 sm:space-y-12">
+        {/* 2. Feature shortcuts */}
         <QuickNavPillsSection />
 
-        {/* 3. Learning Library (Aligned Search, Filter Pills & Pinned Current Term) */}
-        <LearningLibrary readiness={readiness} />
+        {/* 3. Learning Library — the hero's รายวิชา pill scrolls here. To be redesigned. */}
+        <section id="courses" className="scroll-mt-24">
+          <LearningLibrary readiness={readiness} />
+        </section>
       </main>
     </>
   );
