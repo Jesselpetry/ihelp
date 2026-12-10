@@ -12,7 +12,7 @@
 | **14** วิชา | **14** วิชา | **746** รายการ | **729** ไฟล์ | **13,454** หน้า | พฤศจิกายน 2569 |
 <!-- stats:end -->
 
-![Version](https://img.shields.io/badge/version-1.8.0-db2777?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.0.0-db2777?style=flat-square)
 ![Staging Branch](https://img.shields.io/badge/branch-staging-blue?style=flat-square)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=000000)

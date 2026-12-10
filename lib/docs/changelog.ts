@@ -70,6 +70,14 @@ export interface EvolutionMilestone {
  */
 export const MAJOR_EVOLUTION_MILESTONES: EvolutionMilestone[] = [
   {
+    version: "v2.0.0",
+    highlight: true,
+    summary: {
+      th: "iHelp 2.0 โฉมใหม่ทั้งหน้าแรก: ฮีโร่ตึกไอทีพร้อมก้อนเมฆและแสงที่เคลื่อนไหว การ์ดโน้ตวิชามาแรงที่ดึงเล่นได้ และชุด UI เครื่องเขียนที่ใช้ซ้ำได้ทั้งเว็บ",
+      en: "iHelp 2.0, a redesigned home page: an IT-building hero with drifting clouds and a light sweep, pullable top-course sticky notes, and a reusable stationery UI kit",
+    },
+  },
+  {
     version: "v1.8.0",
     highlight: true,
     summary: {
@@ -204,6 +212,9 @@ export const MAJOR_EVOLUTION_MILESTONES: EvolutionMilestone[] = [
  * คืนค่าหมุดหมายวิวัฒนาการหลัก (Major Evolution Milestone) ที่ตรงกับเลขเวอร์ชัน
  */
 export function getEvolutionMilestone(version: string): EvolutionMilestone | null {
+  if (version === "2.0.0" || version.startsWith("2.0.")) {
+    return MAJOR_EVOLUTION_MILESTONES.find((m) => m.version === "v2.0.0") ?? null;
+  }
   if (version === "1.8.0" || version.startsWith("1.8.")) {
     return MAJOR_EVOLUTION_MILESTONES.find((m) => m.version === "v1.8.0") ?? null;
   }
@@ -257,6 +268,92 @@ export function getEvolutionMilestone(version: string): EvolutionMilestone | nul
 
 // Mirrors CHANGELOG.md at the repo root — keep both in sync when releasing.
 export const CHANGELOG: VersionEntry[] = [
+  {
+    version: "2.0.0",
+    date: "2026-12-10",
+    contributors: [
+      CONTRIBUTORS.chatan,
+    ],
+    changes: [
+      {
+        kind: "added",
+        text: {
+          th: "หน้าแรกโฉมใหม่ตามดีไซน์ Figma: ฮีโร่ฟ้าน้ำเงินลายเส้นตึกไอที โลโก้ <i>Help คำโปรย และปุ่มลัด แถบนำทางคู่แท็บโลโก้คณะไอทีที่เลื่อนหายเมื่อเลื่อนหน้า ใช้ได้ตั้งแต่มือถือ 360px ถึงจอ 2560px (โดย @Jesselpetry & Claude)",
+          en: "Redesigned home page from Figma: a blue hero with the IT building line art, the <i>Help wordmark, tagline and shortcut pills, and a navbar paired with an IT KMITL tab that slides away on scroll; fits phones at 360px up to 2560px screens (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "added",
+        text: {
+          th: "ก้อนเมฆสร้างในเว็บจากรูปเมฆก้อนเดียว ซ้าย-ขวาเป็นภาพสะท้อนกัน ลอยเป็นวงรีช้า ๆ ตึกจางที่ขอบและมีแถบแสงวิ่งผ่านเส้นตึก หยุดเคลื่อนไหวเมื่อตั้งค่าลดการเคลื่อนไหว (โดย @Jesselpetry & Claude)",
+          en: "Clouds built in the page from one cloud shape, mirrored left and right and drifting on slow ellipses; the building fades at the sides with a light sweep across its lines; all motion stops for reduced-motion users (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "added",
+        text: {
+          th: "วิชามาแรง: การ์ดโน้ตกระดาษ 3 วิชาที่เปิดบ่อยที่สุดในเบราว์เซอร์นี้ พร้อมจำนวนครั้งที่เข้าชม (นับในเครื่องเท่านั้น) และดึงการ์ดเล่นได้ กระดาษแกว่งจากเทปแล้วเด้งกลับ (โดย @Jesselpetry & Claude)",
+          en: "Top courses: sticky notes for the three courses this browser opens most, with visit counts kept on the device only; grab a note and it swings from its tape, then springs back (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "added",
+        text: {
+          th: "ชุด UI เครื่องเขียนใช้ซ้ำได้: โพสต์อิทพร้อมเทปกาว 6 สี และหัวข้อแบบสติกเกอร์ขอบขาว ไอคอนไฟเคลื่อนไหว (โดย @Jesselpetry & Claude)",
+          en: "Reusable stationery UI kit: post-it notes with masking tape in six colours, and sticker-style section headings with an animated fire icon (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "changed",
+        text: {
+          th: "ทางลัดเครื่องมือเป็นปุ่มขาวบนแผ่นรองตัดสีเขียว คลังรายวิชาหน้าแรกจัดเป็นชั้นหนังสือรายภาคเรียน การ์ดวิชาเรียง 3 คอลัมน์ ช่องค้นหาและตัวกรองโฉมใหม่ (โดย @Jesselpetry & Claude)",
+          en: "Tool shortcuts sit as white pills on a green cutting mat; the home course library shows each semester as a shelf of three-column course cards, with a new search box and filter dock (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "added",
+        text: {
+          th: "PSTAT ภาคเรียน 2/2569: หน้าสัปดาห์เรียน 15 หน้า ไฟล์สัปดาห์ที่ 1 จาก Google Classroom (มีเฉลยแบบฝึกหัด) คู่มือทบทวนรายบท และคู่มือเพิ่มสัปดาห์ใหม่สำหรับผู้พัฒนา (โดย @Jesselpetry & Claude)",
+          en: "PSTAT for 2/2569: 15 weekly pages, week-1 files from Google Classroom (with exercise answers), a chapter study guide, and a developer guide for adding each new week (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "added",
+        text: {
+          th: "วิดีโอบรรยายที่ iHelp โฮสต์เอง: คลิป PSTAT สัปดาห์ที่ 1 ทั้ง 14 คลิป บีบอัดเหลือ 21 MB เล่นต่อกันอัตโนมัติ ปรับความเร็วได้ พร้อมตารางอธิบายแต่ละคลิป (โดย @Jesselpetry & Claude)",
+          en: "Self-hosted lecture videos: all 14 PSTAT week-1 clips compressed to 21 MB, with autoplay to the next clip, adjustable speed and a table describing each clip (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "added",
+        text: {
+          th: "ทะเบียนชื่อห้องและอาคาร แปลงข้อความสำนักทะเบียนเป็นชื่อที่อ่านง่าย ใช้ในตาราง ไฟล์ที่บันทึก และปฏิทิน .ics (โดย @Jesselpetry & Claude)",
+          en: "A room and building registry that turns registrar codes into readable names across the timetable, saved files and .ics calendar (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "changed",
+        text: {
+          th: "คลัง BFIT จัดเป็นรายสัปดาห์ 1–14 ทุกไฟล์มีชื่อและคำอธิบาย แยกสไลด์ · สมุดจด · ชีทสรุป · แบบฝึกหัด · ควิซ และถอดไฟล์ซ้ำ (โดย @Jesselpetry & Claude)",
+          en: "The BFIT library is organised by week 1–14, every file named and described and sorted into slides, notes, summaries, exercises and quizzes, with duplicates removed (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "changed",
+        text: {
+          th: "การ์ดสัปดาห์บอกประเภทเนื้อหาแทนจำนวนไฟล์ และวิชาเทอมนี้แสดงวันเรียนและสัปดาห์ปัจจุบัน · ตารางเรียนมีสีประจำวัน แถวห้อง โลโก้ IT และ badge iHelp (โดย @Jesselpetry & Claude)",
+          en: "Week cards show what kind of content they hold instead of a file count, and this term's course shows class dates and the current week; the timetable gets day colours, a room row, the IT logo and an iHelp badge (by @Jesselpetry & Claude)",
+        },
+      },
+      {
+        kind: "fixed",
+        text: {
+          th: "หน่วยกิตและจำนวนวิชานับเฉพาะวิชาที่เลือก บรรทัดเวลาไม่ถูกตัดในไฟล์ 16:9 สถานที่ใน .ics ใช้อาคารจริง ชื่อเรื่องสไลด์ PSTAT สัปดาห์ 11–14 ถูกต้อง และไฟล์ใน Storage ถูก cache ในเบราว์เซอร์ (โดย @Jesselpetry & Claude)",
+          en: "Credits and course counts follow the current selection, time lines no longer clip in 16:9 files, .ics locations use the real building, PSTAT week 11–14 slide titles are correct, and Storage files now cache in the browser (by @Jesselpetry & Claude)",
+        },
+      },
+    ],
+  },
   {
     version: "1.8.0",
     date: "2026-12-06",
