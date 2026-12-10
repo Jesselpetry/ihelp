@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { resolveCourse, COURSE_COLORS } from "@/lib/courses/catalog";
+import { CourseVisitTracker } from "@/components/home/course-visit-tracker";
 
 export default async function CourseLayout({
   children,
@@ -24,6 +25,7 @@ export default async function CourseLayout({
       }
       className="min-h-screen w-full"
     >
+      {course && <CourseVisitTracker code={course.code} />}
       {children}
     </div>
   );
