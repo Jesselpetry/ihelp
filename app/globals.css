@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "katex/dist/katex.min.css";
+@import "./styles/stationery.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -12,6 +13,8 @@
   --font-mono: var(--font-geist-mono);
   --font-mali: var(--font-mali);
   --font-sarabun: var(--font-sarabun);
+  --font-plex-mono: var(--font-plex-mono);
+  --font-kodchasan: var(--font-kodchasan);
   --color-ink-red: var(--ink-red);
   --color-ink-blue: var(--ink-blue);
   --color-ink-highlight: var(--ink-highlight);
@@ -511,4 +514,3 @@ mjx-container[jax="SVG"][display="true"] {
 .bg-ihelp-gradient {
   background: linear-gradient(135deg, #3a72c8, #2357A5, #163980);
 }
-

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { IBM_Plex_Sans_Thai, Geist_Mono, Mali } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans_Thai, Geist_Mono, Kodchasan, Mali } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -21,6 +21,19 @@ const plexThai = IBM_Plex_Sans_Thai({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+/* Landing page only: the <i>Help wordmark and the วิชามาแรง cards (Figma 702:166). */
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["700"],
+});
+
+const kodchasan = Kodchasan({
+  variable: "--font-kodchasan",
+  subsets: ["thai", "latin"],
+  weight: ["400", "700"],
 });
 
 const mali = Mali({
@@ -183,7 +196,7 @@ export default function RootLayout({
     <html
       lang={SITE.locale}
       suppressHydrationWarning
-      className={`${plexThai.variable} ${geistMono.variable} ${mali.variable} ${thSarabun.variable} h-full antialiased`}
+      className={`${plexThai.variable} ${geistMono.variable} ${mali.variable} ${plexMono.variable} ${kodchasan.variable} ${thSarabun.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/*
