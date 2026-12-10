@@ -113,6 +113,8 @@ Node — use `bun run dev`, never `bun --bun next`.
 | Help desk chat — written FAQs, file search patterns, security guard | `lib/chat/faq.ts`, `lib/chat/file-search.ts`, `lib/chat/guard.ts` | `tsc` |
 | Site identity, metadata, URLs, branding | `lib/site.ts` | `tsc` |
 | Dark theme tokens & palette | `app/globals.css` | `bun run build` |
+| Home page — hero, clouds, IT building, วิชามาแรง notes | `components/home/landing-hero.tsx`, `hero-building.tsx`, `cloud-bank.tsx`, `trending-courses.tsx`; motion CSS in `app/styles/landing.css` | `tsc`, `bun run build` |
+| Stationery UI kit — post-it, tape, sticker headings, cutting mat | `components/ui/post-it.tsx`, `components/ui/section-title.tsx`; CSS in `app/styles/stationery.css` | `tsc` |
 | Landing page PG IJUDGE (`/pro`) | `app/pro/page.tsx`, `app/pro/layout.tsx` | `tsc` |
 | Study space (`/profile/<id>/study`, owner only) — a student's day plan; course weeks, links, exam dates | personal plans: `lib/study-space/plans/` (`server-only`; `plans/index.ts` maps student ID → plan, and the page renders only when the session's verified ID matches the URL and has a plan) · shared: `lib/study-space/units.ts`, `links.ts`, `subjects.ts` ([docs/STUDY_SPACE.md](./docs/STUDY_SPACE.md)) | `tsc`, then open every changed link |
 | PSCP problems & workspace | `components/pscp/` (CodeMirror editor, header, I/O section, test runner) and archive `OP` branch | `tsc` |

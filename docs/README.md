@@ -200,6 +200,7 @@ iHelp พัฒนาขึ้นด้วยเทคโนโลยีเว�
 ### 3.11 ระบบการออกแบบ ธีมมืดชาร์โคล และฟอนต์ (Design System & Theming Discipline)
 มาตรฐานการออกแบบที่ประณีต เรียบหรู และสบายตาตามแบบฉบับ Modern Engineering Tools:
 - **Charcoal Dark Theme**: สีพื้นหลังเป็นโทนชาร์โคลไม่สะท้อนแสงสีน้ำเงิน (`--background: #141416`, `--card: #1c1c1f`, `--popover: #222226`) ใน `app/globals.css`
+- **Stationery & Sticker Primitives**: คอมโพเนนต์ตกแต่งธีมเครื่องเขียน/สติกเกอร์แบบใช้ซ้ำได้ใน `components/ui/` ได้แก่ `post-it.tsx` (`PostIt`, `PostItTape`, `PostItAction`, `PostItViews`), `section-title.tsx` (`SectionTitle`), `.cutting-mat` ใน `app/styles/stationery.css`
 - **Border Treatment**: เส้นขอบใช้สีขาวที่มีค่าความโปร่งใสบางเบา (`oklch(1 0 0 / 8.5%)`) เพื่อมิติที่ลึกซึ้งแต่ไม่แย่งสายตา
 - **Typography**: กำหนดให้ใช้ฟอนต์ **IBM Plex Sans Thai** สำหรับภาษาไทยและภาษาอังกฤษ เพื่อความชัดเจน อ่านง่าย และถูกต้องตามหลัก Typographic Hierarchy
 - **Bilingual Interface**: ข้อความ UI ทุกจุดต้องระบุผ่านอ็อบเจกต์ `LText` (`{ th: string, en: string }`) ห้ามฮาร์ดโค้ดภาษาใดภาษาหนึ่ง

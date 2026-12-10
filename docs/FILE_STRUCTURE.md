@@ -31,6 +31,8 @@ repo ยังเป็นระเบียบเมื่อมีคนเพ
 | แชทผู้ช่วยตอบคำถาม (Help Desk Chat) | `lib/chat/faq.ts`, `lib/chat/file-search.ts`, `lib/chat/guard.ts`, `components/chat-widget.tsx` | `tsc` |
 | อัตลักษณ์เว็บไซต์และ metadata | `lib/site.ts` | `tsc` |
 | โทนสีและสไตล์ธีม Dark (Figma-inspired palette) | `app/globals.css` | `bun run build` |
+| หน้าแรก (ฮีโร่ ก้อนเมฆ ตึก วิชามาแรง) — คอมโพเนนต์ และแอนิเมชัน | `components/home/landing-hero.tsx`, `hero-building.tsx`, `cloud-bank.tsx`, `trending-courses.tsx` · CSS `app/styles/landing.css` | `tsc`, `bun run build` |
+| ชุด UI เครื่องเขียน (โพสต์อิท เทปกาว หัวข้อสติกเกอร์ แผ่นรองตัด) | `components/ui/post-it.tsx`, `components/ui/section-title.tsx` · CSS `app/styles/stationery.css` | `tsc`, `bun run build` |
 | หน้า Landing Page PG IJUDGE (`/pro`) | `app/pro/page.tsx`, `app/pro/layout.tsx` | `tsc` |
 | พื้นที่อ่านหนังสือสอบปลายภาค (`/profile/<id>/study`) | `lib/study-space/plans/`, `lib/study-space/units.ts` ([docs/STUDY_SPACE.md](./docs/STUDY_SPACE.md)) | `tsc` |
 | ไฟล์ที่ generate | **ห้ามแก้มือ** — แก้ต้นทางแล้ว regenerate (ตารางใน §4) | ตามตาราง §4 |
