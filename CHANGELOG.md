@@ -14,6 +14,10 @@
 
 ## [Unreleased]
 
+### เพิ่ม
+
+- **ชุดสติกเกอร์ไดคัตและหน้าพรีวิว `/stickers` (`components/ui/sticker-pack.tsx`, `app/stickers/page.tsx`) (โดย @Jesselpetry)** — สติกเกอร์ SVG สไตล์เรโทรการ์ตูนยาง 7 ลาย (`IHelpLogoSticker`, `IHelpOvalSticker`, `ThaiPhraChomSticker`, `ThaiItSticker`, `LarbKrabangSticker`, `ItKmitlStampSticker`, `StudyFuelSticker` และคอมโพเนนต์รวม `<Sticker id="..." />`) พร้อมหน้าแกลเลอรี `/stickers` สำหรับพรีวิวและนำไปตกแต่งได้ทุกหน้า
+
 ## [2.0.0] - 10 ธันวาคม 2569
 
 > **iHelp 2.0 — โฉมใหม่ทั้งหน้าแรก** ฮีโร่ตึกไอทีพร้อมก้อนเมฆและแสงที่เคลื่อนไหว การ์ดโน้ตวิชามาแรงที่ดึงเล่นได้ และชุด UI เครื่องเขียน (โพสต์อิท เทปกาว หัวข้อแบบสติกเกอร์ แผ่นรองตัด) ที่ใช้ซ้ำได้ทั้งเว็บ
